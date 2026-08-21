@@ -42,7 +42,7 @@ export default function Home() {
   const [words, setWords] = useState(initialWords);
   const [showPinyin, setShowPinyin] = useState(true);
   const [captureMode, setCaptureMode] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelOpen, setPanelOpen] = useState(() => typeof window === "undefined" ? true : window.innerWidth > 680);
   const [activeTab, setActiveTab] = useState("translation");
   const [query, setQuery] = useState("");
   const [selectedWord, setSelectedWord] = useState("安静");

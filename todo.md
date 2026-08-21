@@ -1,10 +1,8 @@
-# Refinamento de pinyin e tradução
+# Ajuste final de scroll
 
-- [x] Renderizar pinyin individual diretamente acima de cada hanzi.
-- [x] Garantir que hanzi e pinyin permaneçam agrupados quando a linha quebrar no mobile.
-- [x] Remover a linha de pinyin global abaixo do hanzi para evitar ambiguidade.
-- [x] Manter a tradução abaixo de cada bloco como leitura principal.
-- [x] Reduzir a repetição da tradução no painel e deixá-la como apoio compacto/sincronizado.
-- [x] Preservar a captura, seleção, marcação e cadastro após a mudança estrutural.
-- [x] Validar desktop, mobile, TypeScript e build.
-- [x] Salvar e entregar a revisão.
+- [x] Definir altura e comportamento da área de leitura com scroll próprio.
+- [x] Definir scroll próprio e independente para o painel lateral.
+- [x] Manter cabeçalho, barra de progresso e controles fora dos scrolls internos.
+- [x] Preservar o comportamento de painel inferior no mobile.
+- [x] Validar TypeScript, build e visual em desktop/mobile.
+- [x] Salvar a versão final pronta para entrega.

@@ -97,3 +97,17 @@ button { cursor:pointer; }
   .ruby-char rt { font-size:clamp(9px,2.8vw,12px); margin-bottom:.22em; }
   .translation-line { margin-top:15px; }
 }
+
+/* Scroll final: leitura e painel têm rolagens independentes; o chrome permanece estável. */
+@media (min-width:681px) {
+  .rp-body { height:calc(100vh - 182px); min-height:0; overflow:hidden; }
+  #reader-page:has(#rp-capture-bar) .rp-body { height:calc(100vh - 226px); }
+  .rp-text-col { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+  .rp-panel { min-height:0; overflow:hidden; }
+  .rp-panel-scroll-body { height:calc(100% - 49px); min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+}
+@media (max-width:680px) {
+  .rp-body { height:auto; min-height:0; overflow:visible; }
+  .rp-text-col { min-height:0; overflow:visible; }
+  .rp-panel-scroll-body { min-height:0; height:calc(100% - 84px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+}
