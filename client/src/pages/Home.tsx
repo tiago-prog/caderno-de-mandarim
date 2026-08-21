@@ -49,11 +49,14 @@ export default function Home() {
   const [hzSize, setHzSize] = useState(30);
   const [pySize, setPySize] = useState(13);
   const [query, setQuery] = useState("");
+  const [translationDirection, setTranslationDirection] = useState<"zh-pt" | "pt-zh">("zh-pt");
   const [toast, setToast] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
 
   const selectedWord = useMemo(() => words.find((word) => word.hz === selected) ?? words[0], [selected]);
   const visibleWords = words.filter((word) => `${word.hz}${word.py}${word.meaning}`.toLowerCase().includes(query.toLowerCase()));
+  const knownCount = words.filter((word) => word.state === "mastered").length;
+  const knownPercent = 68;
 
   const notify = (message: string) => {
     setToast(message);
@@ -71,12 +74,12 @@ export default function Home() {
         <a className="rp-back" href="#top" aria-label="Voltar"><ArrowLeft size={18} /></a>
         <div className="brand-lockup"><span className="brand-mark"><BookOpen size={18} /></span><span>Leitor</span></div>
         <div className="rp-title-wrap">
-          <span className="rp-title hanzi">雨后的城市</span>
-          <div className="rp-meta"><span className="status-pill">HSK 3</span><span className="meta-muted">8 min de leitura</span></div>
+          <span className="rp-title hanzi" id="reader-title">雨后的城市</span>
+          <div className="rp-meta" id="reader-meta"><span className="status-pill">HSK 3</span><span className="meta-muted">Estudo de vocabulário</span></div>
         </div>
         <div className="rp-topbar-actions">
-          <button className={`icon-action ${capture ? "is-active" : ""}`} onClick={() => { setCapture(!capture); notify(capture ? "Captura encerrada" : "Modo captura ativado"); }} title="Capturar palavras"><Feather size={17} /><span className="desktop-only">Capturar</span></button>
-          <button className="icon-action desktop-only" onClick={() => notify("Editor disponível em breve")}><Maximize2 size={17} /> Editar texto</button>
+          <button id="reader-capture-btn" className={`icon-action capture-action ${capture ? "is-active" : ""}`} onClick={() => { setCapture(!capture); notify(capture ? "Captura encerrada" : "Modo captura ativado"); }} title="Capturar palavras"><Feather size={17} /><span className="desktop-only">Capturar</span></button>
+          <button id="reader-edit-btn" className="icon-action desktop-only" onClick={() => notify("Editor disponível em breve")}><Maximize2 size={17} /> Editar texto</button>
           <button className="icon-action" onClick={() => setPanelOpen(!panelOpen)} title="Abrir painel"><PanelRight size={17} /></button>
           <button className="icon-action desktop-only" onClick={() => notify("Mais ações em breve")}><MoreHorizontal size={18} /></button>
         </div>
@@ -84,16 +87,16 @@ export default function Home() {
 
       <div className="rp-secondary-bar">
         <button className="pinyin-control" onClick={() => setShowPinyin(!showPinyin)} aria-pressed={showPinyin}><span className={`toggle-dot ${showPinyin ? "on" : ""}`} /> Pinyin <strong>{showPinyin ? "ligado" : "desligado"}</strong></button>
-        <div className="reading-progress"><span className="progress-label">Leitura</span><div className="progress-track"><span style={{ width: "42%" }} /></div><span className="progress-value">42%</span></div>
+        <div className="reading-progress knowledge-progress" aria-label={`${knownPercent}% das palavras conhecidas`}><span className="progress-label">Palavras conhecidas</span><div className="progress-track"><span style={{ width: `${knownPercent}%` }} /><i className="progress-dot" style={{ left: "34%" }} /><i className="progress-dot" style={{ left: "68%" }} /><i className="progress-dot" style={{ left: "86%" }} /></div><span className="progress-value">{knownPercent}%</span></div>
         <button className="mobile-only panel-open-button" onClick={() => setPanelOpen(true)}><Menu size={16} /> Painel</button>
       </div>
 
-      <div className="rp-vocab-bar">
-        <div className="vocab-summary"><span className="eyebrow">VOCABULÁRIO</span><strong>3 palavras nesta leitura</strong></div>
+      <div className="rp-vocab-bar" id="rp-vocab-bar">
+        <div className="vocab-summary"><span className="eyebrow">VOCABULÁRIO</span><strong>{knownPercent}% conhecidas · {knownCount} dominada{knownCount === 1 ? "" : "s"}</strong></div>
         <div className="vocab-stats"><span><i className="dot mastered" /> 1 dominada</span><span><i className="dot learning" /> 1 aprendendo</span><span><i className="dot unknown" /> 1 nova</span></div>
       </div>
 
-      {capture && <div className="rp-capture-bar"><Sparkles size={15} /><span>Modo captura ativo — selecione uma palavra para adicioná-la à margem.</span><button onClick={() => setCapture(false)}><X size={14} /></button></div>}
+      {capture && <div className="rp-capture-bar" id="rp-capture-bar"><Sparkles size={15} /><span>Modo captura ativo — selecione uma palavra para adicioná-la à margem.</span><button onClick={() => setCapture(false)}><X size={14} /></button></div>}
 
       <div className="rp-body" id="top">
         <article className="rp-text-col">
@@ -114,17 +117,18 @@ export default function Home() {
           <div className="reading-footer"><span><Bookmark size={15} /> 3 palavras marcadas</span><span>Atualizado hoje</span></div>
         </article>
 
-        <aside className={`rp-panel ${panelOpen ? "is-open" : ""}`} aria-label="Painel do leitor">
+        <aside id="reader-panel" className={`rp-panel ${panelOpen ? "is-open" : ""}`} aria-label="Painel do leitor">
           <div className="panel-mobile-head"><span className="sheet-handle" /><button onClick={() => setPanelOpen(false)} aria-label="Fechar painel"><X size={18} /></button></div>
           <div className="rp-tabs" role="tablist">{[["translation", "Tradução"], ["progress", "Progresso"], ["settings", "Ajustes"]].map(([key, label]) => <button key={key} className={`rp-tab ${activeTab === key ? "active" : ""}`} onClick={() => setActiveTab(key)} role="tab" aria-selected={activeTab === key}>{label}</button>)}</div>
           <div className="rp-panel-scroll-body">
             {activeTab === "translation" && <div className="panel-content">
-              <div className="panel-label"><span>PALAVRA SELECIONADA</span><span className="panel-count">{selectedWord.state === "mastered" ? "dominada" : selectedWord.state === "learning" ? "aprendendo" : "nova"}</span></div>
-              <div className="word-card"><div className="word-top"><span className="selected-hanzi">{selectedWord.hz}</span><button className="round-button" onClick={() => notify("Pronúncia reproduzida")}><Volume2 size={17} /></button></div><div className="word-pinyin">{selectedWord.py}</div><div className="word-meaning">{selectedWord.meaning}</div><div className="word-actions"><button onClick={copyWord}><Copy size={15} /> Copiar</button><button className={saved ? "is-saved" : ""} onClick={() => { setSaved(!saved); notify(saved ? "Marca removida" : "Palavra marcada"); }}><Bookmark size={15} /> {saved ? "Marcada" : "Marcar"}</button></div></div>
-              <div className="panel-section"><div className="section-heading"><span>Palavras da leitura</span><span className="small-muted">{visibleWords.length}/3</span></div><div className="search-box"><Search size={15} /><input placeholder="Buscar palavra" value={query} onChange={(event) => setQuery(event.target.value)} /></div><div className="word-list">{visibleWords.map((word) => <button key={word.hz} className={`word-row ${selected === word.hz ? "selected" : ""}`} onClick={() => setSelected(word.hz)}><span className={`dot ${word.state}`} /><span className="row-hanzi">{word.hz}</span><span className="row-meaning">{word.meaning}</span><ChevronDown size={14} /></button>)}</div></div>
+              <div className="panel-label"><span>PALAVRA SELECIONADA</span><span className="panel-count">{selectedWord.state === "mastered" ? "dominada" : selectedWord.state === "learning" ? "aprendendo" : "não dominada"}</span></div>
+              <button className="translation-direction" onClick={() => setTranslationDirection(translationDirection === "zh-pt" ? "pt-zh" : "zh-pt")}><span>{translationDirection === "zh-pt" ? "Chinês" : "Português"}</span><span className="direction-arrow">↔</span><span>{translationDirection === "zh-pt" ? "Português" : "Chinês"}</span></button>
+              <div className="word-card"><div className="word-top"><span className="selected-hanzi">{selectedWord.hz}</span><button className="round-button" onClick={() => notify("Pronúncia reproduzida")}><Volume2 size={17} /></button></div><div className="word-pinyin">{selectedWord.py}</div><div className="word-meaning"><span className="meaning-label">{translationDirection === "zh-pt" ? "significado" : "resultado"}</span>{translationDirection === "zh-pt" ? selectedWord.meaning : selectedWord.hz}</div><div className="word-actions"><button onClick={copyWord}><Copy size={15} /> Copiar</button><button className={saved ? "is-saved" : ""} onClick={() => { setSaved(!saved); notify(saved ? "Marca removida" : "Palavra marcada"); }}><Bookmark size={15} /> {saved ? "Marcada" : "Marcar"}</button></div></div>
+              <div className="panel-section"><div className="section-heading"><span>Palavras da leitura</span><span className="small-muted">{visibleWords.length}/3</span></div><div className="search-box"><Search size={15} /><input placeholder={translationDirection === "zh-pt" ? "Buscar hanzi ou pinyin" : "Buscar em português"} value={query} onChange={(event) => setQuery(event.target.value)} /></div><div className="word-list">{visibleWords.map((word) => <button key={word.hz} className={`word-row ${selected === word.hz ? "selected" : ""}`} onClick={() => setSelected(word.hz)}><span className={`dot ${word.state}`} /><span className="row-hanzi">{word.hz}</span><span className="row-meaning">{word.meaning}</span><ChevronDown size={14} /></button>)}</div></div>
               <button className="primary-button" onClick={() => setModalOpen(true)}><Plus size={16} /> Cadastrar palavra</button>
             </div>}
-            {activeTab === "progress" && <div className="panel-content"><div className="panel-label"><span>SESSÃO DE HOJE</span></div><div className="progress-card"><div className="progress-ring"><strong>42</strong><span>%</span></div><div><strong>Bom ritmo.</strong><p>Você concluiu 4 de 9 parágrafos.</p></div></div><div className="metric-list"><div><span>Tempo focado</span><strong>03:18</strong></div><div><span>Palavras revistas</span><strong>12</strong></div><div><span>Sequência atual</span><strong>4 dias</strong></div></div></div>}
+            {activeTab === "progress" && <div className="panel-content"><div className="panel-label"><span>CONHECIMENTO DAS PALAVRAS</span></div><div className="knowledge-card"><div className="knowledge-number"><strong>{knownPercent}</strong><span>%</span></div><div><strong>Vocabulário conhecido</strong><p>Percentual estimado a partir das palavras dominadas no seu vocabulário.</p></div></div><div className="metric-list"><div><span>Palavras dominadas</span><strong>{knownCount}</strong></div><div><span>Aprendendo</span><strong>{words.filter((word) => word.state === "learning").length}</strong></div><div><span>Não dominadas</span><strong>{words.filter((word) => word.state === "unknown").length}</strong></div></div><div className="knowledge-note"><Bookmark size={15} /><span>Marque palavras no texto para atualizar seu conhecimento lexical.</span></div></div>}
             {activeTab === "settings" && <div className="panel-content"><div className="panel-label"><span>CONFORTO DE LEITURA</span></div><div className="settings-card"><div className="setting-row"><div><strong>Mostrar pinyin</strong><small>Exibe a pronúncia abaixo do hanzi</small></div><button className={`switch ${showPinyin ? "on" : ""}`} onClick={() => setShowPinyin(!showPinyin)} aria-label="Alternar pinyin"><span /></button></div><div className="setting-row"><div><strong>Tamanho do hanzi</strong><small>{hzSize}px</small></div><div className="size-control"><button onClick={() => setHzSize(Math.max(22, hzSize - 2))}><Minus size={14} /></button><button onClick={() => setHzSize(Math.min(42, hzSize + 2))}><Plus size={14} /></button></div></div><div className="setting-row"><div><strong>Tamanho do pinyin</strong><small>{pySize}px</small></div><div className="size-control"><button onClick={() => setPySize(Math.max(10, pySize - 1))}><Minus size={14} /></button><button onClick={() => setPySize(Math.min(18, pySize + 1))}><Plus size={14} /></button></div></div></div><button className="secondary-button" onClick={() => { setHzSize(30); setPySize(13); setShowPinyin(true); notify("Ajustes restaurados"); }}><RotateCcw size={15} /> Restaurar padrões</button></div>}
           </div>
         </aside>
