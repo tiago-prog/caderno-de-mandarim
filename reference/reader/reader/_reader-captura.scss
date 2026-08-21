@@ -1,0 +1,75 @@
+/* ---------- Capture instruction bar ---------- */
+/* Em vez de uma camada extra, a barra de captura é uma faixa discreta
+   dentro da secondary-bar quando capture-mode está ativo.
+   A .rp-capture-bar standalone fica oculta — o estado é comunicado
+   pelo botão "Capturar" que muda de texto/cor na topbar. */
+.rp-capture-bar{
+  display: none;
+  flex-shrink: 0;
+  z-index: 2;
+  background: var(--seal);
+  color: #fff;
+  text-align: center;
+  padding: 8px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: 'Work Sans', sans-serif;
+  letter-spacing: .01em;
+}
+#reader-page.capture-mode .rp-capture-bar,
+.rp-body.capture-mode .rp-capture-bar,
+body.capture-mode .rp-capture-bar{ display: block; }
+#reader-page.capture-mode ruby.ruby-char,
+.rp-body.capture-mode ruby.ruby-char,
+body.capture-mode ruby.ruby-char{ cursor: crosshair; }
+
+/* char selection in reader */
+.char-selecting ruby, .char-selecting .ruby-punct { cursor:crosshair; touch-action: manipulation; }
+
+/* ── Âncora (primeiro toque) ── */
+ruby.anchor {
+  position: relative;
+  background: rgba(179, 58, 43, 0.15);
+  border-radius: 3px;
+  outline: 1.5px solid var(--seal);
+  outline-offset: 1px;
+  animation: anchor-pulse 1.2s ease-in-out infinite;
+}
+@keyframes anchor-pulse {
+  0%, 100% { outline-color: var(--seal); }
+  50%       { outline-color: transparent; }
+}
+
+/* ── Range selecionado (após segundo toque) ── */
+ruby.selected {
+  background: rgba(179, 58, 43, 0.18);
+  border-radius: 2px;
+}
+ruby.selected > span { background: transparent; } /* não duplicar com vocab-hit */
+
+/* legado sel-start / sel-range (sistema original, mantido por segurança) */
+ruby.sel-start > span, ruby.sel-range > span,
+ruby.sel-start, ruby.sel-range { background:rgba(167,59,41,.18); border-radius:2px; }
+ruby.sel-start > span::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--seal); border-radius:1px; }
+ruby.sel-start { position:relative; }
+.rp-action-seal{ background:var(--seal); border-color:var(--seal); color:#fff; }
+.rp-action-seal:hover{ opacity:.88; }
+
+/* body */
+.rp-body{
+  flex:1; display:flex; overflow:hidden;
+}
+
+/* text column */
+.rp-text-col{
+  flex:1; overflow-y:auto;
+  padding:40px clamp(20px, 5vw, 60px) 80px;
+  scroll-behavior:smooth;
+}
+/* constrain readable width */
+.rp-text-col > *{ max-width:640px; margin-left:auto; margin-right:auto; }
+
+/* ── Painel lateral fixo (Etapa 2) ──────────────────────────────
+   Desktop: coluna fixa à direita, sempre visível, sem abas flutuantes.
+   Contém: Tradução (sempre visível), Progresso (scroll), Ajustes (colapsável).
+   Mobile: vira drawer de baixo para cima (ver @media abaixo). */

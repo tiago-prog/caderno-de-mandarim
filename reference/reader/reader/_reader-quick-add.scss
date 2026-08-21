@@ -1,0 +1,166 @@
+.sel-sheet-handle {
+  width: 36px; height: 4px; border-radius: 2px;
+  background: var(--line);
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+.sel-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 8px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.sel-sheet-hanzi {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+.sel-sheet-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.sel-sheet-close:hover { color: var(--ink); }
+
+.sel-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 4px;
+  gap: 2px;
+}
+.sel-sheet-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 8px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  transition: background .12s;
+}
+.sel-sheet-btn:active,
+.sel-sheet-btn:hover { background: var(--paper-2); }
+.sel-sheet-icon { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+.sel-sheet-label { font-weight: 500; }
+.sel-sheet-btn--mark   .sel-sheet-label { color: var(--jade); }
+.sel-sheet-btn--register .sel-sheet-label { color: var(--seal); }
+
+/* Quick-add modal: inline over the reader, pre-filled from selection */
+#quick-add-overlay{
+  position:fixed; inset:0; z-index:220;
+  background:rgba(36,33,27,0.45); display:none;
+  align-items:center; justify-content:center;
+}
+#quick-add-overlay.active{ display:flex; }
+#quick-add-overlay .qa-modal{
+  background:var(--paper-3); border:1px solid var(--line); border-radius:0;
+  box-shadow:0 8px 32px rgba(36,33,27,0.22); padding:24px 28px;
+  width:min(480px, 92vw); display:flex; flex-direction:column; gap:14px;
+  max-height:90vh; overflow-y:auto; /* evita transbordamento vertical */
+}
+#quick-add-overlay .qa-modal h3{
+  margin:0; font-size:16px; color:var(--ink);
+  display:flex; align-items:center; justify-content:space-between;
+}
+#quick-add-overlay .qa-modal h3 button{
+  background:transparent; border:none; cursor:pointer; color:var(--ink-faint);
+  font-size:18px; line-height:1; padding:0;
+}
+#quick-add-overlay .qa-modal h3 button:hover{ color:var(--ink); }
+#quick-add-overlay .qa-field{ display:flex; flex-direction:column; gap:4px; }
+#quick-add-overlay .qa-field label{ font-size:11px; font-weight:600; color:var(--ink-faint); letter-spacing:.04em; text-transform:uppercase; }
+#quick-add-overlay .qa-field input,
+#quick-add-overlay .qa-field textarea{
+  border:1px solid var(--line); border-radius:3px; background:var(--paper);
+  padding:7px 10px; font-size:14px; font-family:inherit; color:var(--ink);
+  resize:vertical;
+}
+#quick-add-overlay .qa-field textarea{
+  font-family:'Noto Serif SC',serif; font-size:13px;
+}
+#quick-add-overlay .qa-field input[readonly]{
+  background:var(--paper-2); color:var(--ink-soft); cursor:default;
+}
+#quick-add-overlay .qa-field input:focus,
+#quick-add-overlay .qa-field textarea:focus{ outline:none; border-color:var(--seal); }
+#quick-add-overlay .qa-row{ display:flex; gap:10px; }
+#quick-add-overlay .qa-row .qa-field{ flex:1; }
+#quick-add-overlay .qa-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:4px; }
+/* no desktop o wrapper é só um flex column transparente */
+#quick-add-overlay .qa-fields-wrap{ display:flex; flex-direction:column; gap:14px; }
+
+/* ── Mobile: quick-add vira bottom sheet ── */
+@media (max-width: 780px){
+  #quick-add-overlay{
+    align-items:flex-end;    /* ancora o modal ao fundo */
+    justify-content:stretch;
+  }
+  #quick-add-overlay .qa-modal{
+    width:100%;
+    border-radius:14px 14px 0 0;
+    border-left:none; border-right:none; border-bottom:none;
+    box-shadow:0 -4px 24px rgba(36,33,27,0.18);
+    padding:0 0 max(20px, env(safe-area-inset-bottom));
+    max-height:85vh;
+    gap:0;
+  }
+  /* handle visual igual ao sel-sheet */
+  #quick-add-overlay .qa-modal::before{
+    content:'';
+    display:block;
+    width:36px; height:4px; border-radius:2px;
+    background:var(--line);
+    margin:12px auto 0;
+    flex-shrink:0;
+  }
+  #quick-add-overlay .qa-modal h3{
+    padding:14px 20px 10px;
+    font-size:15px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  #quick-add-overlay .qa-fields-wrap{
+    padding:16px 20px 0;
+    display:flex; flex-direction:column; gap:14px;
+    overflow-y:auto;
+    flex:1;
+  }
+  #quick-add-overlay .qa-row{ flex-direction:row; } /* hanzi+pinyin ficam lado a lado */
+  #quick-add-overlay .qa-actions{
+    padding:14px 20px;
+    border-top:1px solid var(--line-soft);
+    margin-top:0;
+    display:flex; gap:10px;
+  }
+  #quick-add-overlay .qa-actions .btn{
+    flex:1; padding:12px 0; font-size:14px; text-align:center;
+  }
+  /* animar entrada do sheet */
+  #quick-add-overlay.active .qa-modal{
+    animation: sheetSlideIn 200ms ease-out;
+  }
+}
+
+@media (max-width: 780px){
+  .app{ flex-direction:column; }
+  .sidebar{ width:100%; height:auto; position:relative; flex-direction:row; align-items:center; overflow-x:auto; }
+  .brand, .brand-sub{ display:none; }
+  nav.navlist{ flex-direction:row; }
+  .sidebar-stats{ display:none; }
+  .flashcard{ width: 260px; height:260px; }
+}

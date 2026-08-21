@@ -1,0 +1,18 @@
+#app-main {
+  /* mantém o display:block do estado visible; a tela entra/sai por opacity */
+  transition: opacity 250ms ease;
+}
+/* Quando o reader está ativo: app some e perde interatividade */
+body.reader-active #app-main {
+  opacity: 0;
+  pointer-events: none;
+  /* visibility:hidden depois da transição para não ficar acessível via teclado */
+  visibility: hidden;
+}
+
+/* Tela do avatar: some junto com o app */
+body.reader-active .user-avatar-container {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}

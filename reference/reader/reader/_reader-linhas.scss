@@ -1,0 +1,98 @@
+/* ---------- 3 independent font-size variables ----------
+   --rfs-hz   : hanzi characters          (default 26px)
+   --rfs-py   : pinyin ruby text          (default 11px)
+   --rfs-tr   : translation panel text    (default 15px)
+   Defaults live in :root so JS writes to documentElement and they
+   take effect immediately — no #reader-page override wins.
+--------------------------------------------------------- */
+:root{ --rfs-hz:26px; --rfs-py:11px; --rfs-tr:15px; }
+
+ruby{
+  /* Use native ruby rendering — browser aligns <rt> above each base character by spec.
+     Do NOT use display:flex/inline-flex: it overrides the ruby algorithm and breaks alignment. */
+  display:ruby;          /* re-assert native ruby display */
+  font-size: var(--rfs-hz);
+  margin: 0 1px;
+  vertical-align: bottom;
+  line-height: 1;
+}
+ruby rt{
+  display:ruby-text;     /* re-assert native rt display */
+  font-family: var(--font-pinyin);
+  font-size:var(--rfs-py); color: var(--seal);
+  line-height:1.3; text-align:center;
+  white-space:nowrap; letter-spacing:.01em;
+  user-select:none;
+  transition: font-size .2s ease, line-height .2s ease;
+}
+/* pinyin hidden: --rfs-py is set to 0 on #reader-page, which collapses
+   both the rt text and the padding-top of .ruby-wrap automatically */
+#reader-page.pinyin-hidden ruby rt,
+.rp-body.pinyin-hidden ruby rt{
+  font-size:0;
+  line-height:0;
+}
+/* ALL direct children of ruby (plain text node wrapper + vocab-hit span) get --rfs-hz */
+ruby rb,
+ruby > span{ font-family: var(--font-hanzi); font-size:var(--rfs-hz); font-weight:600; line-height:1; }
+.ruby-punct{ font-family: var(--font-hanzi); font-size:var(--rfs-hz); line-height:1; display:inline; vertical-align:bottom; }
+/* vocab-hit everywhere in the reader inherits --rfs-hz, overriding body/browser defaults */
+.rp-text-col .vocab-hit{ font-size:var(--rfs-hz) !important; font-family: var(--font-hanzi); line-height:1; }
+/* ruby-wrap: flex row so rubies wrap naturally; padding-top makes room for the <rt> row */
+.ruby-wrap{
+  display:flex; flex-wrap:wrap; align-items:flex-end; gap:0; line-height:1;
+  padding-top:calc(var(--rfs-py) * 1.6 + 6px); margin-bottom:10px;
+  transition: padding-top .2s ease;
+}
+
+.vocab-hit{ border-bottom:1.5px dotted var(--seal); cursor:pointer; padding:0 1px; border-radius:2px; }
+.vocab-hit:hover{ background: rgba(167,59,41,0.10); }
+
+/* ── Flash animation for newly added word ────────────────────────────────────
+   Timeline:
+     0%   → bright seal background (word just saved)
+     30%  → still bright (give user time to see it)
+     100% → faded back to normal vocab-hit style
+   Total: 2.6 s (0.4 s flash-in via animation-delay + 2.2 s fade keyframe)   */
+@keyframes vocabHitFlash {
+  0%   { background: rgba(167, 59, 41, 0.45); border-bottom-color: var(--seal); }
+  30%  { background: rgba(167, 59, 41, 0.38); }
+  100% { background: rgba(167, 59, 41, 0.00); }
+}
+.vocab-hit--new {
+  animation: vocabHitFlash 2.2s ease-out forwards;
+  border-bottom-color: var(--seal) !important;
+  border-bottom-width: 2px;
+}
+/* mastery level: box 1-2 = aprendendo (âmbar), box 4-5 = consolidado (jade) */
+.vocab-hit.box-weak { border-bottom-color:#d97706; background:rgba(217,119,6,.07); }
+.vocab-hit.box-weak:hover { background:rgba(217,119,6,.17); }
+.vocab-hit.box-strong { border-bottom-color:#4a9f6b; background:rgba(74,159,107,.07); }
+.vocab-hit.box-strong:hover { background:rgba(74,159,107,.17); }
+
+.known-vocab-chip{ display:inline-flex; align-items:baseline; gap:6px; background: var(--paper); border:1px solid var(--line-soft); border-radius:20px; padding:3px 10px 3px 12px; margin:0 6px 6px 0; font-size:12px; }
+.known-vocab-chip .hz{ font-family:'Noto Serif SC',serif; font-weight:600; font-size:13.5px; }
+.known-vocab-chip .py{ font-family:'JetBrains Mono',monospace; color: var(--seal); font-size:10.5px; }
+/* occurrence badge on word card */
+.word-occ-badge{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-faint); background:var(--paper-2); border:1px solid var(--line-soft); border-radius:10px; padding:1px 6px; margin-left:4px; vertical-align:middle; white-space:nowrap; cursor:default; }
+
+/* line-level speak button */
+.line-speak{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; border-radius:3px;
+  border:1px solid var(--line-soft); background: transparent;
+  font-size:11px; cursor:pointer; color: var(--ink-faint);
+  margin-left:6px; vertical-align:middle; flex-shrink:0;
+}
+.line-speak:hover{ color: var(--seal); border-color: var(--seal-soft); }
+
+/* =====================================================================
+   MOBILE / TOUCH OVERRIDES
+   ===================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  .word-card .actions { opacity: 1; }
+  .mini-btn { width: 36px; height: 36px; font-size: 14px; }
+  .audio-btn { width: 32px; height: 32px; font-size: 14px; }
+  /* Anchor popup mobile: touch targets confortáveis */
+  .sel-anchor-btn { min-height: 44px; padding: 8px 13px; font-size: 13px; }
+}

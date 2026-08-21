@@ -1,0 +1,46 @@
+/* ---------- Reader: status bar (Concluir / Concluído) ---------- */
+.rp-status-bar{
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rp-status-label{
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Work Sans', sans-serif;
+  white-space: nowrap;
+}
+.rp-status--completed{
+  color: var(--jade);
+}
+.rp-action-complete{
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fff;
+}
+.rp-action-complete:hover{ opacity: .88; }
+.rp-status-secondary{
+  font-size: 11px;
+  padding: 4px 10px;
+  color: var(--ink-faint);
+}
+.rp-status-secondary:hover{ color: var(--ink); }
+
+@media (max-width: 780px){
+  .rp-status-bar{ margin-left: 0; }
+  .rp-secondary-bar{ flex-wrap: wrap; gap: 8px; height: auto; min-height: 40px; max-height: 80px; padding: 6px 14px; }
+}
+.audio-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:3px;
+  border:1px solid var(--line); background: var(--paper-3);
+  font-size:12px; cursor:pointer; color: var(--ink-soft);
+  padding:0; line-height:1; flex-shrink:0;
+}
+.audio-btn:hover{ color: var(--seal); background: var(--paper-2); }
+
+/* vocab-tooltip e sel-popup legados: ocultos pelos novos seletores abaixo */
+
+/* ── Bottom sheet de seleção (mobile) ── */
+/* Overlay: cobre toda a área do reader (que já é position:fixed) */

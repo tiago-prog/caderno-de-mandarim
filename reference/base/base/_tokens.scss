@@ -1,0 +1,38 @@
+:root{
+  /* ── Identidade Visual: Papel e Tinta ── */
+  --paper: #ECE4D3;       /* fundo geral — pergaminho quente original */
+  --paper-2: #E1D6BE;     /* hover / sunken */
+  --paper-3: #F4EEE0;     /* cards e superfícies elevadas */
+  --paper-card: #EDE5D2;  /* cards dentro do fundo principal (contraste sutil) */
+  --ink: #2b2620;
+  --ink-soft: #5B5548;
+  --ink-faint: #8B8471;
+  --seal: #b33a2b;
+  --seal-red: #b33a2b;
+  --seal-soft: #c9614e;
+  --jade: #46614F;
+  --jade-soft: #6F8B78;
+  --line: #C6B99B;
+  --line-soft: #D8CDAF;
+  --shadow: 0 4px 12px rgba(0,0,0,0.04);
+  /* ── Fontes ── */
+  --font-hanzi: 'Noto Serif SC', serif;
+  --font-pinyin: 'JetBrains Mono', monospace;
+  --font-ui: 'Work Sans', sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(167, 59, 41, 0.05), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgba(70, 97, 79, 0.04), transparent 50%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.hanzi{ font-family: var(--font-hanzi); }
+.mono{ font-family: var(--font-pinyin); }
+
+.app{ display:flex; min-height:100vh; }

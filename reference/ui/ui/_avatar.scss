@@ -1,0 +1,123 @@
+/* ── Avatar pós-login ── */
+.user-avatar-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  cursor: pointer;
+  /* Oculto por padrão; o JS o revela via .avatar-ready após render() */
+  display: none;
+}
+/* Revelado pelo JS: avatarView.render() adiciona esta classe */
+.user-avatar-container.avatar-ready {
+  display: block;
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--seal);
+  object-fit: cover;
+  display: block;
+}
+/* Text-initial fallback when the photo can't load */
+.user-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--seal);
+  color: #fff;
+  font-family: var(--font-ui, 'Work Sans', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--seal);
+  user-select: none;
+}
+/* Dropdown: toggle via .open (JS usa classList.toggle('open')) */
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--paper-3, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(43,38,32,0.13);
+  padding: 14px 18px;
+  min-width: 190px;
+  z-index: 101;
+}
+.user-dropdown.open { display: block; }
+.user-dropdown .user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.user-dropdown .user-email {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+.user-dropdown .logout-btn {
+  font-size: 13px;
+  color: var(--seal);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  font-weight: 500;
+  font-family: inherit;
+}
+.user-dropdown .logout-btn:hover { text-decoration: none; }
+
+/* ── Avatar mobile: touch target 44 px ── */
+@media (hover: none) and (pointer: coarse) {
+  .user-avatar-container {
+    width: 44px;
+    height: 44px;
+  }
+  .user-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  .user-dropdown {
+    right: 0;
+    min-width: 220px;
+    box-shadow: 0 6px 24px rgba(36,33,27,0.22);
+  }
+  .user-dropdown .logout-btn {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+  .user-dropdown .user-name  { font-size: 15px; }
+  .user-dropdown .user-email { font-size: 12px; }
+}
+
+/* Mobile: encostar no canto sem sobrepor nada */
+@media (max-width: 780px) {
+  .user-avatar-container {
+    top: 8px;
+    right: 8px;
+  }
+  .user-avatar,
+  .user-avatar-fallback {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-seal      { animation: none; }
+  .login-page.exit { animation: none; }
+  .app-main        { animation: none; opacity: 1; }
+  .login-loader    { animation: none; }
+}
