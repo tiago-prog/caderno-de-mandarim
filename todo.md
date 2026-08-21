@@ -1,15 +1,11 @@
-# Implementação da revisão de produto
+# Correção de controles do leitor e cards
 
-- [x] Revisar a tela de login original e adaptar seus elementos visuais ao novo aplicativo.
-- [x] Revisar o comportamento de animação, virada e áudio dos flashcards legados.
-- [x] Compactar o card de leitura do dashboard com trecho curto e reticências.
-- [x] Substituir caixas SRS por categorias compreensíveis com legenda pedagógica.
-- [x] Criar a central de revisão com estatísticas e modos agendado e prática livre.
-- [x] Implementar prática livre sem persistir agenda, streak ou estatísticas.
-- [x] Armazenar e editar traduções segmentadas por sentença.
-- [x] Mostrar conclusão no leitor e permitir desconcluir de modo persistido.
-- [x] Aplicar transições suaves, feedback sonoro e microanimações acessíveis.
-- [x] Validar todos os fluxos em desktop e mobile e salvar a revisão.
-- [x] Ampliar a capacidade de segmentos de tradução para textos longos sem truncamento.
-- [x] Converter com segurança traduções legadas quando o pareamento por sentença for confiável.
-- [x] Cobrir por teste a conclusão reversível e a persistência de traduções por sentença.
+- [x] Diagnosticar a sobreposição entre Capturar, painel e controle móvel do leitor.
+- [x] Fixar os controles móveis de painel e captura em uma área acessível durante a leitura.
+- [x] Garantir que popup de seleção e painel inferior tenham camadas e posicionamento não conflitantes.
+- [x] Compactar os cards da aba Textos para mostrar apenas uma prévia curta e reticências.
+- [x] Revisar a composição dos cards de Palavras com inspiração no sistema visual legado.
+- [x] Aplicar os refinamentos também aos cards de palavras do dashboard.
+- [x] Validar os comportamentos e os layouts em desktop e mobile.
+- [x] Validar no mobile a sequência painel aberto, Capturar ativo e seleção de palavra sem sobreposição ou duplicidade.
+- [x] Salvar e entregar a correção revisada.
