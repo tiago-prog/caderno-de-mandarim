@@ -1,11 +1,10 @@
-# Nova prévia baseada no JavaScript original
+# Refinamento de pinyin e tradução
 
-- [x] Definir o modelo de demonstração equivalente a `TextModel`, `ReaderState` e palavras com `box`.
-- [x] Implementar carregamento demonstrativo por `id` e estados de texto compatíveis com o fluxo original.
-- [x] Renderizar caracteres como unidades selecionáveis com pinyin e destaques de vocabulário.
-- [x] Implementar seleção de caractere/range com popup desktop e bottom sheet mobile.
-- [x] Implementar tradução sentença a sentença com destaque bidirecional entre original e tradução.
-- [x] Implementar progresso lexical derivado de caracteres únicos e caixas SRS.
-- [x] Manter captura, marcar, cadastrar, copiar, áudio e preferências de pinyin funcionais na prévia.
-- [x] Testar desktop, mobile, TypeScript e build.
-- [x] Salvar e entregar a nova versão temporária.
+- [x] Renderizar pinyin individual diretamente acima de cada hanzi.
+- [x] Garantir que hanzi e pinyin permaneçam agrupados quando a linha quebrar no mobile.
+- [x] Remover a linha de pinyin global abaixo do hanzi para evitar ambiguidade.
+- [x] Manter a tradução abaixo de cada bloco como leitura principal.
+- [x] Reduzir a repetição da tradução no painel e deixá-la como apoio compacto/sincronizado.
+- [x] Preservar a captura, seleção, marcação e cadastro após a mudança estrutural.
+- [x] Validar desktop, mobile, TypeScript e build.
+- [x] Salvar e entregar a revisão.

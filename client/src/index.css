@@ -81,3 +81,19 @@ button { cursor:pointer; }
 .mobile-selection-overlay { display:none; }.mobile-selection-sheet { display:none; }
 @media (max-width:680px) { .sel-anchor-popup { display:none; }.mobile-selection-overlay { display:block;position:fixed;inset:0;z-index:44;background:rgba(23,42,53,.26);backdrop-filter:blur(2px); }.mobile-selection-sheet { display:block;position:fixed;z-index:45;left:0;right:0;bottom:0;padding:13px 16px 26px;background:var(--paper-3);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -16px 50px rgba(23,42,53,.18);animation:sheet-in .22s var(--ease-out); }.selection-sheet-title{display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}.selection-sheet-title button{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--paper-2);color:var(--ink-soft)}.selection-sheet-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.selection-sheet-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:70px;padding:8px 4px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink-soft);font-size:10px}.selection-sheet-actions button:nth-child(3){color:var(--jade)}.selection-sheet-actions button:nth-child(4){color:var(--seal-dark)} }
 @keyframes sheet-in { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+/* Refinamento: cada hanzi carrega seu pinyin acima, como uma unidade indivisível. */
+.hanzi-line { display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 .015em; }
+.ruby-char { display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-end; vertical-align:middle; white-space:nowrap; break-inside:avoid; min-width:.82em; line-height:1.08; padding-top:.3em; }
+.ruby-char rt { order:-1; display:block; min-height:1.2em; margin-bottom:.16em; color:var(--seal-dark); font:600 var(--py-size, 13px)/1.05 'JetBrains Mono',monospace; letter-spacing:-.04em; }
+.ruby-char rt:empty { min-height:0; margin:0; }
+.punct { display:inline-block; align-self:flex-end; line-height:1.08; }
+.translation-support { margin:8px 0 22px; padding:13px 14px; border-left:2px solid var(--seal); background:rgba(200,100,74,.055); color:var(--ink-soft); font-size:12.5px; line-height:1.65; }
+.translation-support p { margin:5px 0 0; }
+.support-kicker { color:var(--seal-dark); font:600 9px/1 'JetBrains Mono',monospace; letter-spacing:.11em; }
+@media (max-width:680px) {
+  .hanzi-line { gap:0 .01em; }
+  .ruby-char { min-width:.92em; padding-top:.36em; }
+  .ruby-char rt { font-size:clamp(9px,2.8vw,12px); margin-bottom:.22em; }
+  .translation-line { margin-top:15px; }
+}
