@@ -34,6 +34,24 @@
 @media(max-width:960px){.vocab-card-grid-recent{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.text-card{min-height:210px}.vocab-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vocab-card-grid-recent{grid-template-columns:repeat(2,minmax(0,1fr))}.vocab-card-box{min-height:124px}.vocab-hanzi{font-size:37px}.vocab-card-meta{min-height:72px;padding:9px 10px 10px}.vocab-card-meaning{font-size:11px}.vocab-card-actions{opacity:1}.vocab-card.interactive .vocab-status{opacity:0}}
 
+/* Leitor móvel: painel lateral de largura limitada, independente da leitura. */
+.reader-panel-backdrop{display:none}
+@media(max-width:720px){
+  .reader-panel{z-index:86;top:58px;bottom:0;left:auto;width:min(84vw,336px);height:calc(100dvh - 58px);border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-18px 0 50px rgba(23,42,53,.18);transform:translateX(104%);transition:transform .24s var(--ease-out);will-change:transform}
+  .reader-panel.open{transform:translateX(0)}
+  .reader-panel-handle{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;height:62px;padding:0 12px 0 17px;border-bottom:1px solid var(--line);background:var(--paper-3)}
+  .reader-panel-handle>span{color:var(--ink);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+  .reader-panel-handle>i{width:1px;height:19px;border-radius:0;background:var(--line)}
+  .reader-panel-handle button{position:static;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
+  .reader-tabs{height:50px;padding:0 11px;background:var(--paper-3)}
+  .reader-tabs button{flex:1;padding:0 5px;font-size:9px}
+  .reader-panel-scroll{height:calc(100dvh - 170px);padding:19px 16px 36px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .reader-panel-backdrop{position:fixed;z-index:85;top:58px;right:0;bottom:0;left:0;display:block;border:0;background:rgba(23,42,53,.24);backdrop-filter:blur(1px)}
+  .reader-overlay{z-index:90}
+  .selection-sheet{z-index:91}
+  .modal-backdrop{z-index:100}
+}
+
 /* Leitor móvel: controles de leitura permanecem no viewport e nunca disputam a área inferior. */
 @media(max-width:720px){
   .reader-shell{padding-top:58px}

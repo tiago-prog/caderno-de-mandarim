@@ -8,6 +8,10 @@ export function toggleCaptureSurface(state: ReaderSurfaceState): ReaderSurfaceSt
   return { capture, panelOpen: capture ? false : state.panelOpen };
 }
 
+export function openPanelSurface(): ReaderSurfaceState {
+  return { capture: false, panelOpen: true };
+}
+
 export function closePanelForSelection(): false {
   return false;
 }
