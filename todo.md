@@ -1,10 +1,11 @@
-# Revisão funcional do leitor
+# Nova prévia baseada no JavaScript original
 
-- [x] Remover a métrica de leitura por parágrafos e todo o texto de “ritmo” ou “sessão de hoje”.
-- [x] Substituir a barra de progresso de leitura pela porcentagem real de palavras conhecidas.
-- [x] Manter os estados de vocabulário: dominada, aprendendo e não dominada/nova.
-- [x] Preservar a busca das palavras presentes no texto e adaptar o resumo para conhecimento lexical.
-- [x] Avaliar e incluir tradução bidirecional no painel, com uma troca clara entre chinês → português e português → chinês.
-- [x] Reforçar visualmente o botão de captura para ficar opaco e mais evidente.
-- [x] Revisar pontos de integração e IDs/fluxos esperados pelo leitor original para facilitar a substituição no aplicativo real.
-- [x] Testar desktop, mobile e TypeScript após as alterações.
+- [x] Definir o modelo de demonstração equivalente a `TextModel`, `ReaderState` e palavras com `box`.
+- [x] Implementar carregamento demonstrativo por `id` e estados de texto compatíveis com o fluxo original.
+- [x] Renderizar caracteres como unidades selecionáveis com pinyin e destaques de vocabulário.
+- [x] Implementar seleção de caractere/range com popup desktop e bottom sheet mobile.
+- [x] Implementar tradução sentença a sentença com destaque bidirecional entre original e tradução.
+- [x] Implementar progresso lexical derivado de caracteres únicos e caixas SRS.
+- [x] Manter captura, marcar, cadastrar, copiar, áudio e preferências de pinyin funcionais na prévia.
+- [x] Testar desktop, mobile, TypeScript e build.
+- [x] Salvar e entregar a nova versão temporária.
