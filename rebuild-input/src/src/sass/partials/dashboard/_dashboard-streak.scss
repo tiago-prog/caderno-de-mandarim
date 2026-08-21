@@ -1,0 +1,30 @@
+/* ---------- Dashboard — Streak Card ---------- */
+.dash-streak-card{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid #C8813A;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+}
+.dsc-icon{
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.dsc-body{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dsc-count{
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dsc-sub{
+  font-size: 12px;
+  color: var(--ink-soft);
+}

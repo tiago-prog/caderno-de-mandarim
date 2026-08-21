@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生词本 · Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="login-page" id="login-page">
+
+    <!-- Marca d'água central -->
+    <div class="login-watermark" aria-hidden="true">词</div>
+
+    <!-- Ponto vermelho (detalhe de identidade visual) -->
+    <div class="login-red-dot" aria-hidden="true"></div>
+
+    <!-- Detalhe de canto -->
+    <div class="login-watermark-corner" aria-hidden="true">生词本</div>
+
+    <!-- Conteúdo principal -->
+    <div class="login-content">
+
+      <!-- Selo/stamp -->
+      <div class="login-seal" tabindex="0" aria-label="Shēngcíběn — Caderno de novas palavras">
+        词
+        <span class="seal-tooltip">shēngcíběn</span>
+      </div>
+
+      <!-- Título em hanzi grande -->
+      <div class="login-title">生词本</div>
+
+      <!-- Linha decorativa -->
+      <div class="login-decorative-line" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <!-- Subtítulo -->
+      <p class="login-subtitle">Caderno de Vocabulário em Mandarim</p>
+
+      <!-- Botão Google -->
+      <a class="login-google-btn" href="/api/auth/google">
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/>
+          <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/>
+          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/>
+        </svg>
+        Entrar com Google
+      </a>
+
+    </div>
+
+    <!-- Rodapé -->
+    <div class="login-footer">
+      <div class="login-footer-chinese">学而时习之，不亦说乎</div>
+      <div class="login-footer-portuguese">Aprender e praticar constantemente — não é isso uma alegria?</div>
+    </div>
+
+    <!-- Loader (ativo via JS após clicar no botão) -->
+    <div class="login-loader" id="login-loader" aria-hidden="true"></div>
+
+  </div>
+
+  <script>
+    // Mostra o loader ao clicar no botão de login
+    document.querySelector('.login-google-btn')?.addEventListener('click', () => {
+      document.getElementById('login-loader')?.classList.add('active');
+      document.getElementById('login-page')?.classList.add('exit');
+    });
+  </script>
+
+</body>
+</html>

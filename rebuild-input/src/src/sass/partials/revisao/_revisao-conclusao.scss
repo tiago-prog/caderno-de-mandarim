@@ -1,0 +1,72 @@
+/* ---------- Review — Tela de Conclusão ---------- */
+.review-end{
+  display:flex; flex-direction:column; align-items:center;
+  gap:18px; padding:48px 16px 40px; max-width:360px; margin:0 auto;
+  text-align:center;
+}
+
+/* Carimbo 完 standalone — grande, sem position:absolute */
+.re-end-stamp{
+  width:120px; height:120px;
+  border:4px double #b33a2b;
+  color:#b33a2b;
+  font-family:var(--font-hanzi);
+  font-weight:900;
+  font-size:64px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: inset 0 0 18px rgba(179,58,43,0.18),
+              0 0 0 2px rgba(179,58,43,0.08);
+  position:relative;           /* âncora o after, sem sair do fluxo */
+  flex-shrink:0;
+  animation: reEndStampIn 0.3s cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+@keyframes reEndStampIn{
+  0%  { transform: scale(1.5) rotate(var(--rot,0deg)); opacity:0; }
+  100%{ transform: scale(1)   rotate(var(--rot,0deg)); opacity:1; }
+}
+
+.re-end-title{
+  font-family:'Noto Serif SC', 'Noto Serif', Georgia, serif;
+  font-size:22px; font-weight:600; color:var(--ink); margin:0;
+}
+.re-end-count{ font-size:14px; color:var(--ink-soft); }
+
+.re-end-incentive{
+  font-size:13px; color:var(--ink-soft);
+  line-height:1.55; max-width:280px;
+  padding:12px 14px;
+  background:var(--paper-alt,#f5f0e8);
+  border-radius:6px;
+}
+
+.re-end-actions{
+  display:flex; flex-direction:column; gap:10px; width:100%;
+}
+.re-end-btn-practice{
+  padding:10px 0; font-size:14px; font-weight:600;
+  border:2px solid #b33a2b; border-radius:6px;
+  background:transparent; color:#b33a2b;
+  cursor:pointer; transition:background .15s, color .15s;
+  font-family:inherit;
+}
+.re-end-btn-practice:hover{ background:#b33a2b; color:#fff; }
+.re-end-btn-back{
+  padding:10px 0; font-size:14px;
+  border:1.5px solid var(--border,#d8d0c4); border-radius:6px;
+  background:transparent; color:var(--ink-soft);
+  cursor:pointer; transition:background .15s;
+  font-family:inherit;
+}
+.re-end-btn-back:hover{ background:var(--paper-alt,#f5f0e8); }
+
+/* =====================================================================
+   SISTEMA DE TELAS MUTUAMENTE EXCLUSIVAS — app ↔ reader
+   =====================================================================
+   Duas telas ocupam o mesmo espaço (position:fixed, inset:0).
+   A troca é feita com fade de 250 ms via opacity + pointer-events.
+   A classe .reader-active no <body> controla qual tela está visível.
+
+   prefers-reduced-motion: troca instantânea (sem animação).
+   ===================================================================== */
+
+/* Tela do app */

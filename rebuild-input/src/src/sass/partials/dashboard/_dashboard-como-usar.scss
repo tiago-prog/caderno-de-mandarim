@@ -1,0 +1,54 @@
+/* ══════════════════════════════════
+   Botão "Como usar" no dashboard
+   ══════════════════════════════════ */
+.dash-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.btn-how-to-use {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background .15s ease-out, color .15s ease-out, border-color .15s ease-out;
+}
+.btn-how-to-use:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+.btn-how-to-use__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════
+   Painel lateral "Como usar"
+   ══════════════════════════════════ */
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 33, 27, 0.35);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}

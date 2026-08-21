@@ -1,0 +1,13 @@
+/* ── App principal (oculto até autenticação) ── */
+.app-main {
+  display: none;
+  opacity: 0;
+  animation: appEnter 0.35s ease-out 0.1s forwards;
+  /* A transição de opacity do sistema reader-active é herdada quando
+     display:block estiver ativo. Quando display:none, a transição não dispara. */
+}
+.app-main.visible { display: block; }
+@keyframes appEnter {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

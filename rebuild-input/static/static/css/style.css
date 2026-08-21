@@ -1,0 +1,4897 @@
+@charset "UTF-8";
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  font-size: 1.1rem;
+}
+
+.sidebar {
+  width: 12rem;
+  background: var(--paper-3);
+  border-right: 1px solid var(--line);
+  padding: 2rem 1rem;
+}
+
+main.content {
+  flex: 1;
+  padding: 40px 44px 80px;
+  max-width: 1120px;
+}
+main.content .view {
+  display: none;
+}
+main.content .active {
+  display: block;
+}
+
+:root {
+  /* ── Identidade Visual: Papel e Tinta ── */
+  --paper: #ECE4D3; /* fundo geral — pergaminho quente original */
+  --paper-2: #E1D6BE; /* hover / sunken */
+  --paper-3: #F4EEE0; /* cards e superfícies elevadas */
+  --paper-card: #EDE5D2; /* cards dentro do fundo principal (contraste sutil) */
+  --ink: #2b2620;
+  --ink-soft: #5B5548;
+  --ink-faint: #8B8471;
+  --seal: #b33a2b;
+  --seal-red: #b33a2b;
+  --seal-soft: #c9614e;
+  --jade: #46614F;
+  --jade-soft: #6F8B78;
+  --line: #C6B99B;
+  --line-soft: #D8CDAF;
+  --shadow: 0 4px 12px rgba(0,0,0,0.04);
+  /* ── Fontes ── */
+  --font-hanzi: 'Noto Serif SC', serif;
+  --font-pinyin: 'JetBrains Mono', monospace;
+  --font-ui: 'Work Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse at 20% 10%, rgba(167, 59, 41, 0.05), transparent 50%), radial-gradient(ellipse at 85% 90%, rgba(70, 97, 79, 0.04), transparent 50%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.hanzi {
+  font-family: var(--font-hanzi);
+}
+
+.mono {
+  font-family: var(--font-pinyin);
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  background: var(--paper-3);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.brand .glyph {
+  font-family: "Noto Serif SC", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--seal);
+  line-height: 1;
+}
+
+.brand .word {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  margin-bottom: 30px;
+}
+
+nav.navlist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.navitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  transition: background 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+  user-select: none;
+}
+
+.navitem .tag {
+  font-family: "Noto Serif SC", serif;
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.navitem:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.navitem.active {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.navitem.active .tag {
+  color: var(--seal);
+}
+
+.nav-label-mobile {
+  display: none;
+}
+
+.sidebar-stats {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.stat-row .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--seal);
+}
+
+.stat-row .label {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Main ---------- */
+main.content {
+  flex: 1;
+  padding: 40px 44px 80px;
+  max-width: 1120px;
+}
+
+.view {
+  display: none;
+  animation: fadein 0.25s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.view-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-family: var(--font-pinyin);
+  font-size: 11px;
+  color: var(--seal);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+h1.title {
+  font-family: var(--font-hanzi);
+  font-weight: 700;
+  font-size: 28px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+input[type=text], input[type=search], textarea, select {
+  font-family: var(--font-ui);
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease-out;
+}
+
+input[type=text]:focus, textarea:focus, select:focus {
+  border-color: var(--seal-soft);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.btn {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-3);
+  padding: 9px 16px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s ease-out, transform 0.1s ease-out;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.secondary:hover {
+  background: var(--paper-2);
+}
+
+.btn.seal {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.btn.jade {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.btn-icon:hover {
+  background: var(--paper-2);
+  color: var(--seal);
+}
+
+/* ---------- Modal ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 33, 27, 0.45);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 20px;
+  overflow-y: auto;
+  z-index: 70;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--paper-3);
+  /* Moldura dupla: borda externa + padding interno + borda interna via outline */
+  border: 1px solid var(--line);
+  outline: 4px solid var(--paper-3);
+  box-shadow: 0 0 0 5px var(--line), 0 8px 30px rgba(0, 0, 0, 0.12);
+  border-radius: 0;
+  width: 100%;
+  max-width: 560px;
+  padding: 26px 28px;
+}
+
+.modal h2 {
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.field {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.field input, .field textarea {
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 70px;
+  font-family: "Noto Serif SC", serif;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row .field {
+  flex: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* dirty-state confirmation panel — rendered inside .modal */
+.modal {
+  position: relative;
+}
+
+.modal-confirm {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: rgba(245, 241, 232, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 10;
+  padding: 32px 28px;
+  text-align: center;
+  animation: fadein 0.15s ease;
+}
+
+.modal-confirm-msg strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.modal-confirm-msg p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.modal-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  z-index: 300;
+  background: var(--ink);
+  color: var(--paper-3);
+  padding: 12px 20px;
+  border-radius: 0;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgba(36, 33, 27, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  max-width: min(400px, 90vw);
+  text-align: center;
+  white-space: pre-line;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* no reader: sobe para não sobrepor o painel inferior no mobile */
+body.reader-open .toast {
+  bottom: 60px;
+}
+
+@media (max-width: 780px) {
+  .toast {
+    bottom: 80px;
+  } /* acima da navbar mobile */
+  body.reader-open .toast {
+    bottom: 96px;
+  } /* acima do painel fechado (44px) + navbar */
+}
+/* ========== Phonetic view ========== */
+.ph-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.ph-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+/* ══════════════════════════════════════════
+   TELA DE LOGIN
+   ══════════════════════════════════════════ */
+.login-page {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse at 20% 80%, rgba(43, 38, 32, 0.02) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(179, 58, 43, 0.01) 0%, transparent 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-hanzi);
+  font-size: clamp(200px, 35vw, 350px);
+  font-weight: 900;
+  color: rgba(43, 38, 32, 0.03);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.login-watermark-corner {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  font-family: var(--font-hanzi);
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(43, 38, 32, 0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.login-red-dot {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 12px;
+  height: 12px;
+  background: var(--seal-red);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.login-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.login-seal {
+  width: 84px;
+  height: 84px;
+  border: 3px double var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-hanzi);
+  font-weight: 900;
+  font-size: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 10px rgba(179, 58, 43, 0.12);
+  transform: rotate(-3deg);
+  margin-bottom: 24px;
+  position: relative;
+  cursor: help;
+  animation: stampIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.login-seal .seal-tooltip {
+  display: none;
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.login-seal .seal-tooltip::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+}
+
+.login-seal:hover .seal-tooltip,
+.login-seal:focus .seal-tooltip {
+  display: block;
+}
+
+@keyframes loginStampIn {
+  0% {
+    transform: scale(1.4) rotate(-3deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+.login-title {
+  font-family: var(--font-hanzi);
+  font-size: clamp(42px, 7vw, 64px);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.login-decorative-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.login-decorative-line .line {
+  width: 48px;
+  height: 2px;
+  background: var(--seal-red);
+}
+
+.login-decorative-line .diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--seal-red);
+  transform: rotate(45deg);
+}
+
+.login-subtitle {
+  font-size: 17px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.login-google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0 36px;
+  height: 50px;
+  min-width: 260px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-google-btn:hover {
+  border-color: var(--seal-red);
+  box-shadow: 0 2px 8px rgba(179, 58, 43, 0.08);
+}
+
+.login-google-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.login-footer {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 1;
+}
+
+.login-footer-chinese {
+  font-family: var(--font-hanzi);
+  font-size: 15px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.login-footer-portuguese {
+  font-size: 11px;
+  color: #c4bfb4;
+  font-style: italic;
+}
+
+.login-loader {
+  display: none;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-top-color: var(--seal-red);
+  border-radius: 50%;
+  animation: loginSpin 0.8s linear infinite;
+  z-index: 5;
+}
+
+.login-loader.active {
+  display: block;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.login-page.exit {
+  animation: loginExit 0.3s ease-in-out forwards;
+}
+
+@keyframes loginExit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+main.content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Marca d'água tipográfica: ideograma gigante de fundo */
+.watermark {
+  position: absolute;
+  font-family: var(--font-hanzi);
+  font-weight: 900;
+  font-size: clamp(180px, 22vw, 300px);
+  color: rgba(100, 72, 44, 0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  line-height: 1;
+  /* Canto superior direito — totalmente dentro do container */
+  top: 0;
+  right: 0;
+}
+
+/* Variante: canto inferior esquerdo */
+.watermark.watermark--bl {
+  top: auto;
+  bottom: 0;
+  right: auto;
+  left: 0;
+}
+
+/* Garante que o conteúdo das views fique acima da marca d'água */
+.view > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Sistema 印章 (Yìnzhāng) — Carimbo de Conquista ── */
+.seal-stamp {
+  width: 80px;
+  height: 80px;
+  border: 3px double var(--seal-red);
+  color: var(--seal-red);
+  font-family: var(--font-hanzi);
+  font-weight: 900;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 10px rgba(179, 58, 43, 0.15);
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  /* A rotação é injetada via JS como var(--rot) */
+  animation: stampIn 0.3s ease-out forwards;
+}
+
+@keyframes stampIn {
+  0% {
+    transform: scale(1.5) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+}
+@keyframes onboarding-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+.onboarding-tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--paper-3);
+  padding: 14px 18px;
+  border-radius: 0;
+  box-shadow: 0 6px 20px rgba(36, 33, 27, 0.28);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  white-space: nowrap;
+  flex-wrap: wrap;
+  max-width: min(520px, 92vw);
+}
+
+.onboarding-tip__icon {
+  color: var(--seal-soft);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.onboarding-tip__msg {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  font-weight: 500;
+}
+
+.onboarding-tip__cta {
+  padding: 7px 14px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.onboarding-tip__dismiss {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(236, 228, 211, 0.55);
+  font-size: 14px;
+  padding: 2px 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.12s;
+}
+
+.onboarding-tip__dismiss:hover {
+  color: var(--paper-3);
+}
+
+@media (max-width: 780px) {
+  .onboarding-overlay {
+    bottom: 96px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+  }
+  @keyframes onboarding-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .onboarding-tip {
+    white-space: normal;
+  }
+}
+/* ── App principal (oculto até autenticação) ── */
+.app-main {
+  display: none;
+  opacity: 0;
+  animation: appEnter 0.35s ease-out 0.1s forwards;
+  /* A transição de opacity do sistema reader-active é herdada quando
+     display:block estiver ativo. Quando display:none, a transição não dispara. */
+}
+
+.app-main.visible {
+  display: block;
+}
+
+@keyframes appEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ── Avatar pós-login ── */
+.user-avatar-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  cursor: pointer;
+  /* Oculto por padrão; o JS o revela via .avatar-ready após render() */
+  display: none;
+}
+
+/* Revelado pelo JS: avatarView.render() adiciona esta classe */
+.user-avatar-container.avatar-ready {
+  display: block;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--seal);
+  object-fit: cover;
+  display: block;
+}
+
+/* Text-initial fallback when the photo can't load */
+.user-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--seal);
+  color: #fff;
+  font-family: var(--font-ui, "Work Sans", sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--seal);
+  user-select: none;
+}
+
+/* Dropdown: toggle via .open (JS usa classList.toggle('open')) */
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--paper-3, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(43, 38, 32, 0.13);
+  padding: 14px 18px;
+  min-width: 190px;
+  z-index: 101;
+}
+
+.user-dropdown.open {
+  display: block;
+}
+
+.user-dropdown .user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.user-dropdown .user-email {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.user-dropdown .logout-btn {
+  font-size: 13px;
+  color: var(--seal);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.user-dropdown .logout-btn:hover {
+  text-decoration: none;
+}
+
+/* ── Avatar mobile: touch target 44 px ── */
+@media (hover: none) and (pointer: coarse) {
+  .user-avatar-container {
+    width: 44px;
+    height: 44px;
+  }
+  .user-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  .user-dropdown {
+    right: 0;
+    min-width: 220px;
+    box-shadow: 0 6px 24px rgba(36, 33, 27, 0.22);
+  }
+  .user-dropdown .logout-btn {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+  .user-dropdown .user-name {
+    font-size: 15px;
+  }
+  .user-dropdown .user-email {
+    font-size: 12px;
+  }
+}
+/* Mobile: encostar no canto sem sobrepor nada */
+@media (max-width: 780px) {
+  .user-avatar-container {
+    top: 8px;
+    right: 8px;
+  }
+  .user-avatar,
+  .user-avatar-fallback {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-seal {
+    animation: none;
+  }
+  .login-page.exit {
+    animation: none;
+  }
+  .app-main {
+    animation: none;
+    opacity: 1;
+  }
+  .login-loader {
+    animation: none;
+  }
+}
+/* ── Sidebar mobile overrides ── */
+@media (max-width: 780px) {
+  .sidebar {
+    padding: 10px 12px;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(36, 33, 27, 0.1);
+    padding-right: 52px;
+  }
+  .navitem {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+  .navitem .tag {
+    font-size: 17px;
+    width: auto;
+  }
+  .navitem.active {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    border-bottom: 2px solid var(--seal);
+    color: var(--seal);
+    border-radius: 0;
+    padding-bottom: 6px;
+  }
+  .navitem.active .tag {
+    color: var(--seal);
+  }
+  .navitem[data-view=phonetic] .nav-label {
+    display: none;
+  }
+  .navitem[data-view=phonetic] .nav-label-mobile {
+    display: inline;
+  }
+  main.content {
+    padding: 20px 16px 80px;
+  }
+}
+/* ========== FAB pendentes (aba Palavras) ========== */
+.fab-pending {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  z-index: 50;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: var(--seal);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(179, 58, 43, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.fab-pending:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(179, 58, 43, 0.45);
+}
+
+.fab-pending:active {
+  transform: scale(0.96);
+}
+
+.fab-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper-3);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  padding: 0 4px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 780px) {
+  .fab-pending {
+    bottom: 100px !important;
+    left: 16px !important;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    z-index: 55; /* acima da sidebar (z10) mas abaixo do avatar (z100) */
+  }
+}
+.ph-tone-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.ph-tone-btns {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ph-tone-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  background: var(--paper-3);
+  border: none;
+  border-right: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: background 0.12s, color 0.12s;
+}
+
+.ph-tone-btn:last-child {
+  border-right: none;
+}
+
+.ph-tone-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.ph-tone-btn.active {
+  background: var(--seal);
+  color: #fff;
+}
+
+.ph-selection-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ph-display-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 80px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.ph-play-combined {
+  font-size: 12.5px;
+  padding: 7px 14px;
+}
+
+.ph-clear-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.ph-clear-btn:hover {
+  color: var(--seal);
+  border-color: var(--seal-soft);
+}
+
+.ph-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ph-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ph-section-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.ph-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ph-finals-group {
+  margin-bottom: 14px;
+}
+
+.ph-group-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ph-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  min-width: 46px;
+  text-align: center;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.08s;
+  user-select: none;
+  position: relative;
+}
+
+.ph-btn:hover {
+  background: var(--paper-2);
+  border-color: var(--seal-soft);
+  color: var(--seal);
+}
+
+.ph-btn:active {
+  transform: scale(0.94);
+}
+
+.ph-btn.selected {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.ph-btn.playing {
+  border-color: var(--jade);
+  color: var(--jade);
+  animation: ph-pulse 0.5s ease;
+}
+
+.ph-btn.disabled-combo {
+  opacity: 0.28;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@keyframes ph-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(70, 97, 79, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(70, 97, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(70, 97, 79, 0);
+  }
+}
+@media (max-width: 780px) {
+  .ph-controls {
+    gap: 10px;
+  }
+  .ph-selection-display {
+    margin-left: 0;
+  }
+}
+/* ══════════════════════════════════════════
+   IDENTIDADE VISUAL — Marcas d'Água e Carimbo
+   ══════════════════════════════════════════ */
+/* Contexto de posicionamento para marcas d'água por aba */
+.help-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.help-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 92vw;
+  height: 100%;
+  background: var(--paper-3);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+}
+
+.help-overlay.open .help-panel {
+  transform: translateX(0);
+}
+
+.help-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-shrink: 0;
+}
+
+.help-panel__title {
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.help-panel__close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--ink-faint);
+  padding: 4px 6px;
+  border-radius: 3px;
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+}
+
+.help-panel__close:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.help-steps {
+  list-style: none;
+  margin: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.help-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.help-step__num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  font-family: var(--font-pinyin);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.help-step__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.help-step__body strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.help-step__body p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.help-step__body em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--seal);
+}
+
+/* ══════════════════════════════════
+   Onboarding — dica de primeira vez
+   ══════════════════════════════════ */
+.onboarding-overlay {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 160;
+  animation: onboarding-in 0.35s ease forwards;
+}
+
+/* ---------- Word grid (tianzige cards) ---------- */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.word-card {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.word-card .box {
+  position: relative;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(var(--line-soft), var(--line-soft)) center/1px 84% no-repeat, linear-gradient(90deg, var(--line-soft), var(--line-soft)) center/84% 1px no-repeat, var(--paper);
+}
+
+.word-card .box .hz {
+  font-family: var(--font-hanzi);
+  font-weight: 600;
+  font-size: clamp(26px, 6vw, 38px);
+  color: var(--ink);
+  z-index: 1;
+}
+
+.word-card .box .py {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--font-pinyin);
+  font-size: 10px;
+  color: var(--seal);
+  letter-spacing: 0.02em;
+  z-index: 1;
+}
+
+.word-card .meta {
+  padding: 10px 12px 12px;
+}
+
+.word-card .meaning {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.word-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.word-card .actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 2;
+}
+
+.word-card:hover .actions {
+  opacity: 1;
+}
+
+.mini-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+}
+
+.mini-btn:hover {
+  color: var(--seal);
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 13.5px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+/* ---------- Pending inbox ---------- */
+.pending-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pending-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.pending-count-chip {
+  display: inline-block;
+  background: var(--seal);
+  color: #fff;
+  font-size: 11px;
+  font-family: "JetBrains Mono", monospace;
+  border-radius: 99px;
+  padding: 1px 7px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.pending-card {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pc-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.pc-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-pinyin {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--seal);
+}
+
+.pc-example {
+  font-family: var(--font-hanzi);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.pc-from {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.pc-meaning {
+  margin-top: 4px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  padding: 6px 9px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.pc-meaning:focus {
+  border-color: var(--seal);
+}
+
+.pc-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+/* ---------- Word pagination ---------- */
+.word-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.word-page-info {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.word-pagination .btn {
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+/* ---------- Text list ---------- */
+.text-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Rótulos de seção (Continuar estudando / Todos os textos) */
+.tl-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.tl-section {
+  margin-bottom: 24px;
+}
+
+/* Card de texto — layout coluna */
+.text-card {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.text-card:hover {
+  border-color: var(--seal-soft);
+  box-shadow: var(--shadow);
+}
+
+/* Linha título + menu */
+.tc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-title {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-menu-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  color: var(--ink-faint);
+  font-size: 17px;
+  line-height: 1;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tc-menu-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+/* Dropdown ⋯ */
+.tc-menu {
+  position: absolute;
+  top: 38px;
+  right: 12px;
+  z-index: 40;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 4px 14px rgba(36, 33, 27, 0.16);
+  display: none;
+  flex-direction: column;
+  min-width: 124px;
+  overflow: hidden;
+}
+
+.tc-menu.open {
+  display: flex;
+}
+
+.tc-menu button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 9px 14px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-soft);
+  font-family: inherit;
+  transition: background 0.12s;
+}
+
+.tc-menu button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.tc-menu-del {
+  color: var(--seal) !important;
+}
+
+.tc-menu-del:hover {
+  background: rgba(167, 59, 41, 0.08) !important;
+}
+
+/* Trecho */
+.tc-snip {
+  font-family: "Noto Serif SC", serif;
+  font-size: 13px;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Estado de leitura */
+.tc-state {
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tc-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tc-state--not-started .tc-state-dot {
+  background: var(--line);
+}
+
+.tc-state--not-started .tc-state-label {
+  color: var(--ink-faint);
+}
+
+.tc-state--in-progress .tc-state-dot {
+  background: #C8813A;
+}
+
+.tc-state--in-progress .tc-state-label {
+  color: #C8813A;
+  font-weight: 600;
+}
+
+.tc-state--completed .tc-state-dot {
+  background: var(--jade);
+}
+
+.tc-state--completed .tc-state-label {
+  color: var(--jade);
+}
+
+/* Cobertura de vocabulário */
+.tc-coverage {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* Rodapé: meta + botão de ação */
+.tc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.tc-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+.tc-action-btn {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 6px 16px;
+}
+
+/* Manter .text-coverage para uso no dashboard */
+.text-coverage {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.text-coverage .cov-bar {
+  display: inline-block;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  vertical-align: middle;
+  margin-left: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.text-coverage .cov-fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 2px;
+  background: var(--jade, #4a9f6b);
+}
+
+@media (max-width: 780px) {
+  .tc-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tc-action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* ---------- Dashboard — Streak Card ---------- */
+.dash-streak-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid #C8813A;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+}
+
+.dsc-icon {
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dsc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dsc-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dsc-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Dashboard — Bloco "Hoje" ---------- */
+.dash-today {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 24px 26px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dash-today--review {
+  border-color: var(--seal-soft);
+  border-left: 3px solid var(--seal);
+  background: #F7EDE5;
+}
+
+.dash-today--done {
+  border-left: 3px solid var(--jade);
+  background: #EAF0EA;
+}
+
+.dash-today--first {
+  border-left: 3px solid var(--ink-faint);
+  background: var(--paper-3);
+}
+
+.dash-today--error {
+  border-color: rgba(192, 57, 43, 0.35);
+  background: #F7EBE8;
+}
+
+.dt-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dt-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.dt-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.dt-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.dt-cta {
+  flex-shrink: 0;
+  padding: 10px 22px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Card de leitura em destaque */
+.dash-reading-card {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 20px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.dash-reading-card:hover {
+  border-color: var(--seal-soft);
+  box-shadow: var(--shadow);
+}
+
+.drc-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.drc-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.drc-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.drc-context {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 3px;
+}
+
+.drc-coverage {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.drc-btn {
+  flex-shrink: 0;
+  font-size: 13px;
+  padding: 8px 18px;
+}
+
+/* Seções do dashboard */
+.dash-section--secondary {
+  opacity: 0.82;
+}
+
+.dash-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.dash-section-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#dash-box-dist-section .dash-section-title {
+  color: var(--ink-soft);
+}
+
+/* Mobile */
+@media (max-width: 780px) {
+  .dash-today {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .dt-cta {
+    width: 100%;
+    text-align: center;
+  }
+  .dash-reading-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .drc-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* ---------- Dashboard — Progresso do Vocabulário ---------- */
+.vocab-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.vp-label {
+  color: var(--ink-soft);
+}
+
+.vp-label.vp-learning {
+  color: var(--seal);
+}
+
+.vp-label.vp-progress {
+  color: #C8813A;
+}
+
+.vp-label.vp-mastered {
+  color: var(--jade);
+}
+
+.vp-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vp-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.vp-bar-track {
+  flex: 1;
+  background: var(--line-soft);
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.vp-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--jade);
+  transition: width 0.4s ease;
+}
+
+.vp-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-faint);
+  min-width: 32px;
+  text-align: right;
+}
+
+.vocab-progress-empty {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* ══════════════════════════════════
+   Botão "Como usar" no dashboard
+   ══════════════════════════════════ */
+.dash-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.btn-how-to-use {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.btn-how-to-use:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+.btn-how-to-use__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════
+   Painel lateral "Como usar"
+   ══════════════════════════════════ */
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 33, 27, 0.35);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+/* ---------- Linha discreta de revisões no dashboard ---------- */
+.dash-review-line {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.01em;
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+.dash-review-line strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- Header de stats na aba Revisão ---------- */
+.review-stats-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.rsh-due {
+  font-family: "Noto Serif SC", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.rsh-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 780px) {
+  .rsh-due {
+    font-size: 17px;
+  }
+  .rsh-sub {
+    font-size: 10px;
+  }
+}
+/* ---------- Review / flashcard ---------- */
+.review-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.progress-line {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.flashcard {
+  width: 320px;
+  height: 320px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  background-image: linear-gradient(var(--line-soft), var(--line-soft)) center/1px 78% no-repeat, linear-gradient(90deg, var(--line-soft), var(--line-soft)) center/78% 1px no-repeat;
+}
+
+.flashcard-face .hz {
+  font-family: var(--font-hanzi);
+  font-weight: 700;
+  font-size: 64px;
+}
+
+.flashcard-face.back {
+  transform: rotateY(180deg);
+  gap: 10px;
+}
+
+.flashcard-face.back .py {
+  font-family: var(--font-pinyin);
+  color: var(--seal);
+  font-size: 16px;
+}
+
+.flashcard-face.back .mn {
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.flashcard-face.back .nt {
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+  max-width: 240px;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.rate-row {
+  display: flex;
+  gap: 10px;
+}
+
+.rate-btn {
+  padding: 10px 18px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid;
+  cursor: pointer;
+}
+
+.rate-btn.again {
+  background: transparent;
+  color: var(--seal);
+  border-color: var(--seal);
+}
+
+.rate-btn.hard {
+  background: transparent;
+  color: #9C7A2E;
+  border-color: #9C7A2E;
+}
+
+.rate-btn.easy {
+  background: transparent;
+  color: var(--jade);
+  border-color: var(--jade);
+}
+
+.rate-btn:hover {
+  opacity: 0.7;
+}
+
+/* ---------- Review — Tela de Entrada ---------- */
+.review-entrance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 16px;
+  max-width: 380px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.re-count-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.re-count-label {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: -8px;
+}
+
+.re-deferred-msg {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--paper-alt, #f5f0e8);
+  border-radius: 5px;
+  padding: 8px 12px;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.re-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.re-btn-start, .re-btn-practice {
+  width: 100%;
+  padding: 11px 0;
+  font-size: 14px;
+}
+
+.re-btn-start:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.re-practice-modal {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.re-modal-question {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.re-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.re-modal-actions .btn {
+  width: 100%;
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+/* ---------- Review — Durante a Sessão ---------- */
+.progress-mode-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  margin-left: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.repeat-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Previsão embaixo do label do botão */
+.rate-btn {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rate-preview {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.75;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Review — Tela de Conclusão ---------- */
+.review-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 48px 16px 40px;
+  max-width: 360px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Carimbo 完 standalone — grande, sem position:absolute */
+.re-end-stamp {
+  width: 120px;
+  height: 120px;
+  border: 4px double #b33a2b;
+  color: #b33a2b;
+  font-family: var(--font-hanzi);
+  font-weight: 900;
+  font-size: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 18px rgba(179, 58, 43, 0.18), 0 0 0 2px rgba(179, 58, 43, 0.08);
+  position: relative; /* âncora o after, sem sair do fluxo */
+  flex-shrink: 0;
+  animation: reEndStampIn 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes reEndStampIn {
+  0% {
+    transform: scale(1.5) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+}
+.re-end-title {
+  font-family: "Noto Serif SC", "Noto Serif", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.re-end-count {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.re-end-incentive {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  max-width: 280px;
+  padding: 12px 14px;
+  background: var(--paper-alt, #f5f0e8);
+  border-radius: 6px;
+}
+
+.re-end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.re-end-btn-practice {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #b33a2b;
+  border-radius: 6px;
+  background: transparent;
+  color: #b33a2b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.re-end-btn-practice:hover {
+  background: #b33a2b;
+  color: #fff;
+}
+
+.re-end-btn-back {
+  padding: 10px 0;
+  font-size: 14px;
+  border: 1.5px solid var(--border, #d8d0c4);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.re-end-btn-back:hover {
+  background: var(--paper-alt, #f5f0e8);
+}
+
+/* =====================================================================
+   SISTEMA DE TELAS MUTUAMENTE EXCLUSIVAS — app ↔ reader
+   =====================================================================
+   Duas telas ocupam o mesmo espaço (position:fixed, inset:0).
+   A troca é feita com fade de 250 ms via opacity + pointer-events.
+   A classe .reader-active no <body> controla qual tela está visível.
+
+   prefers-reduced-motion: troca instantânea (sem animação).
+   ===================================================================== */
+/* Tela do app */
+#app-main {
+  /* mantém o display:block do estado visible; a tela entra/sai por opacity */
+  transition: opacity 250ms ease;
+}
+
+/* Quando o reader está ativo: app some e perde interatividade */
+body.reader-active #app-main {
+  opacity: 0;
+  pointer-events: none;
+  /* visibility:hidden depois da transição para não ficar acessível via teclado */
+  visibility: hidden;
+}
+
+/* Tela do avatar: some junto com o app */
+body.reader-active .user-avatar-container {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ---------- Fullscreen Reader ---------- */
+#reader-page {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh; /* iOS Safari: evita que a barra do browser cubra o conteúdo */
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  /* overflow:hidden removido — o sheet é um flex item no fundo do reader;
+     o scroll está contido no .rp-text-col */
+  /* Estado inicial: invisível e não-interativo */
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+/* Reader ativo: visível, interativo, transição imediata de visibility */
+body.reader-active #reader-page {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 250ms ease, visibility 0s linear 0s;
+}
+
+/* prefers-reduced-motion: sem animação, troca instantânea */
+@media (prefers-reduced-motion: reduce) {
+  #app-main,
+  #reader-page,
+  body.reader-active #app-main,
+  body.reader-active #reader-page {
+    transition: none !important;
+  }
+}
+/* topbar */
+.rp-topbar {
+  flex-shrink: 0;
+  height: 54px;
+  background: var(--paper-3);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+
+.rp-back {
+  font-size: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  padding: 4px 8px;
+  border-radius: 3px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rp-back:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.rp-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.rp-title {
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp-meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.rp-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rp-action-btn {
+  font-family: "Work Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  border-radius: 3px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rp-action-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.rp-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rp-action-btn.active {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.rp-action-btn.active:hover {
+  opacity: 0.88;
+}
+
+/* secondary bar (below topbar) */
+.rp-secondary-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  height: 40px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12.5px;
+}
+
+.rp-secondary-label {
+  color: var(--ink-soft);
+  font-family: "Work Sans", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rp-toggle {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--jade-soft);
+  color: var(--paper-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rp-toggle-on {
+  background: var(--jade);
+}
+
+.rp-toggle-off {
+  background: var(--line);
+  color: var(--ink-faint);
+}
+
+/* =====================================================================
+   READER — Z-INDEX MAP (declarativo, Etapa 5)
+   =====================================================================
+   Todas as camadas do reader, do fundo para a frente:
+     1  .rp-panel-settings-section  (seção de ajustes dentro do painel)
+     2  .rp-panel / .rp-text-col    (as duas superfícies de leitura)
+     3  .sel-anchor-popup           (botões inline ancorados ao char)
+    10  #rp-overflow-group          (dropdown do menu ⋯ mobile)
+    20  #sel-sheet (mobile)         (drawer de ações, flex-item no reader)
+   300  .toast                      (global — nunca bloqueado)
+
+   Regra: no máximo DUAS superfícies visíveis ao mesmo tempo.
+     • Texto + Painel de tradução  ← estado normal
+     • Texto + Painel com ajustes  ← após clicar ⚙️ (scroll no painel)
+     • Texto + Drawer mobile       ← após toque na aba (mobile)
+   Nenhuma dessas combina com outra (são estados mutuamente exclusivos).
+   ===================================================================== */
+/* ---------- 3 independent font-size variables ----------
+   --rfs-hz   : hanzi characters          (default 26px)
+   --rfs-py   : pinyin ruby text          (default 11px)
+   --rfs-tr   : translation panel text    (default 15px)
+   Defaults live in :root so JS writes to documentElement and they
+   take effect immediately — no #reader-page override wins.
+--------------------------------------------------------- */
+:root {
+  --rfs-hz:26px;
+  --rfs-py:11px;
+  --rfs-tr:15px;
+}
+
+ruby {
+  /* Use native ruby rendering — browser aligns <rt> above each base character by spec.
+     Do NOT use display:flex/inline-flex: it overrides the ruby algorithm and breaks alignment. */
+  display: ruby; /* re-assert native ruby display */
+  font-size: var(--rfs-hz);
+  margin: 0 1px;
+  vertical-align: bottom;
+  line-height: 1;
+}
+
+ruby rt {
+  display: ruby-text; /* re-assert native rt display */
+  font-family: var(--font-pinyin);
+  font-size: var(--rfs-py);
+  color: var(--seal);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  user-select: none;
+  transition: font-size 0.2s ease, line-height 0.2s ease;
+}
+
+/* pinyin hidden: --rfs-py is set to 0 on #reader-page, which collapses
+   both the rt text and the padding-top of .ruby-wrap automatically */
+#reader-page.pinyin-hidden ruby rt,
+.rp-body.pinyin-hidden ruby rt {
+  font-size: 0;
+  line-height: 0;
+}
+
+/* ALL direct children of ruby (plain text node wrapper + vocab-hit span) get --rfs-hz */
+ruby rb,
+ruby > span {
+  font-family: var(--font-hanzi);
+  font-size: var(--rfs-hz);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ruby-punct {
+  font-family: var(--font-hanzi);
+  font-size: var(--rfs-hz);
+  line-height: 1;
+  display: inline;
+  vertical-align: bottom;
+}
+
+/* vocab-hit everywhere in the reader inherits --rfs-hz, overriding body/browser defaults */
+.rp-text-col .vocab-hit {
+  font-size: var(--rfs-hz) !important;
+  font-family: var(--font-hanzi);
+  line-height: 1;
+}
+
+/* ruby-wrap: flex row so rubies wrap naturally; padding-top makes room for the <rt> row */
+.ruby-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0;
+  line-height: 1;
+  padding-top: calc(var(--rfs-py) * 1.6 + 6px);
+  margin-bottom: 10px;
+  transition: padding-top 0.2s ease;
+}
+
+.vocab-hit {
+  border-bottom: 1.5px dotted var(--seal);
+  cursor: pointer;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+.vocab-hit:hover {
+  background: rgba(167, 59, 41, 0.1);
+}
+
+/* ── Flash animation for newly added word ────────────────────────────────────
+   Timeline:
+     0%   → bright seal background (word just saved)
+     30%  → still bright (give user time to see it)
+     100% → faded back to normal vocab-hit style
+   Total: 2.6 s (0.4 s flash-in via animation-delay + 2.2 s fade keyframe)   */
+@keyframes vocabHitFlash {
+  0% {
+    background: rgba(167, 59, 41, 0.45);
+    border-bottom-color: var(--seal);
+  }
+  30% {
+    background: rgba(167, 59, 41, 0.38);
+  }
+  100% {
+    background: rgba(167, 59, 41, 0);
+  }
+}
+.vocab-hit--new {
+  animation: vocabHitFlash 2.2s ease-out forwards;
+  border-bottom-color: var(--seal) !important;
+  border-bottom-width: 2px;
+}
+
+/* mastery level: box 1-2 = aprendendo (âmbar), box 4-5 = consolidado (jade) */
+.vocab-hit.box-weak {
+  border-bottom-color: #d97706;
+  background: rgba(217, 119, 6, 0.07);
+}
+
+.vocab-hit.box-weak:hover {
+  background: rgba(217, 119, 6, 0.17);
+}
+
+.vocab-hit.box-strong {
+  border-bottom-color: #4a9f6b;
+  background: rgba(74, 159, 107, 0.07);
+}
+
+.vocab-hit.box-strong:hover {
+  background: rgba(74, 159, 107, 0.17);
+}
+
+.known-vocab-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  padding: 3px 10px 3px 12px;
+  margin: 0 6px 6px 0;
+  font-size: 12px;
+}
+
+.known-vocab-chip .hz {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.known-vocab-chip .py {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--seal);
+  font-size: 10.5px;
+}
+
+/* occurrence badge on word card */
+.word-occ-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* line-level speak button */
+.line-speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--ink-faint);
+  margin-left: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.line-speak:hover {
+  color: var(--seal);
+  border-color: var(--seal-soft);
+}
+
+/* =====================================================================
+   MOBILE / TOUCH OVERRIDES
+   ===================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  .word-card .actions {
+    opacity: 1;
+  }
+  .mini-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .audio-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  /* Anchor popup mobile: touch targets confortáveis */
+  .sel-anchor-btn {
+    min-height: 44px;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+}
+/* ---------- Capture instruction bar ---------- */
+/* Em vez de uma camada extra, a barra de captura é uma faixa discreta
+   dentro da secondary-bar quando capture-mode está ativo.
+   A .rp-capture-bar standalone fica oculta — o estado é comunicado
+   pelo botão "Capturar" que muda de texto/cor na topbar. */
+.rp-capture-bar {
+  display: none;
+  flex-shrink: 0;
+  z-index: 2;
+  background: var(--seal);
+  color: #fff;
+  text-align: center;
+  padding: 8px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: "Work Sans", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+#reader-page.capture-mode .rp-capture-bar,
+.rp-body.capture-mode .rp-capture-bar,
+body.capture-mode .rp-capture-bar {
+  display: block;
+}
+
+#reader-page.capture-mode ruby.ruby-char,
+.rp-body.capture-mode ruby.ruby-char,
+body.capture-mode ruby.ruby-char {
+  cursor: crosshair;
+}
+
+/* char selection in reader */
+.char-selecting ruby, .char-selecting .ruby-punct {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+/* ── Âncora (primeiro toque) ── */
+ruby.anchor {
+  position: relative;
+  background: rgba(179, 58, 43, 0.15);
+  border-radius: 3px;
+  outline: 1.5px solid var(--seal);
+  outline-offset: 1px;
+  animation: anchor-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes anchor-pulse {
+  0%, 100% {
+    outline-color: var(--seal);
+  }
+  50% {
+    outline-color: transparent;
+  }
+}
+/* ── Range selecionado (após segundo toque) ── */
+ruby.selected {
+  background: rgba(179, 58, 43, 0.18);
+  border-radius: 2px;
+}
+
+ruby.selected > span {
+  background: transparent;
+} /* não duplicar com vocab-hit */
+/* legado sel-start / sel-range (sistema original, mantido por segurança) */
+ruby.sel-start > span, ruby.sel-range > span,
+ruby.sel-start, ruby.sel-range {
+  background: rgba(167, 59, 41, 0.18);
+  border-radius: 2px;
+}
+
+ruby.sel-start > span::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--seal);
+  border-radius: 1px;
+}
+
+ruby.sel-start {
+  position: relative;
+}
+
+.rp-action-seal {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.rp-action-seal:hover {
+  opacity: 0.88;
+}
+
+/* body */
+.rp-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* text column */
+.rp-text-col {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px clamp(20px, 5vw, 60px) 80px;
+  scroll-behavior: smooth;
+}
+
+/* constrain readable width */
+.rp-text-col > * {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Painel lateral fixo (Etapa 2) ──────────────────────────────
+   Desktop: coluna fixa à direita, sempre visível, sem abas flutuantes.
+   Contém: Tradução (sempre visível), Progresso (scroll), Ajustes (colapsável).
+   Mobile: vira drawer de baixo para cima (ver @media abaixo). */
+.rp-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--paper-3);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* ← alterado: não scrolla mais, apenas contém o scroll-body */
+  min-height: 0; /* sem isso o flex item ignora overflow-y e cresce além do pai */
+  /* sem transição de width — o painel é sempre visível no desktop */
+}
+
+/* Cabeçalho do painel com abas (Tradução / Progresso) */
+.rp-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  background: var(--paper-3);
+  z-index: 2;
+}
+
+.rp-tab {
+  flex: 1;
+  padding: 11px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  font-family: "Work Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.rp-tab:hover {
+  color: var(--ink);
+}
+
+.rp-tab.active {
+  color: var(--seal);
+  border-bottom-color: var(--seal);
+}
+
+/* Conteúdo das abas — sempre display:block no desktop */
+.rp-tab-content {
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* No desktop o scroll-body agora é flex container com scroll independente */
+.rp-panel-scroll-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain; /* scroll mais isolado */
+}
+
+.rp-tab-content h4 {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+/* translation sentences in panel */
+.tr-sentence {
+  padding: 7px 10px;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  margin-bottom: 4px;
+  font-size: var(--rfs-tr);
+  line-height: 1.75;
+  color: var(--ink);
+  cursor: default;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tr-sentence.hl {
+  background: rgba(167, 59, 41, 0.08);
+  border-left-color: var(--seal);
+}
+
+/* muted style when another sentence is highlighted */
+.tr-sentences.has-hl .tr-sentence:not(.hl) {
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+
+.tr-empty-notice {
+  background: var(--paper);
+  border: 1px dashed var(--line-soft);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.tr-empty-notice a {
+  color: var(--seal);
+  font-weight: 600;
+}
+
+/* reader lines */
+.reader-section {
+  margin-bottom: 8px;
+}
+
+.reader-line {
+  position: relative; /* âncora do .sel-anchor-popup (Etapa 3) */
+  margin-bottom: 28px;
+  border-radius: 4px;
+  padding: 4px 8px 4px 6px;
+  margin-left: -6px;
+  transition: background 0.15s;
+  cursor: default;
+}
+
+.reader-line.hl {
+  background: rgba(167, 59, 41, 0.07);
+}
+
+/* ---------- Settings — seção dentro do painel lateral ----------
+   Os ajustes saem do overlay flutuante e passam a ser uma seção
+   colapsável dentro do .rp-panel (desktop) ou do drawer (mobile).
+   Não é position:absolute — rola junto com o conteúdo do painel. */
+.rp-settings-section {
+  border-top: 1px solid var(--line-soft);
+  padding: 14px 18px 18px;
+}
+
+.rp-settings-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rp-settings-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.rp-settings-section-chevron {
+  font-size: 11px;
+  color: var(--ink-faint);
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+
+.rp-settings-section.open .rp-settings-section-chevron {
+  transform: rotate(180deg);
+}
+
+.rp-settings-section-body {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rp-settings-section.open .rp-settings-section-body {
+  display: flex;
+}
+
+/* reutiliza as classes de row/label/toggle/size do painel antigo */
+.rp-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rp-settings-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-family: "Work Sans", sans-serif;
+  flex: 1;
+}
+
+.rp-settings-toggle {
+  font-family: "Work Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.rp-settings-toggle[aria-checked=true] {
+  background: var(--jade);
+  color: var(--paper-3);
+}
+
+.rp-settings-toggle[aria-checked=false] {
+  background: var(--line);
+  color: var(--ink-faint);
+}
+
+.rp-size-ctrl {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rp-size-btn {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  background: var(--paper-3);
+  border: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  padding: 5px 10px;
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+}
+
+.rp-size-btn:hover {
+  background: var(--paper-2);
+  color: var(--seal);
+}
+
+.rp-size-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rp-size-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink);
+  padding: 0 8px;
+  min-width: 28px;
+  text-align: center;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  user-select: none;
+}
+
+.rp-settings-footer-btn {
+  width: 100%;
+  font-size: 12px;
+  padding: 7px 0;
+  text-align: center;
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.rp-settings-footer-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+/* .rp-settings-panel: elemento removido do HTML — regra de segurança para garantir que não apareça */
+.rp-settings-panel {
+  display: none !important;
+}
+
+/* ---------- Reader: status bar (Concluir / Concluído) ---------- */
+.rp-status-bar {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-status-label {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "Work Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.rp-status--completed {
+  color: var(--jade);
+}
+
+.rp-action-complete {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fff;
+}
+
+.rp-action-complete:hover {
+  opacity: 0.88;
+}
+
+.rp-status-secondary {
+  font-size: 11px;
+  padding: 4px 10px;
+  color: var(--ink-faint);
+}
+
+.rp-status-secondary:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 780px) {
+  .rp-status-bar {
+    margin-left: 0;
+  }
+  .rp-secondary-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    min-height: 40px;
+    max-height: 80px;
+    padding: 6px 14px;
+  }
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.audio-btn:hover {
+  color: var(--seal);
+  background: var(--paper-2);
+}
+
+/* vocab-tooltip e sel-popup legados: ocultos pelos novos seletores abaixo */
+/* ── Bottom sheet de seleção (mobile) ── */
+/* Overlay: cobre toda a área do reader (que já é position:fixed) */
+/* ---------- Reader: barra de progresso de vocabulário ---------- */
+.rp-vocab-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  height: 30px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: "Work Sans", sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.rp-vocab-bar:empty {
+  display: none;
+}
+
+.rpvb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.rpvb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rpvb-dot--mastered {
+  background: #52795c;
+}
+
+.rpvb-dot--learning {
+  background: #c29a53;
+}
+
+.rpvb-dot--unknown {
+  background: #b5b0a1;
+}
+
+.rpvb-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+
+.rpvb-sep {
+  color: var(--line);
+  font-size: 12px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+@media (max-width: 780px) {
+  .rp-vocab-bar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+}
+.rp-vocab-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--seal);
+  border-radius: 0;
+  padding: 10px 14px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: selAnchorIn 120ms ease-out;
+}
+
+.rp-vocab-card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.rp-vocab-card-hz {
+  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.rp-vocab-card-py {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--seal);
+}
+
+.rp-vocab-card-meaning {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.rp-vocab-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.rp-vocab-card-btn {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 4px 9px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  transition: background 0.12s, color 0.12s;
+}
+
+.rp-vocab-card-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.rp-vocab-card-btn--dismiss {
+  margin-left: auto;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-faint);
+}
+
+.rp-vocab-card-btn--dismiss:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+/* O #vocab-tooltip legado fica sempre oculto */
+#vocab-tooltip {
+  display: none !important;
+}
+
+/* Trava de segurança: nenhum overlay aparece sem a classe de estado */
+#quick-add-overlay:not(.active) {
+  display: none !important;
+}
+
+#help-panel-overlay:not(.open) .help-panel {
+  display: none !important;
+}
+
+#onboarding-overlay[style*="display:none"] .onboarding-tip {
+  display: none;
+}
+
+/* ── Bottom sheet (mobile only) ──────────────────────────────────────────────
+   On desktop the sheet is never shown — showSelSheet() only adds .active on
+   mobile. We still keep display:none as the default so it's invisible on
+   desktop even if .active is accidentally present.                           */
+#sel-sheet {
+  display: none;
+}
+
+/* On desktop: always hidden, even if .active leaks through */
+@media (min-width: 781px) {
+  #sel-sheet,
+  #sel-sheet.active {
+    display: none !important;
+  }
+  #sel-sheet-overlay {
+    display: none !important;
+  }
+}
+/* ── Overlay: bloqueia interação com o fundo ─────────────────────────────────
+   Fica imediatamente abaixo do sheet (z-index: 199).
+   pointer-events:none por padrão; ativado pelo JS junto com o sheet.        */
+#sel-sheet-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(36, 33, 27, 0.4);
+  /* entrada suave junto com o sheet */
+  animation: overlayFadeIn 200ms ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#sel-sheet-overlay.active {
+  display: block;
+}
+
+/* ── Sheet: position:fixed, scroll interno contido ───────────────────────────
+   max-height usa dvh (dynamic viewport height) com fallback para vh.
+   overflow-y:auto + overscroll-behavior:contain garantem que o scroll
+   não vaze para a página atrás.                                              */
+@media (max-width: 780px) {
+  #sel-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--paper-3);
+    border-top: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+    /* Espaço para safe-area (notch/home-bar iOS) */
+    padding: 0 0 max(16px, env(safe-area-inset-bottom));
+    flex-direction: column;
+    /* max-height: limita ao viewport disponível menos um respiro no topo */
+    max-height: 80vh;
+    max-height: 80dvh; /* navegadores modernos */
+    /* o scroll fica no .sel-sheet-actions — o header é sempre visível */
+    overflow: hidden;
+  }
+  #sel-sheet.active {
+    display: flex;
+    animation: sheetSlideIn 200ms ease-out;
+  }
+  /* O header (hanzi + fechar) nunca scrolla — fica sempre visível */
+  .sel-sheet-header {
+    flex-shrink: 0;
+  }
+  /* O handle nunca scrolla */
+  .sel-sheet-handle {
+    flex-shrink: 0;
+  }
+  /* A área de ações scrolla quando o conteúdo for maior que o espaço */
+  .sel-sheet-actions {
+    overflow-y: auto;
+    /* impede que o scroll vaze para a página atrás */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+  }
+}
+@keyframes sheetSlideIn {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* ── Popup ancorado (desktop) ────────────────────────────────────────────────
+   Injected by JS as a child of .reader-line (position:relative).
+   Scrolls with the text; arrow points up toward the selected ruby.          */
+.sel-anchor-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(36, 33, 27, 0.16);
+  padding: 8px 10px;
+  animation: selAnchorIn 140ms ease-out;
+  max-width: min(520px, 90vw);
+}
+
+@keyframes selAnchorIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Arrow pointing up — position driven by --popup-arrow-left set from JS */
+.sel-anchor-popup::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--popup-arrow-left, 14px);
+  width: 10px;
+  height: 10px;
+  background: var(--paper-3);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.sel-anchor-hanzi {
+  font-family: "Noto Serif SC", serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0 6px 0 0;
+  border-right: 1px solid var(--line-soft);
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.sel-anchor-btn {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.sel-anchor-btn--mark {
+  background: var(--jade);
+  color: #fff;
+}
+
+.sel-anchor-btn--mark:hover {
+  opacity: 0.88;
+}
+
+.sel-anchor-btn--register {
+  background: var(--seal);
+  color: #fff;
+}
+
+.sel-anchor-btn--register:hover {
+  opacity: 0.88;
+}
+
+.sel-anchor-btn--secondary {
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.sel-anchor-btn--secondary:hover {
+  background: var(--paper);
+  border-color: var(--ink-faint);
+}
+
+.sel-anchor-btn--close {
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 13px;
+  padding: 4px 6px;
+  margin-left: 2px;
+  border: none;
+}
+
+.sel-anchor-btn--close:hover {
+  color: var(--ink);
+}
+
+/* O #sel-popup legado fica sempre oculto — substituído pelo .sel-anchor-popup */
+#sel-popup {
+  display: none !important;
+}
+
+/* ── Vocab card no painel (Etapa 3) ─────────────────────────────
+   Substitui o tooltip flutuante #vocab-tooltip.
+   Renderizado via JS como cabeçalho do conteúdo de tradução no painel. */
+.sel-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+
+.sel-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 8px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.sel-sheet-hanzi {
+  font-family: "Noto Serif SC", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.sel-sheet-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sel-sheet-close:hover {
+  color: var(--ink);
+}
+
+.sel-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 4px;
+  gap: 2px;
+}
+
+.sel-sheet-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 8px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.sel-sheet-btn:active,
+.sel-sheet-btn:hover {
+  background: var(--paper-2);
+}
+
+.sel-sheet-icon {
+  font-size: 20px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sel-sheet-label {
+  font-weight: 500;
+}
+
+.sel-sheet-btn--mark .sel-sheet-label {
+  color: var(--jade);
+}
+
+.sel-sheet-btn--register .sel-sheet-label {
+  color: var(--seal);
+}
+
+/* Quick-add modal: inline over the reader, pre-filled from selection */
+#quick-add-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(36, 33, 27, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#quick-add-overlay.active {
+  display: flex;
+}
+
+#quick-add-overlay .qa-modal {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 8px 32px rgba(36, 33, 27, 0.22);
+  padding: 24px 28px;
+  width: min(480px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90vh;
+  overflow-y: auto; /* evita transbordamento vertical */
+}
+
+#quick-add-overlay .qa-modal h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#quick-add-overlay .qa-modal h3 button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+}
+
+#quick-add-overlay .qa-modal h3 button:hover {
+  color: var(--ink);
+}
+
+#quick-add-overlay .qa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#quick-add-overlay .qa-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#quick-add-overlay .qa-field input,
+#quick-add-overlay .qa-field textarea {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  padding: 7px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  resize: vertical;
+}
+
+#quick-add-overlay .qa-field textarea {
+  font-family: "Noto Serif SC", serif;
+  font-size: 13px;
+}
+
+#quick-add-overlay .qa-field input[readonly] {
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+#quick-add-overlay .qa-field input:focus,
+#quick-add-overlay .qa-field textarea:focus {
+  outline: none;
+  border-color: var(--seal);
+}
+
+#quick-add-overlay .qa-row {
+  display: flex;
+  gap: 10px;
+}
+
+#quick-add-overlay .qa-row .qa-field {
+  flex: 1;
+}
+
+#quick-add-overlay .qa-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* no desktop o wrapper é só um flex column transparente */
+#quick-add-overlay .qa-fields-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Mobile: quick-add vira bottom sheet ── */
+@media (max-width: 780px) {
+  #quick-add-overlay {
+    align-items: flex-end; /* ancora o modal ao fundo */
+    justify-content: stretch;
+  }
+  #quick-add-overlay .qa-modal {
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: 0 -4px 24px rgba(36, 33, 27, 0.18);
+    padding: 0 0 max(20px, env(safe-area-inset-bottom));
+    max-height: 85vh;
+    gap: 0;
+  }
+  /* handle visual igual ao sel-sheet */
+  #quick-add-overlay .qa-modal::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+    margin: 12px auto 0;
+    flex-shrink: 0;
+  }
+  #quick-add-overlay .qa-modal h3 {
+    padding: 14px 20px 10px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #quick-add-overlay .qa-fields-wrap {
+    padding: 16px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  #quick-add-overlay .qa-row {
+    flex-direction: row;
+  } /* hanzi+pinyin ficam lado a lado */
+  #quick-add-overlay .qa-actions {
+    padding: 14px 20px;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 0;
+    display: flex;
+    gap: 10px;
+  }
+  #quick-add-overlay .qa-actions .btn {
+    flex: 1;
+    padding: 12px 0;
+    font-size: 14px;
+    text-align: center;
+  }
+  /* animar entrada do sheet */
+  #quick-add-overlay.active .qa-modal {
+    animation: sheetSlideIn 200ms ease-out;
+  }
+}
+@media (max-width: 780px) {
+  .app {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .brand, .brand-sub {
+    display: none;
+  }
+  nav.navlist {
+    flex-direction: row;
+  }
+  .sidebar-stats {
+    display: none;
+  }
+  .flashcard {
+    width: 260px;
+    height: 260px;
+  }
+}
+/* ---------- Reader: aba Progresso ---------- */
+.rp-progress-section {
+  margin-bottom: 28px;
+}
+
+.rp-progress-section:last-child {
+  margin-bottom: 0;
+}
+
+.rp-progress-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 10px;
+}
+
+/* Visão Geral */
+.rp-overview-total {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.rp-overview-total strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rp-prog-bar {
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+  background: var(--line-soft);
+  margin-bottom: 8px;
+}
+
+.rp-prog-bar-seg {
+  height: 100%;
+  transition: width 0.3s ease;
+  min-width: 0;
+}
+
+.rp-prog-bar-seg--mastered {
+  background: #52795c;
+}
+
+.rp-prog-bar-seg--learning {
+  background: #c29a53;
+}
+
+.rp-prog-bar-seg--unknown {
+  background: #b5b0a1;
+}
+
+.rp-prog-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rp-prog-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: "JetBrains Mono", monospace;
+  white-space: nowrap;
+}
+
+.rp-prog-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Palavras capturadas */
+.rp-known-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rp-known-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  min-height: 44px; /* toque confortável no mobile */
+}
+
+.rp-known-hz {
+  font-family: "Noto Serif SC", serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.rp-known-py {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--seal);
+  flex: 1;
+  min-width: 0;
+}
+
+.rp-known-box {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.rp-known-box--mastered {
+  background: rgba(82, 121, 92, 0.15);
+  color: #52795c;
+}
+
+.rp-known-box--learning {
+  background: rgba(194, 154, 83, 0.15);
+  color: #a07828;
+}
+
+/* Desconhecidas */
+.rp-unknown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rp-unknown-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 10px;
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+}
+
+.rp-unknown-hz {
+  font-family: "Noto Serif SC", serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.rp-unknown-py {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  flex: 1;
+}
+
+/* Status de leitura */
+.rp-reading-status-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+
+.rp-reading-status-state {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rp-reading-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rp-reading-status-dot--in-progress {
+  background: #C8813A;
+}
+
+.rp-reading-status-dot--completed {
+  background: #52795c;
+}
+
+.rp-reading-status-dot--not-started {
+  background: var(--line);
+}
+
+.rp-reading-status-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  padding-left: 15px; /* alinha com o texto ao lado do dot */
+}
+
+@media (max-width: 780px) {
+  .rp-tab-content {
+    padding: 16px 14px;
+  }
+  .rp-known-row,
+  .rp-unknown-row {
+    padding: 10px 12px;
+  }
+}
+.rp-overflow-trigger {
+  display: none;
+}
+
+.rp-overflow-group {
+  display: contents;
+}
+
+/* ── Overlay do painel mobile (fora do @media — reset global) ── */
+#reader-panel-overlay {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .rp-overflow-trigger {
+    display: flex;
+    font-size: 18px;
+    padding: 4px 10px;
+    letter-spacing: 2px;
+  }
+  .rp-overflow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 8px;
+    background: var(--paper-3);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(36, 33, 27, 0.18);
+    padding: 8px;
+    z-index: 10;
+    min-width: 160px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .rp-overflow-group.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: none;
+  }
+  .rp-topbar {
+    position: relative;
+  }
+  .rp-overflow-logout {
+    display: flex;
+    color: var(--seal-red);
+    font-weight: 600;
+  }
+  /* ── Reader body: texto ocupa toda a área disponível ───────────────────────
+     O painel foi removido do fluxo (position:fixed), então .rp-text-col
+     pode crescer livremente sem ser espremido pela gaveta.                   */
+  .rp-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    position: relative; /* contexto para o overlay filho */
+  }
+  .rp-text-col {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    /* padding-bottom generoso: espaço para o handle-tab fixo no rodapé */
+    padding: 20px 16px 80px;
+  }
+  /* ── Overlay atrás da gaveta ────────────────────────────────────────────────
+     z-index: 148 — abaixo do painel (150) e bem abaixo do sel-sheet (200).
+     pointer-events:none por padrão; o JS ativa .active junto com a gaveta.  */
+  #reader-panel-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 148;
+    background: rgba(36, 33, 27, 0.45);
+    animation: panelOverlayIn 240ms ease-out;
+  }
+  #reader-panel-overlay.active {
+    display: block;
+  }
+  @keyframes panelOverlayIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  /* ── Gaveta do painel (position:fixed) ──────────────────────────────────────
+     Estrutura visual:
+       .rp-panel              ← container fixo, desliza de baixo para cima
+         .rp-tabs             ← handle pill + abas — sempre visíveis
+         .rp-panel-scroll-body ← área scrollável com o conteúdo das abas
+
+     Estados:
+       padrão (fechado): translateY(100%) — fora da viewport, invisível
+       .mobile-open:     translateY(0)    — posicionado no rodapé da tela
+
+     Por que position:fixed em vez de flex-item:
+     - O texto nunca é redimensionado quando a gaveta abre/fecha
+     - A transição é GPU-accelerated (transform vs height)
+     - O painel pode se sobrepor ao texto sem empurrá-lo               */
+  /* ── Painel como bottom sheet no mobile ────────────────────────────────────── */
+  .rp-panel {
+    /* Posicionamento fixo no rodapé */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    /* Dimensões e aparência */
+    width: 100%;
+    max-height: 75vh;
+    max-height: 75dvh;
+    background: var(--paper-3);
+    border-top: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(36, 33, 27, 0.14);
+    /* Layout */
+    display: flex;
+    flex-direction: column;
+    /* Estado inicial (fechado) */
+    transform: translateY(100%);
+    transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    overflow: hidden;
+    /* Anular estilos desktop */
+    width: 100% !important;
+    border-left: none !important;
+    overflow-y: hidden !important;
+  }
+  /* Quando aberto */
+  .rp-panel.mobile-open {
+    transform: translateY(0);
+  }
+  /* Handle pill visível no topo do sheet */
+  .rp-tabs {
+    position: relative;
+    flex: 0 0 52px;
+    height: 52px;
+    min-height: 52px;
+    border-bottom: 1px solid var(--line-soft);
+    padding-top: 12px;
+    cursor: pointer;
+    background: var(--paper-3);
+    border-radius: 14px 14px 0 0;
+  }
+  /* Pill handle */
+  .rp-tabs::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  /* Tabs dentro do sheet */
+  .rp-tab {
+    height: 40px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+  }
+  .rp-tab.active {
+    border-bottom-color: var(--seal);
+    color: var(--seal);
+  }
+  /* ── Handle-tab flutuante (indica o painel quando fechado) ──────────────────
+     #rp-panel-tab é um elemento fixo no rodapé, visível apenas quando o
+     painel está fechado. Ao tocar nele, o JS abre o painel.
+     z-index: 149 — acima do overlay do painel (148), abaixo do painel (150). */
+  #rp-panel-tab {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 149;
+    height: 36px;
+    background: var(--paper-3);
+    border-top: 2px solid var(--line-soft);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -2px 10px rgba(36, 33, 27, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    /* Texto indicativo */
+    font-family: var(--font-ui, "Work Sans", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  /* Pill no handle-tab */
+  #rp-panel-tab::before {
+    content: "";
+    width: 32px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+  /* Ocultar o handle-tab quando o painel estiver aberto */
+  body.panel-open #rp-panel-tab {
+    display: none;
+  }
+  /* Garantir que o handle-tab não aparece no desktop */
+  /* (regra fora do @media cuida disso — ver abaixo) */
+  /* ── Área scrollável do conteúdo ────────────────────────────────────────────
+     flex:1 consome todo o espaço abaixo das tabs.
+     overscroll-behavior:contain impede que o scroll vaze para a página.     */
+  .rp-panel-scroll-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  /* Conteúdo das abas — visível apenas quando o painel está aberto */
+  .rp-panel:not(.mobile-open) .rp-tab-content {
+    display: none !important;
+  }
+  .rp-panel.mobile-open .rp-tab-content {
+    display: block;
+  }
+  .rp-tab-content {
+    padding: 14px 16px;
+  }
+  /* Espaço extra no final para não colar no safe-area */
+  .rp-panel-scroll-body::after {
+    content: "";
+    display: block;
+    height: max(16px, env(safe-area-inset-bottom));
+  }
+  /* Ajustes internos */
+  .rp-settings-section {
+    padding: 12px 16px 16px;
+  }
+  /* Popup ancorado não aparece no mobile — usa o bottom sheet */
+  .sel-anchor-popup {
+    display: none !important;
+  }
+  /* ── Topbar mobile ──────────────────────────────────────────────────────────*/
+  .rp-topbar {
+    padding: 0 10px;
+    gap: 8px;
+    max-width: 100vw;
+  }
+  .rp-title-wrap {
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .rp-title {
+    font-size: 14px;
+    min-width: 60px;
+  }
+  .rp-meta {
+    display: none;
+  }
+  .rp-topbar-actions {
+    flex-shrink: 1;
+    gap: 4px;
+    overflow: visible;
+  }
+  .rp-topbar-actions .rp-action-btn {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+}
+/* O handle-tab é exclusivo do mobile — oculto em tudo acima de 780px */
+#rp-panel-tab {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  #rp-panel-tab {
+    display: flex;
+  }
+}

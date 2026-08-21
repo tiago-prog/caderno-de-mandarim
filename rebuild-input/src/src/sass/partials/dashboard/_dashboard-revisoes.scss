@@ -1,0 +1,14 @@
+/* ---------- Linha discreta de revisões no dashboard ---------- */
+.dash-review-line{
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .01em;
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+.dash-review-line strong{
+  color: var(--ink-soft);
+  font-weight: 600;
+}

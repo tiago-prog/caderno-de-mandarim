@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f0e5" />
+  <title>Leitor · Texto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/pinyin-pro@3.26.0/dist/index.js"></script>
+</head>
+<body>
+  <main id="reader-page" class="reader-shell">
+    <header class="rp-topbar">
+      <a class="rp-back" href="index.html" aria-label="Voltar">←</a>
+      <div class="brand-lockup"><span class="brand-mark"><img src="assets/leitor-mark.png" alt="" /></span><span>Leitor</span></div>
+      <div class="rp-title-wrap">
+        <span id="reader-title" class="rp-title hanzi">Texto</span>
+        <div id="reader-meta" class="rp-meta"></div>
+      </div>
+      <div class="rp-topbar-actions">
+        <button id="reader-capture-btn" class="icon-action capture-action" type="button">⌁ <span>Capturar</span></button>
+        <a id="reader-edit-btn" class="icon-action desktop-only" href="#">↗ Editar texto</a>
+        <button id="rp-panel-tab" class="icon-action" type="button" aria-label="Abrir painel">▥</button>
+        <div id="rp-overflow-group" class="rp-overflow-group"><button id="rp-overflow-btn" class="icon-action desktop-only" type="button" aria-label="Mais ações">•••</button></div>
+      </div>
+    </header>
+
+    <div class="rp-secondary-bar">
+      <button id="reader-pinyin-toggle" class="pinyin-control" type="button">● Pinyin <strong>ligado</strong></button>
+      <div class="reading-progress knowledge-progress"><span class="progress-label">Cobertura lexical</span><div class="progress-track"><span></span></div><span class="progress-value">—</span></div>
+      <button class="mobile-only panel-open-button" type="button" onclick="document.getElementById('reader-panel').classList.add('mobile-open')">☰ Painel</button>
+    </div>
+    <div id="rp-vocab-bar" class="rp-vocab-bar" aria-label="Cobertura de vocabulário"></div>
+
+    <div id="rp-capture-bar" class="rp-capture-bar"><span id="rp-capture-bar-text"></span></div>
+
+    <div class="rp-body">
+      <div class="rp-reader-column">
+      <article id="reader-body" class="rp-text-col">
+        <div class="reading-kicker"><span>01</span><span class="line"></span><span>LEITURA</span></div>
+        <h1 id="reader-heading">Carregando texto</h1>
+        <div class="reading-rule"></div>
+        <div class="reading-content"></div>
+      </article>
+      <div id="rp-reading-status-bar" class="reading-footer"></div>
+      </div>
+
+      <aside id="reader-panel" class="rp-panel" aria-label="Painel do leitor">
+        <div class="panel-mobile-head"><span class="sheet-handle"></span><button type="button" onclick="document.getElementById('reader-panel').classList.remove('mobile-open')">×</button></div>
+        <div class="rp-tabs" role="tablist">
+          <button class="rp-tab active" type="button" data-tab="translation">Tradução</button>
+          <button class="rp-tab" type="button" data-tab="progress">Progresso</button>
+          <button class="rp-tab" type="button" data-tab="settings">Ajustes</button>
+        </div>
+        <div class="rp-panel-scroll-body">
+          <div id="rp-tab-translation" class="panel-content"></div>
+          <div id="rp-tab-progress" class="panel-content" style="display:none"></div>
+          <div id="rp-tab-settings" class="panel-content" style="display:none">
+            <div class="panel-label">CONFORTO DE LEITURA</div>
+            <button id="settings-pinyin-toggle" class="secondary-button" type="button">Pinyin ligado</button>
+            <div class="settings-card"><div class="setting-row"><strong>Hanzi</strong><div class="size-control"><button id="rfs-hz-down" type="button">−</button><span id="rfs-hz-label">26</span><button id="rfs-hz-up" type="button">+</button></div></div><div class="setting-row"><strong>Pinyin</strong><div class="size-control"><button id="rfs-py-down" type="button">−</button><span id="rfs-py-label">11</span><button id="rfs-py-up" type="button">+</button></div></div></div>
+            <button id="rfs-restore" class="secondary-button" type="button">Restaurar padrões</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="reader-panel-overlay" class="panel-overlay"></div>
+    <div id="sel-sheet-overlay" class="overlay"></div>
+    <section id="sel-sheet" class="selection-sheet" aria-label="Ações da seleção">
+      <div class="selection-sheet-title"><span id="sel-sheet-hanzi" class="selected-hanzi"></span><button id="sel-sheet-close" type="button">×</button></div>
+      <div class="selection-sheet-actions"><button id="sel-sheet-speak" data-action="speak" type="button">Ouvir</button><button id="sel-sheet-copy" data-action="copy" type="button">Copiar</button><button id="sel-sheet-mark" data-action="mark" type="button">Marcar</button><button id="sel-sheet-register" data-action="register" type="button">Cadastrar</button></div>
+    </section>
+
+    <div id="quick-add-overlay" class="overlay">
+      <form class="quick-modal" onsubmit="return false">
+        <button id="qa-close" class="modal-close" type="button">×</button><h2>Cadastrar palavra</h2>
+        <label>Hanzi<input id="qa-hanzi" readonly /></label>
+        <label>Pinyin<input id="qa-pinyin" /></label>
+        <label>Significado<input id="qa-meaning" required /></label>
+        <label>Exemplo<textarea id="qa-example" rows="3"></textarea></label>
+        <div class="modal-actions"><button id="qa-cancel" class="secondary-button" type="button">Cancelar</button><button id="qa-save" class="primary-button" type="button">Salvar</button></div>
+      </form>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <script src="js/helpers/AppHelper.js"></script>
+  <script src="js/services/ApiService.js"></script>
+  <script src="js/models/ReaderState.js"></script>
+  <script src="js/models/TextModel.js"></script>
+  <script src="js/views/ReaderView.js"></script>
+  <script src="js/controllers/ReaderController.js"></script>
+  <script>window.readerController = new ReaderController();</script>
+</body>
+</html>

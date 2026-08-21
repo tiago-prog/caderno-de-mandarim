@@ -1,0 +1,59 @@
+/* ---------- Main ---------- */
+main.content{ flex:1; padding: 40px 44px 80px; max-width: 1120px; }
+.view{ display:none; animation: fadein .25s ease; }
+.view.active{ display:block; }
+@keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+.view-header{ margin-bottom: 28px; }
+.eyebrow{
+  font-family: var(--font-pinyin);
+  font-size: 11px; color: var(--seal); letter-spacing:.08em;
+  margin-bottom:6px;
+}
+h1.title{
+  font-family: var(--font-hanzi); font-weight:700;
+  font-size: 28px; margin:0 0 4px; color: var(--ink);
+}
+.subtitle{ font-size:13.5px; color: var(--ink-soft); }
+
+.toolbar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:22px; }
+input[type=text], input[type=search], textarea, select{
+  font-family: var(--font-ui);
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 12px;
+  font-size:13.5px;
+  color: var(--ink);
+  outline:none;
+  transition: border-color .2s ease-out;
+}
+input[type=text]:focus, textarea:focus, select:focus{
+  border-color: var(--seal-soft);
+}
+.search-input{ flex:1; min-width:180px; }
+.btn{
+  font-family: var(--font-ui);
+  font-size:13px; font-weight:600;
+  border-radius: 0; border:1px solid var(--ink);
+  background: var(--ink); color: var(--paper-3);
+  padding: 9px 16px; cursor:pointer;
+  letter-spacing:.01em;
+  transition: opacity .2s ease-out, transform .1s ease-out;
+}
+.btn:hover{ opacity:.85; }
+.btn:active{ transform: translateY(1px); }
+.btn.secondary{
+  background: transparent; color: var(--ink); border-color: var(--line);
+}
+.btn.secondary:hover{ background: var(--paper-2); }
+.btn.seal{ background: var(--seal); border-color: var(--seal); color:#fff; }
+.btn.jade{ background: var(--jade); border-color: var(--jade); color:#fff; }
+.btn:disabled{ opacity:.5; cursor:not-allowed; }
+.btn-icon{
+  width:34px; height:34px; border-radius:0; border:1px solid var(--line);
+  background: var(--paper-3); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:14px; color: var(--ink-soft);
+  transition: background .2s ease-out, color .2s ease-out;
+}
+.btn-icon:hover{ background:var(--paper-2); color: var(--seal); }

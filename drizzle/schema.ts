@@ -1,0 +1,81 @@
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+
+export const users = mysqlTable("users", {
+  id: int("id").autoincrement().primaryKey(),
+  openId: varchar("openId", { length: 64 }).notNull().unique(),
+  name: text("name"),
+  email: varchar("email", { length: 320 }),
+  loginMethod: varchar("loginMethod", { length: 64 }),
+  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  firstRunDone: int("firstRunDone").default(0).notNull(),
+  lastReviewDate: varchar("lastReviewDate", { length: 10 }).default("").notNull(),
+  streakCount: int("streakCount").default(0).notNull(),
+  totalReviews: int("totalReviews").default(0).notNull(),
+  reviewsToday: int("reviewsToday").default(0).notNull(),
+  reviewsThisWeek: int("reviewsThisWeek").default(0).notNull(),
+  pinyinVisible: int("pinyinVisible").default(1).notNull(),
+  hanziSize: int("hanziSize").default(30).notNull(),
+  pinyinSize: int("pinyinSize").default(13).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+});
+
+export const words = mysqlTable("words", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  hanzi: varchar("hanzi", { length: 256 }).notNull(),
+  pinyin: varchar("pinyin", { length: 512 }).default("").notNull(),
+  meaning: text("meaning").notNull(),
+  notes: text("notes").default("").notNull(),
+  tags: text("tags").notNull(),
+  box: int("box").default(1).notNull(),
+  nextReviewAt: timestamp("nextReviewAt").defaultNow().notNull(),
+  lastReviewedAt: timestamp("lastReviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [index("words_user_due_idx").on(table.userId, table.nextReviewAt), uniqueIndex("words_user_hanzi_idx").on(table.userId, table.hanzi)]);
+
+export const texts = mysqlTable("texts", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: varchar("title", { length: 256 }).notNull(),
+  original: text("original").notNull(),
+  pinyin: text("pinyin").default("").notNull(),
+  translation: text("translation").default("").notNull(),
+  tags: text("tags").notNull(),
+  readingStatus: varchar("readingStatus", { length: 16 }).default("not-started").notNull(),
+  lastPosition: int("lastPosition").default(0).notNull(),
+  startedAt: timestamp("startedAt"),
+  lastOpenedAt: timestamp("lastOpenedAt"),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [index("texts_user_updated_idx").on(table.userId, table.updatedAt)]);
+
+export const pendingCaptures = mysqlTable("pendingCaptures", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  hanzi: varchar("hanzi", { length: 256 }).notNull(),
+  pinyin: varchar("pinyin", { length: 512 }).default("").notNull(),
+  example: text("example").default("").notNull(),
+  textId: varchar("textId", { length: 64 }),
+  textTitle: varchar("textTitle", { length: 256 }).default("").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => [index("pending_user_created_idx").on(table.userId, table.createdAt)]);
+
+export const reviews = mysqlTable("reviews", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  wordId: varchar("wordId", { length: 64 }).notNull().references(() => words.id, { onDelete: "cascade" }),
+  rating: varchar("rating", { length: 16 }).notNull(),
+  previousBox: int("previousBox").notNull(),
+  nextBox: int("nextBox").notNull(),
+  reviewedAt: timestamp("reviewedAt").defaultNow().notNull(),
+}, table => [index("reviews_user_date_idx").on(table.userId, table.reviewedAt)]);
+
+export type User = typeof users.$inferSelect;
+export type InsertUser = typeof users.$inferInsert;
+export type Word = typeof words.$inferSelect;
+export type TextRecord = typeof texts.$inferSelect;
+export type PendingCapture = typeof pendingCaptures.$inferSelect;

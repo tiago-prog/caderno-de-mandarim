@@ -1,0 +1,17 @@
+/* ---------- Review — Durante a Sessão ---------- */
+.progress-mode-tag{
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:var(--ink-faint); margin-left:8px; letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.repeat-tag{
+  position:absolute; top:10px; left:10px;
+  font-size:10px; color:var(--ink-faint);
+  font-family:'JetBrains Mono',monospace; letter-spacing:.04em;
+}
+/* Previsão embaixo do label do botão */
+.rate-btn{ flex-direction:column; gap:2px; }
+.rate-preview{
+  font-size:10px; font-weight:400; opacity:.75;
+  font-family:'JetBrains Mono',monospace; letter-spacing:.03em;
+}

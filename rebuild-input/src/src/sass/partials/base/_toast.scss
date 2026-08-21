@@ -1,0 +1,39 @@
+
+.toast{
+  position:fixed; bottom:24px; left:50%;
+  transform: translateX(-50%) translateY(80px);
+  z-index:300;
+  background: var(--ink); color: var(--paper-3);
+  padding:12px 20px; border-radius:0;
+  font-family: var(--font-ui);
+  font-size:13.5px; font-weight:500; line-height:1.4;
+  box-shadow: 0 4px 16px rgba(36,33,27,0.28);
+  opacity:0; pointer-events:none;
+  max-width: min(400px, 90vw);
+  text-align:center;
+  white-space:pre-line;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.toast.show{
+  transform: translateX(-50%) translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+/* no reader: sobe para não sobrepor o painel inferior no mobile */
+body.reader-open .toast{ bottom:60px; }
+@media (max-width:780px){
+  .toast{ bottom:80px; } /* acima da navbar mobile */
+  body.reader-open .toast{ bottom:96px; } /* acima do painel fechado (44px) + navbar */
+}
+
+/* ========== Phonetic view ========== */
+.ph-controls{
+  display:flex; align-items:center; flex-wrap:wrap; gap:16px;
+  margin-bottom:28px;
+  padding:14px 18px;
+  background:var(--paper-3); border:1px solid var(--line); border-radius:4px;
+}
+.ph-label{
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.06em;
+  color:var(--ink-faint); text-transform:uppercase; margin-right:8px;
+}
