@@ -15,6 +15,20 @@
       "when": 1787352727541,
       "tag": "0002_daily_kang",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1787354346712,
+      "tag": "0003_common_reptil",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1787354785142,
+      "tag": "0003_burly_the_enforcers",
+      "breakpoints": true
     }
   ]
 }

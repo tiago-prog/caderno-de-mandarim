@@ -23,6 +23,27 @@ describe("mutações de aprendizagem", () => {
     expect(values).toHaveBeenCalledWith(expect.objectContaining({ hanzi: "学习", tags: '["hsk1","verbos"]', userId: 17 }));
   });
 
+  it("guarda uma tradução por sentença ao criar um texto", async () => {
+    const values = vi.fn().mockResolvedValue(undefined);
+    mockedGetDb.mockResolvedValue({ insert: vi.fn(() => ({ values })) } as any);
+    const result = await learningRouter.createCaller(context).text.create({ title: "Rotina", original: "我起床。", pinyin: "Wǒ qǐchuáng.", translation: "Eu acordo.", translationSegments: ["Eu acordo."], tags: ["hsk1"] });
+    expect(result).toMatchObject({ title: "Rotina", tags: ["hsk1"] });
+    expect(values).toHaveBeenCalledWith(expect.objectContaining({ translationSegments: '["Eu acordo."]', tags: '["hsk1"]', userId: 17 }));
+  });
+
+  it("marca e desmarca a conclusão de um texto sem apagar sua leitura", async () => {
+    const where = vi.fn().mockResolvedValue(undefined);
+    const set = vi.fn(() => ({ where }));
+    mockedGetDb.mockResolvedValue({ update: vi.fn(() => ({ set })) } as any);
+    const caller = learningRouter.createCaller(context);
+    const completed = await caller.text.setCompletion({ id: "text-1", completed: true });
+    const reopened = await caller.text.setCompletion({ id: "text-1", completed: false });
+    expect(completed).toMatchObject({ completed: true });
+    expect(reopened).toMatchObject({ completed: false, completedAt: null });
+    expect(set).toHaveBeenNthCalledWith(1, expect.objectContaining({ readingStatus: "completed", completedAt: expect.any(Date) }));
+    expect(set).toHaveBeenNthCalledWith(2, expect.objectContaining({ readingStatus: "in-progress", completedAt: null }));
+  });
+
   it("atualiza caixa, data e métricas ao avaliar uma palavra", async () => {
     const dueWord = { id: "word-1", userId: 17, box: 3, lastReviewedAt: new Date("2026-08-01T00:00:00Z"), nextReviewAt: new Date("2026-08-06T00:00:00Z") };
     const account = { lastReviewDate: "", streakCount: 0, totalReviews: 4, reviewsToday: 0, reviewsThisWeek: 0 };

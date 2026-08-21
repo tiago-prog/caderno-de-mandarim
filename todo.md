@@ -1,17 +1,15 @@
-# Reconstrução completa em React
+# Implementação da revisão de produto
 
-- [x] Receber e inventariar todos os arquivos de front-end, back-end e infraestrutura.
-- [x] Mapear o banco de dados, endpoints, autenticação e variáveis de ambiente.
-- [x] Documentar os fluxos de leitura, vocabulário, revisão e administração.
-- [x] Definir a arquitetura React e a estratégia de migração funcional.
-- [x] Criar o schema relacional para textos, palavras, pendências, revisões e preferências do usuário.
-- [x] Criar procedimentos tRPC protegidos para CRUD, métricas, revisão SRS e bootstrap de conteúdo inicial.
-- [x] Reimplementar o shell autenticado com navegação para Início, Palavras, Textos, Revisão e Leitor.
-- [x] Reimplementar dashboard, vocabulário, pendências e modais de cadastro com dados persistidos.
-- [x] Reimplementar textos e leitor com pinyin por caractere, progresso lexical, captura, áudio e tradução de apoio.
-- [x] Reimplementar a sessão de revisão SRS e a atualização de streak e estatísticas.
-- [x] Criar testes Vitest para os cálculos de domínio e para as mutações críticas do servidor.
-- [x] Validar o aplicativo em desktop e mobile e salvar o checkpoint de entrega.
-- [x] Restaurar relações de banco com chaves estrangeiras e sincronizar o schema relacional ativo.
-- [x] Adicionar testes das mutações críticas de criação de palavra e avaliação de revisão.
-- [x] Sincronizar o journal Drizzle com a linha de base aplicada no banco.
+- [x] Revisar a tela de login original e adaptar seus elementos visuais ao novo aplicativo.
+- [x] Revisar o comportamento de animação, virada e áudio dos flashcards legados.
+- [x] Compactar o card de leitura do dashboard com trecho curto e reticências.
+- [x] Substituir caixas SRS por categorias compreensíveis com legenda pedagógica.
+- [x] Criar a central de revisão com estatísticas e modos agendado e prática livre.
+- [x] Implementar prática livre sem persistir agenda, streak ou estatísticas.
+- [x] Armazenar e editar traduções segmentadas por sentença.
+- [x] Mostrar conclusão no leitor e permitir desconcluir de modo persistido.
+- [x] Aplicar transições suaves, feedback sonoro e microanimações acessíveis.
+- [x] Validar todos os fluxos em desktop e mobile e salvar a revisão.
+- [x] Ampliar a capacidade de segmentos de tradução para textos longos sem truncamento.
+- [x] Converter com segurança traduções legadas quando o pareamento por sentença for confiável.
+- [x] Cobrir por teste a conclusão reversível e a persistência de traduções por sentença.

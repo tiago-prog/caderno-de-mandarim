@@ -6,7 +6,7 @@ export type LearningWord = {
 };
 
 export type LearningText = {
-  id: string; title: string; original: string; pinyin: string; translation: string; tags: string[];
+  id: string; title: string; original: string; pinyin: string; translation: string; translationSegments: string[]; tags: string[];
   readingStatus: "not-started" | "in-progress" | "completed"; lastPosition: number;
   startedAt: Date | null; lastOpenedAt: Date | null; completedAt: Date | null; createdAt: Date; updatedAt: Date;
 };

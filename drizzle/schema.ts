@@ -1,4 +1,4 @@
-import { index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
@@ -43,6 +43,7 @@ export const texts = mysqlTable("texts", {
   original: text("original").notNull(),
   pinyin: text("pinyin").default("").notNull(),
   translation: text("translation").default("").notNull(),
+  translationSegments: mediumtext("translationSegments").notNull(),
   tags: text("tags").notNull(),
   readingStatus: varchar("readingStatus", { length: 16 }).default("not-started").notNull(),
   lastPosition: int("lastPosition").default(0).notNull(),

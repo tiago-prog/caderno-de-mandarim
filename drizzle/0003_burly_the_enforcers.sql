@@ -1,0 +1,1 @@
+ALTER TABLE `texts` MODIFY COLUMN `translationSegments` mediumtext NOT NULL;

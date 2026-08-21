@@ -1,5 +1,5 @@
 import { BookOpenText, ChevronRight, FileText, Flame, Home, LogOut, PanelLeft, Sparkles, Tags } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
@@ -14,8 +14,10 @@ const menu = [
 export function LearningShell({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   const [location, navigate] = useLocation();
   const { user, logout, loading } = useAuth();
-  if (loading) return <div className="auth-gate"><span className="brand-seal">生</span><p>Verificando sua sessão de estudo…</p></div>;
-  if (!user) return <div className="auth-gate"><span className="brand-seal">生</span><span className="card-kicker">CADERNO DE MANDARIM</span><h1>Seu espaço de estudo.</h1><p>Entre para acessar seus textos, palavras, capturas e revisões em segurança.</p><button className="button-seal" onClick={() => startLogin()}>Entrar no caderno</button></div>;
+  const [leavingLogin, setLeavingLogin] = useState(false);
+  const enterCaderno = () => { setLeavingLogin(true); window.setTimeout(() => startLogin(), 170); };
+  if (loading) return <div className="auth-page"><div className="auth-content"><span className="auth-seal">词</span><p>Verificando sua sessão de estudo…</p></div></div>;
+  if (!user) return <div className={`auth-page ${leavingLogin ? "leaving" : ""}`}><span className="auth-watermark" aria-hidden="true">词</span><span className="auth-dot" aria-hidden="true" /><span className="auth-corner" aria-hidden="true">生词本</span><div className="auth-content"><span className="auth-seal">词</span><h1>生词本</h1><div className="auth-rule"><i /><b>◇</b><i /></div><p>Caderno de Vocabulário em Mandarim</p><button className="auth-login-button" onClick={enterCaderno}><span>生</span>Entrar no caderno</button></div><footer><strong>学而时习之，不亦说乎</strong><span>Aprender e praticar constantemente — não é isso uma alegria?</span></footer></div>;
   return <div className={`learning-app ${compact ? "reader-app" : ""}`}>
     {!compact && <aside className="learning-sidebar">
       <button className="brand-wordmark" onClick={() => navigate("/")}><span className="brand-seal">生</span><span><strong>生词本</strong><small>SHĒNGCÍBĚN · CADERNO</small></span></button>
@@ -23,7 +25,7 @@ export function LearningShell({ children, compact = false }: { children: ReactNo
       <div className="sidebar-note"><Flame size={15} /><span>Estude pouco, mas estude sempre.</span></div>
       <div className="profile-card"><span className="profile-initial">{user?.name?.slice(0, 1).toUpperCase() || "生"}</span><div><strong>{user?.name || "Sua conta"}</strong><small>{user?.email || "Sessão de estudo"}</small></div><button aria-label="Sair" onClick={() => logout()}><LogOut size={15} /></button></div>
     </aside>}
-    <main className="learning-main">{children}</main>
+    <main className="learning-main" key={location}>{children}</main>
     {!compact && <nav className="mobile-nav" aria-label="Navegação móvel">{menu.map(item => { const active = item.href === "/" ? location === "/" : location.startsWith(item.href); const Icon = item.icon; return <button key={item.href} className={active ? "active" : ""} onClick={() => navigate(item.href)}><Icon size={18} /><span>{item.label}</span></button>; })}</nav>}
   </div>;
 }

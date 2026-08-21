@@ -1,8 +1,8 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "357a6da5-9b26-411b-b0e6-2e90d9382772",
-  "prevId": "7fd5405a-7f52-43fd-8e77-13781db37a8a",
+  "id": "7c50f841-d181-4684-bc12-01014cc8ce4c",
+  "prevId": "034aa4de-7443-4ab7-982f-c6efaa62caf3",
   "tables": {
     "pendingCaptures": {
       "name": "pendingCaptures",
@@ -253,6 +253,13 @@
           "notNull": true,
           "autoincrement": false,
           "default": "('')"
+        },
+        "translationSegments": {
+          "name": "translationSegments",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
         },
         "tags": {
           "name": "tags",
