@@ -77,3 +77,11 @@ O primeiro pacote implementável deve limitar-se a dois blocos independentes: po
 ## Decisão pendente
 
 Antes de escrever código, é necessário confirmar dois detalhes de produto: se o modo **Adaptativo** deve ser a nova opção sugerida ou apenas uma escolha manual, e se no mobile a revelação Sob demanda deve usar pressionar e segurar ou um controle explícito. As demais mudanças podem seguir de forma incremental e reversível.
+
+## Backlog posterior: prática agendada adicional
+
+> **Não implementado nesta etapa.** A ideia será avaliada depois de a experiência de pinyin estar consolidada.
+
+Após concluir as palavras vencidas do dia, o estudante poderá iniciar uma **prática agendada adicional**. Diferentemente da prática livre, suas respostas usarão o mesmo agendamento SRS e atualizarão as estatísticas. A entrada deverá ser claramente separada da prática livre, com um aviso de que a agenda será modificada.
+
+Antes de implementar, será necessário definir a fonte da fila adicional — por exemplo, palavras em aprendizagem ou as próximas palavras da agenda — e a proteção contra reagendamento excessivo da mesma palavra em uma única sessão. O fluxo deve manter a revisão vencida como opção prioritária, preservar a prática livre sem persistência e cobrir repetição, estatísticas, constância e falhas de gravação com testes próprios.

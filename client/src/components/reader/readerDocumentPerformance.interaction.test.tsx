@@ -56,4 +56,11 @@ describe("instrumentação do documento do leitor", () => {
     expect(onCharacterSelect).toHaveBeenNthCalledWith(1, 0, 0, "你");
     expect(onCharacterSelect).toHaveBeenNthCalledWith(2, 0, 0, "你");
   });
+
+  it("mostra pinyin somente no caractere em aprendizagem no modo Adaptativo", () => {
+    const lines = ["你学。"];
+    render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} pinyinMode="adaptive" adaptivePinyinSupport={new Map([["你", true], ["学", false]])} />);
+    expect(screen.getByText("py:你")).toBeTruthy();
+    expect(screen.queryByText("py:学")).toBeNull();
+  });
 });

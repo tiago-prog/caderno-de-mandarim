@@ -185,3 +185,6 @@
 - [x] Implementar revelação sob demanda acessível por hover/foco em desktop e gesto seguro em mobile.
 - [x] Cobrir modos de pinyin, teclado, gesto mobile, captura e traduções com testes de regressão.
 - [ ] Validar em desktop e mobile, publicar as etapas e solicitar confirmação do usuário.
+- [x] Clarificar na interface que Sob demanda mantém o pinyin oculto, revela por hover/foco no desktop e por pressão no controle no mobile.
+- [x] Adicionar cenário de regressão que demonstre pinyin Adaptativo ocultando caractere consolidado e preservando caractere em aprendizagem.
+- [x] Registrar como backlog a prática agendada adicional após a agenda do dia, sem alterar a prática livre nem implementar esse fluxo agora.
