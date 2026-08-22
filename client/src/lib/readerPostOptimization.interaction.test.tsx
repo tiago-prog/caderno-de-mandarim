@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -82,9 +82,14 @@ describe("leitor após otimização de rotas", () => {
     expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:false");
     expect(mocks.preferences).toHaveBeenCalledWith(expect.objectContaining({ pinyinMode: "on-demand", pinyinVisible: false }));
     const revealControl = screen.getByRole("button", { name: /Mantenha pressionado/ });
-    fireEvent.pointerDown(revealControl);
+    const press = createEvent.pointerDown(revealControl, { pointerId: 1 });
+    fireEvent(revealControl, press);
+    expect(press.defaultPrevented).toBe(true);
     expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:true");
     fireEvent.pointerUp(revealControl);
     expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:false");
+    const contextMenu = createEvent.contextMenu(revealControl);
+    fireEvent(revealControl, contextMenu);
+    expect(contextMenu.defaultPrevented).toBe(true);
   });
 });
