@@ -68,6 +68,14 @@ describe("instrumentação do documento do leitor", () => {
     expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "你");
   });
 
+  it("mostra a tradução integral uma única vez quando não há segmentos alinhados", () => {
+    const lines = ["你好。", "学习。"];
+    const view = render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} translations={[]} fullTranslation="Olá. Estudar." />);
+    expect(screen.getByText("Olá. Estudar.").closest("section")?.className).toContain("reader-next-full-translation");
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} translations={[]} fullTranslation="Olá. Estudar." inlineTranslationVisible={false} />);
+    expect(screen.queryByText("Olá. Estudar.")).toBeNull();
+  });
+
   it("mostra pinyin somente no caractere em aprendizagem no modo Adaptativo", () => {
     const lines = ["你学。"];
     render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} pinyinMode="adaptive" adaptivePinyinSupport={new Map([["你", true], ["学", false]])} />);

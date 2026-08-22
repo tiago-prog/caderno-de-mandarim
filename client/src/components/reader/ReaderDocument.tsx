@@ -5,12 +5,14 @@ import { formatDate, isCjk, LearningText } from "@/lib/learning";
 import { createReaderDocumentDiagnostic, recordReaderDocumentDiagnostic } from "@/lib/readerPerformance";
 import { isPinyinVisible, PinyinMode } from "@/lib/pinyinMode";
 import { SelectionRange } from "./readerMachine";
+import "./readerFullTranslation.css";
 
 type ReaderDocumentProps = {
   text: LearningText;
   lines: string[];
   lineTokens: { character: string; pinyin: string }[][];
   translations: string[];
+  fullTranslation?: string;
   charBoxes: Map<string, number>;
   capture: boolean;
   anchor: { line: number; index: number } | null;
@@ -28,7 +30,7 @@ type ReaderDocumentProps = {
   completionPending: boolean;
 };
 
-export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
+export function ReaderDocument({ text, lines, lineTokens, translations, fullTranslation, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
   const renderCountRef = useRef(0);
   const [hoveredCharacter, setHoveredCharacter] = React.useState<string | null>(null);
   useEffect(() => {
@@ -55,11 +57,12 @@ export function ReaderDocument({ text, lines, lineTokens, translations, charBoxe
                 return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? characterPinyin : ""}</rt></ruby>;
               })}
             </div>
-            {inlineTranslationVisible && <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>}
+            {inlineTranslationVisible && translations.length === lines.length && <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>}
           </div>
           <button className="reader-next-line-speak" aria-label={`Ouvir sentença ${lineIndex + 1}`} onClick={() => onSpeak(line)}><Volume2 size={15} /></button>
         </section>)}
       </div>
+      {inlineTranslationVisible && fullTranslation && <section className="reader-next-full-translation" aria-label="Tradução do texto"><span>TRADUÇÃO DO TEXTO</span><p>{fullTranslation}</p></section>}
       <footer className={`reader-next-footer ${text.readingStatus === "completed" ? "completed" : ""}`}>
         <span>{text.readingStatus === "completed" ? <><Check size={14} />Concluído em {formatDate(text.completedAt)}</> : "Leitura em andamento"}</span>
         <button onClick={onCompletionToggle} disabled={completionPending}>{text.readingStatus === "completed" ? <><RotateCcw size={15} />Desconcluir</> : <><Check size={15} />Concluir leitura</>}</button>

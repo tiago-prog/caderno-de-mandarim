@@ -231,3 +231,11 @@
 - [x] Atualizar controles rápidos, Ajustes e mensagens acessíveis para o modo Desligado.
 - [x] Cobrir migração, modos simplificados, captura e seleção em regressões automatizadas.
 - [x] Publicar a simplificação de pinyin e solicitar validação em desktop e mobile.
+- [x] Mapear o cadastro de texto, os segmentos de tradução e o leitor atual antes de simplificar a entrada.
+- [x] Comparar tradução única, segmentação opcional e preservação da consulta contextual por sentença.
+- [x] Apresentar uma proposta de cadastro simplificado e aguardar aprovação antes de modificar dados ou interface.
+- [x] Tornar a tradução integral o campo principal do cadastro e manter segmentos como detalhamento opcional.
+- [x] Preservar segmentos existentes e evitar alinhamento automático incorreto de tradução integral.
+- [x] Exibir a tradução integral uma única vez no leitor e no painel quando não houver segmentos completos.
+- [x] Cobrir criação, edição, fallback de tradução e preferência de ocultação em regressões.
+- [ ] Publicar o cadastro simplificado e solicitar validação em desktop e mobile.

@@ -19,4 +19,11 @@ describe("diálogo de Texto", () => {
     expect(styles).toContain("overflow-y: auto");
     expect(styles).toContain("overscroll-behavior: contain");
   });
+
+  it("prioriza a tradução integral e mantém o detalhamento por sentença como opção", () => {
+    expect(source).toContain("Tradução do texto");
+    expect(source).toContain("Uma tradução integral já é suficiente.");
+    expect(source).toContain("Detalhar tradução por sentença");
+    expect(source).toContain("Preparar sentenças");
+  });
 });
