@@ -45,6 +45,13 @@ describe("modelos de leitura de aprendizagem", () => {
     expect(result.words).toHaveLength(1);
   });
 
+  it("deriva segmentos a partir da tradução integral quando a lista persistida está vazia", async () => {
+    const textWithoutSegments = { ...text, original: "你 好。", translation: "Olá.", translationSegments: "[]" };
+    queueDatabase([[account], [textWithoutSegments], [word], [pending], [account]]);
+    const result = await learningRouter.createCaller(context).read.reader({ id: "text-1" });
+    expect(result.text?.translationSegments).toEqual(["Olá."]);
+  });
+
   it("mantém contratos isolados para listas de palavras e resumo de revisão", async () => {
     queueDatabase([[account], [word], [pending]]);
     const wordsResult = await learningRouter.createCaller(context).read.words();

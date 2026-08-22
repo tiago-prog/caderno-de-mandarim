@@ -239,3 +239,7 @@
 - [x] Exibir a tradução integral uma única vez no leitor e no painel quando não houver segmentos completos.
 - [x] Cobrir criação, edição, fallback de tradução e preferência de ocultação em regressões.
 - [x] Publicar o cadastro simplificado e solicitar validação em desktop e mobile.
+- [x] Corrigir a derivação da tradução integral para aparecer abaixo das sentenças do leitor.
+- [x] Preservar traduções por sentença já alinhadas e fallback seguro no painel contextual.
+- [x] Cobrir o texto de teste, tradução visível/oculta e regressões de captura e pinyin.
+- [ ] Publicar a correção da tradução e solicitar nova validação no mobile.
