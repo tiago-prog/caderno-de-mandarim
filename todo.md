@@ -102,3 +102,20 @@
 - [x] Validar a etapa P0 em desktop, tablet e mobile com testes de foco, scroll e camadas.
 - [x] Salvar e apresentar a etapa P0 antes de iniciar qualquer outra correção de scroll.
 - [ ] Validar em dispositivo móvel real o formulário de Texto com teclado virtual antes de iniciar a etapa P1.
+- [x] Reproduzir e documentar o travamento da rolagem interna do formulário com teclado virtual aberto.
+- [x] Definir a correção de viewport e área rolável sem reintroduzir scroll de fundo.
+- [ ] Aplicar e testar a correção do formulário mobile com foco em teclado virtual.
+- [ ] Salvar e entregar a correção do travamento de modal no mobile.
+- [x] Reanalisar a falha de centralização e scroll do modal manual com base nas evidências móveis.
+- [x] Definir o contrato de um diálogo portalizado com conteúdo rolável e cabeçalho estável.
+- [ ] Migrar primeiro o formulário de Texto para o diálogo portalizado e remover seu lock manual.
+- [ ] Validar o formulário de Texto em dispositivo móvel com teclado virtual antes de migrar Palavras.
+- [ ] Migrar o formulário de Palavra somente após a validação positiva do formulário de Texto.
+- [ ] Implementar a migração aprovada do formulário de Texto para um diálogo portalizado com área rolável interna.
+- [x] Verificar o servidor e a versão realmente servida pelo preview temporário.
+- [x] Corrigir a atualização do preview e confirmar o link atualizado antes de pedir novo teste mobile.
+- [x] Verificar a versão servida no URL temporário, confirmando os marcadores do diálogo portalizado no conteúdo entregue.
+- [ ] Corrigir o fluxo de atualização ou autenticação do preview e reconfirmar o link antes de pedir novo teste mobile.
+- [ ] Validar o preview no fluxo autenticado do usuário e confirmar que o link abre a aplicação atualizada, não somente o módulo-fonte.
+- [ ] Reenviar o link final confirmado após a validação autenticada e só então solicitar novo teste mobile.
+- [ ] Publicar a versão portalizada atual no host de produção para validação mobile.

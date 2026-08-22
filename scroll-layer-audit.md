@@ -144,3 +144,25 @@ Os formulários manuais de Palavras e Textos agora usam um lock de documento enc
 A validação automatizada cobriu restauração de posição, lock concorrente, tokens de camada e uso exclusivo nos dois formulários. A composição normal de Palavras e Textos foi revisada em desktop e mobile. O teste manual de teclado virtual em dispositivo móvel permanece obrigatório antes da próxima etapa, conforme a ressalva acima.
 
 A etapa também foi revisada em tablet. Como esta auditoria não dispõe de automação de gesto em um teclado virtual real, a verificação restante foi explicitamente isolada como pré-requisito da etapa P1, e não como uma suposição de que a P0 resolve sozinha a ergonomia de formulários longos.
+
+## Reanálise: teclado virtual confirma falha de viewport
+
+O teste em dispositivo Android confirmou a ressalva prevista: com o campo de texto em foco, o teclado virtual reduz a viewport **visual**, enquanto o formulário manual continua calculando sua altura máxima pelo viewport de layout (`90vh`). Como o lock P0 fixa o `body`, o formulário preserva uma área interna maior do que a área visível acima do teclado. O resultado observado é um formulário que segue atrás do teclado e não oferece uma área rolável efetiva para alcançar seus campos inferiores.
+
+Essa evidência altera a correção, mas não invalida o objetivo de bloquear o fundo. A próxima intervenção deve manter o lock do documento e tornar o backdrop e o formulário conscientes de `window.visualViewport`: enquanto o teclado estiver aberto, a superfície fixa deve usar a altura e o deslocamento da viewport visual, e o formulário deve receber `max-height` calculada a partir dessa altura. Não será aplicado `touch-action: none`, pois a área interna precisa continuar recebendo rolagem vertical.
+
+### Contrato da correção de teclado virtual
+
+O hook de lock passa a sincronizar duas propriedades CSS apenas enquanto um formulário manual estiver aberto: `--manual-overlay-height`, derivada de `visualViewport.height`, e `--manual-overlay-top`, derivada de `visualViewport.offsetTop`. O backdrop deixa de depender do `inset: 0` quando esse lock está ativo e ocupa a altura visível real. O formulário mantém `overflow-y: auto`, recebe `max-height` a partir da mesma altura e preserva `overscroll-behavior: contain` e `touch-action: pan-y`.
+
+O documento continuará fixo e nenhum listener será adicionado às sheets ou aos diálogos Radix. Os listeners de `resize` e `scroll` da `visualViewport` são anexados apenas no primeiro lock manual e removidos no último. Ao fechar, o hook restaura a posição do documento, os estilos anteriores e as duas propriedades CSS, sem deixar estado residual para a página seguinte.
+
+### Implementação da correção de viewport
+
+A correção foi aplicada ao lock manual compartilhado, preservando seu escopo exclusivo aos formulários de Palavras e Textos. A fundação de CSS agora limita o backdrop à altura da viewport visual e limita o formulário a essa mesma área com rolagem vertical interna. Os testes cobrem a sincronização de altura e deslocamento, a inscrição e remoção dos listeners e a restauração dos valores ao fechar. A confirmação em aparelho real permanece necessária para verificar o comportamento do navegador com teclado aberto.
+
+## Reanálise estrutural após falha da correção incremental
+
+As novas evidências mostram dois problemas encadeados. Primeiro, o backdrop e o formulário ainda vivem dentro de um `body` que passa a ser fixo pelo lock manual. No Android, esse arranjo desloca o contexto de posicionamento da surface e deixa de centralizá-la de forma confiável quando o navegador mostra ou remove o teclado. Segundo, a fundação de CSS é importada pela árvore de `App` antes do `index.css` global; portanto, algumas regras legadas do modal podem recuperar precedência no CSS compilado e anular os limites esperados.
+
+Não é seguro continuar acumulando correções de viewport sobre esse modelo. O formulário de Texto precisa sair da árvore rolável da página e ser renderizado por um `Dialog` portalizado. Essa primitive já é usada no leitor, possui backdrop próprio, ciclo de foco e lock de documento independente. O conteúdo do formulário ficará em uma área interna rolável, com cabeçalho e fechamento estáveis; o container modal ficará centralizado e limitado por `dvh`. O hook manual será removido **somente do formulário de Texto** nessa migração. O formulário de Palavra manterá seu estado atual até o Texto ser validado positivamente no celular.

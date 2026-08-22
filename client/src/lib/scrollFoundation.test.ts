@@ -18,10 +18,14 @@ describe("fundação de camadas e scroll", () => {
     expect(foundation).toContain("[data-slot=\"sheet-content\"]");
     expect(foundation).toContain("z-index: var(--layer-sheet) !important");
     expect(foundation).toContain("z-index: var(--layer-dialog) !important");
+    expect(foundation).toContain("--manual-overlay-height");
+    expect(foundation).toContain("touch-action: pan-y");
   });
 
   it("restringe o lock manual aos dois formulários legados", () => {
     expect(words).toContain("useDocumentScrollLock(showForm)");
-    expect(texts).toContain("useDocumentScrollLock(showForm)");
+    expect(texts).not.toContain("useDocumentScrollLock(showForm)");
+    expect(texts).toContain("<Dialog open={showForm}");
+    expect(texts).toContain("text-form-dialog-scroll");
   });
 });

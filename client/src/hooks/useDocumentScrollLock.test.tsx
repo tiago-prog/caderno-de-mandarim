@@ -18,6 +18,7 @@ describe("useDocumentScrollLock", () => {
     Object.defineProperty(window, "scrollY", { configurable: true, value: 180 });
     Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
     Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, value: 1008 });
+    Object.defineProperty(window, "visualViewport", { configurable: true, value: undefined });
     scrollTo.mockReset();
   });
 
@@ -51,5 +52,28 @@ describe("useDocumentScrollLock", () => {
     view.unmount();
     expect(document.body.style.position).toBe("");
     expect(scrollTo).toHaveBeenCalledWith(0, 180);
+  });
+
+  it("sincroniza a altura útil do overlay com a viewport visual do teclado", () => {
+    const viewport = {
+      height: 520,
+      offsetTop: 24,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
+
+    const view = render(<LockHarness locked />);
+
+    expect(document.documentElement.style.getPropertyValue("--manual-overlay-height")).toBe("520px");
+    expect(document.documentElement.style.getPropertyValue("--manual-overlay-top")).toBe("24px");
+    expect(viewport.addEventListener).toHaveBeenCalledWith("resize", expect.any(Function));
+    expect(viewport.addEventListener).toHaveBeenCalledWith("scroll", expect.any(Function));
+
+    view.unmount();
+
+    expect(document.documentElement.style.getPropertyValue("--manual-overlay-height")).toBe("");
+    expect(viewport.removeEventListener).toHaveBeenCalledWith("resize", expect.any(Function));
+    expect(viewport.removeEventListener).toHaveBeenCalledWith("scroll", expect.any(Function));
   });
 });

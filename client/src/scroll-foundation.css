@@ -46,5 +46,138 @@ html[data-manual-scroll-lock] {
 /* O formulário continua manual nesta etapa, mas o seu fundo não pode encadear scroll. */
 .modal-backdrop {
   overscroll-behavior: none;
-  touch-action: manipulation;
+  touch-action: pan-y;
+}
+
+/* A viewport visual encolhe com o teclado; o modal deve encolher junto, não ficar atrás dele. */
+html[data-manual-scroll-lock] .modal-backdrop {
+  top: var(--manual-overlay-top, 0px) !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  height: var(--manual-overlay-height, 100dvh) !important;
+  overflow: hidden;
+}
+
+html[data-manual-scroll-lock] .form-modal {
+  max-height: calc(var(--manual-overlay-height, 100dvh) - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* O editor de Texto usa Dialog portalizado: o cabeçalho e o rodapé não rolam com o conteúdo. */
+.text-form-dialog {
+  display: flex !important;
+  width: min(calc(100% - 24px), 700px) !important;
+  height: min(calc(100dvh - 24px), 820px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-direction: column;
+  gap: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+  border-color: var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--paper-3) !important;
+  color: var(--ink) !important;
+}
+
+.text-form-dialog-header {
+  position: relative;
+  flex: none;
+  padding: 25px 60px 19px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.text-form-dialog-header [data-slot="dialog-title"] {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font: 400 29px/1.05 'DM Serif Display', serif;
+}
+
+.text-form-dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.text-form-dialog-form {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.text-form-dialog-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 25px;
+  touch-action: pan-y;
+  scrollbar-color: rgba(200, 101, 74, .62) transparent;
+}
+
+.text-form-dialog-scroll label {
+  display: block;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.text-form-dialog-scroll input,
+.text-form-dialog-scroll textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  resize: vertical;
+  outline: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.text-form-dialog-footer {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 15px 24px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper-3);
+}
+
+@media (max-width: 720px) {
+  .text-form-dialog {
+    width: calc(100% - 16px) !important;
+    height: calc(100dvh - 16px) !important;
+    border-radius: 4px !important;
+  }
+
+  .text-form-dialog-header {
+    padding: 20px 52px 16px 19px;
+  }
+
+  .text-form-dialog-header [data-slot="dialog-title"] {
+    font-size: clamp(25px, 8vw, 31px);
+  }
+
+  .text-form-dialog-scroll {
+    padding: 0 19px 22px;
+  }
+
+  .text-form-dialog-footer {
+    padding: 13px 19px calc(13px + env(safe-area-inset-bottom));
+  }
 }

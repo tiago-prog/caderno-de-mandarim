@@ -12,10 +12,39 @@ type ScrollLockSnapshot = {
   bodyPaddingRight: string;
   rootOverflow: string;
   rootOverscrollBehavior: string;
+  overlayHeight: string;
+  overlayTop: string;
 };
 
 let lockCount = 0;
 let snapshot: ScrollLockSnapshot | null = null;
+let stopVisualViewportSync: (() => void) | null = null;
+
+function syncVisualViewport(root: HTMLElement) {
+  const viewport = window.visualViewport;
+  const height = Math.round(viewport?.height || window.innerHeight);
+  const top = Math.round(viewport?.offsetTop || 0);
+  root.style.setProperty("--manual-overlay-height", `${height}px`);
+  root.style.setProperty("--manual-overlay-top", `${top}px`);
+}
+
+function observeVisualViewport(root: HTMLElement) {
+  const viewport = window.visualViewport;
+  const update = () => syncVisualViewport(root);
+  update();
+
+  if (viewport) {
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+    };
+  }
+
+  window.addEventListener("resize", update);
+  return () => window.removeEventListener("resize", update);
+}
 
 function acquireDocumentScrollLock() {
   if (typeof document === "undefined" || typeof window === "undefined") return;
@@ -37,6 +66,8 @@ function acquireDocumentScrollLock() {
       bodyPaddingRight: body.style.paddingRight,
       rootOverflow: root.style.overflow,
       rootOverscrollBehavior: root.style.overscrollBehavior,
+      overlayHeight: root.style.getPropertyValue("--manual-overlay-height"),
+      overlayTop: root.style.getPropertyValue("--manual-overlay-top"),
     };
 
     root.dataset.manualScrollLock = "true";
@@ -49,6 +80,7 @@ function acquireDocumentScrollLock() {
     body.style.width = "100%";
     body.style.overflow = "hidden";
     if (scrollbarWidth) body.style.paddingRight = `${scrollbarWidth}px`;
+    stopVisualViewportSync = observeVisualViewport(root);
   }
 
   lockCount += 1;
@@ -73,7 +105,13 @@ function releaseDocumentScrollLock() {
   body.style.paddingRight = previous.bodyPaddingRight;
   root.style.overflow = previous.rootOverflow;
   root.style.overscrollBehavior = previous.rootOverscrollBehavior;
+  if (previous.overlayHeight) root.style.setProperty("--manual-overlay-height", previous.overlayHeight);
+  else root.style.removeProperty("--manual-overlay-height");
+  if (previous.overlayTop) root.style.setProperty("--manual-overlay-top", previous.overlayTop);
+  else root.style.removeProperty("--manual-overlay-top");
   delete root.dataset.manualScrollLock;
+  stopVisualViewportSync?.();
+  stopVisualViewportSync = null;
   snapshot = null;
   window.scrollTo(previous.scrollX, previous.scrollY);
 }
