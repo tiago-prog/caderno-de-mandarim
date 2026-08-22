@@ -54,3 +54,10 @@
 - [x] Tornar opacos os fundos das surfaces e preservar transparência apenas no overlay.
 - [x] Validar contraste e fundo em painel, captura e cadastro móveis.
 - [x] Salvar e entregar a correção visual das superfícies móveis.
+- [x] Remover o controle de fechamento redundante no modo de captura.
+- [x] Revisar visualmente leitura, captura, painel, cadastro, palavras e revisão em desktop e mobile.
+- [x] Consolidar os refinamentos finais priorizados a partir da auditoria.
+- [x] Aplicar e validar os ajustes finais do aplicativo.
+- [x] Documentar os refinamentos finais priorizados e seu impacto na experiência.
+- [x] Executar validação visual pós-ajustes em Home, Palavras, Textos, Revisão e Leitor, em desktop e mobile.
+- [x] Salvar e entregar a revisão final consolidada.

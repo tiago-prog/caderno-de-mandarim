@@ -21,4 +21,9 @@ describe("contratos de contexto e acessibilidade do leitor", () => {
     expect(viewportLayersSource).toContain("<SheetContent side=\"bottom\"");
     expect(viewportLayersSource).toContain("onSelectionOpenChange(false)");
   });
+
+  it("mantém uma única saída visual na faixa de captura", () => {
+    expect(readerSource).toContain('className="reader-next-capture-hint" role="status"');
+    expect(readerSource).not.toContain('aria-label="Cancelar captura"');
+  });
 });

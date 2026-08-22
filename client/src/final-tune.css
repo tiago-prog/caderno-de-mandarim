@@ -1,0 +1,2 @@
+.pending-section{border-left:2px solid var(--seal);background:linear-gradient(90deg,#fffaf7 0%,var(--paper-2) 100%)}.pending-section .section-kicker{color:var(--seal-dark)}
+@media(max-width:720px){.learning-app{padding-bottom:calc(65px + env(safe-area-inset-bottom))}.page-wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.mobile-nav{padding-bottom:env(safe-area-inset-bottom)}.mobile-nav button{min-height:47px}.pending-section{border-left-width:2px;background:#fffaf7}}
