@@ -112,10 +112,7 @@ export default function Review() {
     setExtraSubmissionLocked(true);
     rateExtra.mutate({ wordId: word.id, rating }, {
       onSuccess: () => { advance(rating, true); invalidateReviewModels(); },
-      onError: error => {
-        console.error("[Extra review persistence error]", { code: (error as { data?: { code?: string } }).data?.code ?? "unknown" });
-        toast.error("Não foi possível registrar este reforço. Tente novamente.");
-      },
+      onError: () => toast.error("Não foi possível registrar este reforço. Tente novamente."),
       onSettled: () => { extraSubmissionLock.current = false; setExtraSubmissionLocked(false); },
     });
   };

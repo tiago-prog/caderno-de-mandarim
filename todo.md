@@ -210,3 +210,6 @@
 - [x] Corrigir a inserção de reviewedAt no histórico de revisões da prática adicional com o contrato real do banco.
 - [x] Impedir que erros SQL ou detalhes de consultas sejam exibidos em notificações ao estudante.
 - [ ] Validar uma resposta adicional persistida de ponta a ponta e solicitar novo reteste no mobile.
+- [x] Ampliar compativelmente o limite de sessionMode para suportar extra-reinforcement e extra-scheduled.
+- [x] Remover logs de erro que expõem falhas tRPC/SQL no coletor visual do estudante.
+- [ ] Adicionar regressão para modos longos de sessão e publicar a correção definitiva da prática adicional.

@@ -1,0 +1,1 @@
+ALTER TABLE `reviews` MODIFY COLUMN `sessionMode` varchar(32) NOT NULL DEFAULT 'scheduled';

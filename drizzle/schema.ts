@@ -71,7 +71,7 @@ export const reviews = mysqlTable("reviews", {
   userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
   wordId: varchar("wordId", { length: 64 }).notNull().references(() => words.id, { onDelete: "cascade" }),
   rating: varchar("rating", { length: 16 }).notNull(),
-  sessionMode: varchar("sessionMode", { length: 16 }).default("scheduled").notNull(),
+  sessionMode: varchar("sessionMode", { length: 32 }).default("scheduled").notNull(),
   previousBox: int("previousBox").notNull(),
   nextBox: int("nextBox").notNull(),
   reviewedAt: timestamp("reviewedAt").defaultNow().notNull(),
