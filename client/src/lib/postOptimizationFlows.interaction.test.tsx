@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   textRemove: vi.fn(),
   pendingRemove: vi.fn(),
   rate: vi.fn(),
+  rateExtra: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
   toastInfo: vi.fn(),
@@ -23,6 +24,7 @@ const mocks = vi.hoisted(() => ({
     texts: [],
     pending: [],
     stats: { due: 1, streakCount: 0, totalReviews: 0 },
+    extra: { available: false, reason: "due-pending" as string | null, words: [] as Array<{ id: string; hanzi: string; pinyin: string; meaning: string; notes: string; tags: string[]; box: number; nextReviewAt: Date; updatedAt: Date }> },
   },
 }));
 
@@ -39,7 +41,7 @@ vi.mock("@/components/ui/dialog", () => ({
 }));
 vi.mock("@/lib/trpc", () => ({
   trpc: {
-    useUtils: () => ({ learning: { bootstrap: { invalidate: mocks.invalidate }, read: { words: { invalidate: mocks.invalidate }, texts: { invalidate: mocks.invalidate }, review: { invalidate: mocks.invalidate } }, review: { due: { invalidate: mocks.invalidate } } } }),
+    useUtils: () => ({ learning: { bootstrap: { invalidate: mocks.invalidate }, read: { words: { invalidate: mocks.invalidate }, texts: { invalidate: mocks.invalidate }, review: { invalidate: mocks.invalidate }, dashboard: { invalidate: mocks.invalidate }, reader: { invalidate: mocks.invalidate } }, review: { due: { invalidate: mocks.invalidate }, extra: { invalidate: mocks.invalidate } } } }),
     learning: {
       read: {
         words: { useQuery: () => ({ data: { words: mocks.data.words, pending: mocks.data.pending }, isLoading: false }) },
@@ -59,7 +61,9 @@ vi.mock("@/lib/trpc", () => ({
       pending: { remove: { useMutation: () => ({ mutate: mocks.pendingRemove, isPending: false }) } },
       review: {
         due: { useQuery: () => ({ data: mocks.data.words, isLoading: false }) },
+        extra: { useQuery: () => ({ data: mocks.data.extra, isLoading: false }) },
         rate: { useMutation: () => ({ mutate: mocks.rate, isPending: false }) },
+        rateExtra: { useMutation: () => ({ mutate: mocks.rateExtra, isPending: false }) },
       },
     },
   },
@@ -71,6 +75,8 @@ vi.mock("sonner", () => ({ toast: { success: mocks.toastSuccess, error: mocks.to
 describe("fluxos críticos pós-otimização", () => {
   beforeEach(() => {
     Object.values(mocks).filter(value => typeof value === "function").forEach(fn => (fn as ReturnType<typeof vi.fn>).mockReset());
+    mocks.data.stats.due = 1;
+    mocks.data.extra = { available: false, reason: "due-pending", words: [] };
   });
 
   afterEach(() => cleanup());
@@ -113,5 +119,16 @@ describe("fluxos críticos pós-otimização", () => {
     fireEvent.click(screen.getByRole("button", { name: /Repetir/ }));
     expect(screen.getByText("A palavra volta uma vez nesta sessão.")).toBeTruthy();
     expect(mocks.toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it("inicia prática agendada adicional e registra reforço quando não há agenda vencida", async () => {
+    mocks.data.stats.due = 0;
+    mocks.data.extra = { available: true, reason: null, words: mocks.data.words };
+    const { default: Review } = await import("../pages/Review");
+    render(<Review />);
+    fireEvent.click(screen.getByRole("button", { name: /Prática agendada adicional/ }));
+    fireEvent.click(screen.getByText("你"));
+    fireEvent.click(screen.getByRole("button", { name: /Lembrei fácil/ }));
+    expect(mocks.rateExtra).toHaveBeenCalledWith({ wordId: "word-1", rating: "easy" }, expect.any(Object));
   });
 });

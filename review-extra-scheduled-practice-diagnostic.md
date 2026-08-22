@@ -12,7 +12,7 @@ O novo modo não substituirá a revisão vencida nem a prática livre. Ele somen
 |---|---|---:|---:|---|
 | Revisar agenda | Palavras com `nextReviewAt` vencido | Sim | Sim | Prioridade diária. |
 | Prática livre | Amostra aleatória do vocabulário | Não | Não | Treino sem consequências. |
-| Agendada adicional | Próximas palavras elegíveis, nunca vencidas pendentes | Sim | Sim | Continuidade opcional após a agenda. |
+| Agendada adicional | Palavras priorizadas para reforço, inclusive já vistas no dia | Condicional | Sim | Continuidade opcional após a agenda. |
 
 ## Fluxo atual e implicações
 
@@ -26,14 +26,15 @@ Hoje, a mutação de resposta aceita qualquer palavra pertencente ao usuário. P
 |---|---|---|---|
 | Todo vocabulário não vencido | Qualquer palavra futura pode entrar | Oferta ampla | Reagenda palavras muito adiantadas e incentiva repetições excessivas. |
 | Próxima janela | Apenas palavras com revisão nos próximos três dias | Mantém proximidade com a agenda real | Pode deixar a fila pequena em cadernos novos. |
-| Em aprendizagem | Apenas caixas 1 a 3 e revisão próxima | Prioriza retenção e reduz risco em palavras consolidadas | Menos variedade para quem quer revisar conteúdo avançado. |
+| Repetição diária | Permite palavras já respondidas no dia | Atende reforço de cadernos pequenos | Exige separar reforço de avanço de agenda. |
+| Priorização ponderada | Favorece caixas baixas, dificuldade/esquecimento e data próxima, com sorteio parcial | Direciona o esforço sem monotonia | Precisa de explicação simples na interface. |
 | Curadoria manual | Estudante escolhe palavras | Controle máximo | Mais complexidade e pode confundir com prática livre. |
 
 ## Recomendação
 
-A primeira versão deve combinar **próxima janela** e **em aprendizagem**. Depois de processar todas as palavras vencidas, o botão **Prática agendada adicional** busca no máximo dez palavras com caixa 1 a 3, `nextReviewAt` entre agora e três dias, ordenadas pela próxima data. Palavras já respondidas naquele dia ficam excluídas da fila adicional.
+A primeira versão deve combinar **próxima janela**, **em aprendizagem** e **repetição permitida**. Depois de processar todas as palavras vencidas, o botão **Prática agendada adicional** monta uma fila de reforço adaptada ao tamanho do caderno. Em cadernos com até dez palavras ativas, todas podem reaparecer, inclusive as já vistas no dia. Em cadernos maiores, a fila contém até dez palavras escolhidas com prioridade para caixas 1–3, avaliações recentes de esquecimento ou dificuldade, revisões próximas e uma parcela de aleatoriedade para não transformar o modo em uma sequência previsível.
 
-Essa opção faz o que foi solicitado — cada resposta persiste, atualiza agenda e conta nas estatísticas — sem permitir que a prática extra mova palavras consolidadas de intervalo longo de forma prematura. Se não houver candidatos, a interface deve explicar isso e oferecer prática livre como alternativa.
+Cada resposta continua registrada e conta nas estatísticas de estudo. Porém, uma palavra já agendada ou respondida no mesmo dia não deve avançar automaticamente de caixa nem ter seu intervalo dobrado pela segunda vez. Respostas `hard` e `easy` posteriores funcionam como **reforço registrado**, preservando `box`, `nextReviewAt` e `lastReviewedAt`; uma resposta `forgot` continua sendo significativa e pode recolocar a palavra na caixa inicial com revisão para o dia seguinte. Assim, o usuário pode repetir poucas palavras quantas vezes precisar sem acelerar artificialmente a agenda, ao mesmo tempo em que um esquecimento real volta ao SRS.
 
 ## Proteções obrigatórias
 
@@ -41,8 +42,9 @@ Essa opção faz o que foi solicitado — cada resposta persiste, atualiza agend
 |---|---|---|
 | Agenda vencida primeiro | Não oferecer fila extra enquanto houver palavra vencida | Preserva a prioridade pedagógica da revisão diária. |
 | Janela limitada | `nextReviewAt` até três dias à frente | Evita antecipar revisões remotas. |
-| Caixas iniciais | Incluir somente boxes 1–3 na primeira versão | Protege palavras já consolidadas. |
-| Uma resposta por palavra/dia | Consultar o histórico do dia antes de formar e validar a fila | Evita acelerar a mesma palavra repetidamente. |
+| Caixas e urgência | Priorizar boxes 1–3, dificuldade/esquecimento e revisão próxima; permitir diversidade com sorteio | Direciona reforço sem excluir todo o vocabulário. |
+| Repetição sem avanço | Segunda resposta `hard`/`easy` no mesmo dia grava reforço e estatística, mas preserva caixa e agenda | Evita acelerar a mesma palavra repetidamente. |
+| Esquecimento significativo | Repetição `forgot` pode mover para caixa 1 e trazer a revisão para amanhã | Protege a retenção quando o estudante realmente falha. |
 | Validação transacional | Revalidar elegibilidade dentro da mutação antes de gravar | Evita corrida entre abas ou sessões. |
 | Transparência | Avisar que o modo atualiza agenda e estatísticas | Mantém distinção clara da prática livre. |
 
@@ -55,13 +57,13 @@ Na conclusão da revisão agendada normal, a ação principal permanece concluir
 ## Critérios de aceite para futura implementação
 
 1. A fila adicional nunca aparece enquanto houver revisões vencidas.
-2. Ela retorna somente palavras nas caixas 1–3 e até três dias à frente, sem palavras respondidas no mesmo dia.
-3. Cada resposta atualiza `words`, histórico de `reviews`, contadores diários/semanais/totais e constância exatamente uma vez.
-4. Uma tentativa de responder palavra não elegível retorna erro seguro, sem alterar agenda ou estatística.
+2. Em caderno pequeno, as palavras podem reaparecer mesmo após uma resposta no dia; em caderno grande, a fila combina prioridade de reforço e aleatoriedade.
+3. A primeira resposta agendada ou uma resposta `forgot` atualiza agenda; reforços `hard`/`easy` repetidos no dia preservam caixa e datas.
+4. Cada resposta persiste histórico e contadores diários/semanais/totais exatamente uma vez, distinguindo reforço de avanço de agenda para relatórios futuros.
 5. Prática livre continua sem chamadas persistentes e sem alteração de contadores.
 6. A interface diferencia visual e semanticamente agenda vencida, sessão adicional e prática livre.
-7. Testes cobrem fila vazia, agenda pendente, janela temporal, exclusão por revisão no dia, concorrência e falha de gravação.
+7. Testes cobrem fila pequena, amostragem ponderada, repetição no dia, esquecimento no reforço, concorrência e falha de gravação.
 
 ## Decisão solicitada
 
-A recomendação é implementar a fila adicional limitada a caixas 1–3 e aos próximos três dias. Antes de escrever código, falta apenas confirmar se essa janela de três dias e o limite de dez cartões combinam com sua rotina, ou se prefere outros limites.
+A recomendação revisada é implementar a fila adicional com repetição permitida, priorização de reforço e uma amostra de até dez cartões em cadernos maiores. Antes de escrever código, falta apenas confirmar se você aceita a regra conservadora: reforço repetido `hard`/`easy` conta como estudo, mas não move a agenda; somente um novo `forgot` a aproxima novamente.

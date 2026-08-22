@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   words: null as unknown as QueryState,
   review: null as unknown as QueryState,
   due: null as unknown as QueryState,
+  extra: null as unknown as QueryState,
   reader: null as unknown as QueryState,
   mutate: vi.fn(),
   invalidate: vi.fn(),
@@ -32,7 +33,7 @@ vi.mock("@/components/ui/dialog", () => ({ Dialog: ({ children }: { children: Re
 vi.mock("@/hooks/useMobile", () => ({ useIsMobile: () => false }));
 vi.mock("@/lib/trpc", () => ({
   trpc: {
-    useUtils: () => ({ learning: { read: { dashboard: { invalidate: mocks.invalidate }, texts: { invalidate: mocks.invalidate }, words: { invalidate: mocks.invalidate }, review: { invalidate: mocks.invalidate }, reader: { invalidate: mocks.invalidate, getData: vi.fn(), setData: vi.fn() } }, review: { due: { invalidate: mocks.invalidate } } } }),
+    useUtils: () => ({ learning: { read: { dashboard: { invalidate: mocks.invalidate }, texts: { invalidate: mocks.invalidate }, words: { invalidate: mocks.invalidate }, review: { invalidate: mocks.invalidate }, reader: { invalidate: mocks.invalidate, getData: vi.fn(), setData: vi.fn() } }, review: { due: { invalidate: mocks.invalidate }, extra: { invalidate: mocks.invalidate } } } }),
     learning: {
       read: {
         dashboard: { useQuery: () => mocks.dashboard },
@@ -41,7 +42,7 @@ vi.mock("@/lib/trpc", () => ({
         review: { useQuery: () => mocks.review },
         reader: { useQuery: () => mocks.reader },
       },
-      review: { due: { useQuery: () => mocks.due }, rate: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
+      review: { due: { useQuery: () => mocks.due }, extra: { useQuery: () => mocks.extra }, rate: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, rateExtra: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
       word: { create: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, update: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, remove: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
       text: { create: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, update: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, remove: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, touch: { useMutation: () => ({ mutate: mocks.mutate }) }, setCompletion: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
       pending: { remove: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) }, create: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
@@ -55,7 +56,7 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 
 describe("estados comportamentais dos modelos de leitura", () => {
   beforeEach(() => {
-    mocks.dashboard = loading(); mocks.texts = loading(); mocks.words = loading(); mocks.review = loading(); mocks.due = loading(); mocks.reader = loading();
+    mocks.dashboard = loading(); mocks.texts = loading(); mocks.words = loading(); mocks.review = loading(); mocks.due = loading(); mocks.extra = loading(); mocks.reader = loading();
     mocks.mutate.mockReset(); mocks.invalidate.mockReset();
   });
   afterEach(() => cleanup());
@@ -80,8 +81,8 @@ describe("estados comportamentais dos modelos de leitura", () => {
   it("renderiza erro recuperável em Revisão e Leitor", async () => {
     const { default: Review } = await import("../pages/Review");
     const { default: Reader } = await import("../pages/Reader");
-    mocks.review = failed(); mocks.due = failed(); const reviewView = render(<Review />);
-    expect(screen.getByText("Não foi possível carregar a revisão.")).toBeTruthy(); fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" })); expect(mocks.review.refetch).toHaveBeenCalledTimes(1); expect(mocks.due.refetch).toHaveBeenCalledTimes(1);
+    mocks.review = failed(); mocks.due = failed(); mocks.extra = failed(); const reviewView = render(<Review />);
+    expect(screen.getByText("Não foi possível carregar a revisão.")).toBeTruthy(); fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" })); expect(mocks.review.refetch).toHaveBeenCalledTimes(1); expect(mocks.due.refetch).toHaveBeenCalledTimes(1); expect(mocks.extra.refetch).toHaveBeenCalledTimes(1);
     reviewView.unmount(); mocks.reader = failed(); render(<Reader />);
     expect(screen.getByText("Não foi possível abrir o leitor.")).toBeTruthy(); fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" })); expect(mocks.reader.refetch).toHaveBeenCalledTimes(1);
   });

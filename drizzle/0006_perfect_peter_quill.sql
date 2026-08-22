@@ -1,0 +1,1 @@
+ALTER TABLE `reviews` ADD `sessionMode` varchar(16) DEFAULT 'scheduled' NOT NULL;

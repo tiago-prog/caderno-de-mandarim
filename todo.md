@@ -195,3 +195,12 @@
 - [x] Definir critérios de elegibilidade, limite de repetição e impacto na agenda para prática agendada extra.
 - [x] Propor uma interface que separe claramente prática livre de prática agendada adicional.
 - [x] Documentar o diagnóstico de revisão e aguardar aprovação antes de implementar mudanças no SRS.
+- [x] Avaliar uma prática adicional que aceite palavras já revisadas no mesmo dia sem avançar artificialmente a agenda.
+- [x] Definir priorização de reforço e amostragem aleatória para cadernos pequenos e grandes.
+- [x] Atualizar o diagnóstico da prática agendada adicional e solicitar nova aprovação antes de implementar.
+- [x] Criar contratos e testes para fila adicional, reforço no mesmo dia e estatísticas persistentes.
+- [x] Implementar consulta de prática adicional com priorização de reforço e repetição permitida.
+- [x] Implementar avaliação persistente que registra reforço repetido sem avançar agenda em hard/easy e reage a forgot.
+- [x] Integrar a prática agendada adicional repetível na tela de revisão, preservando prática livre e agenda vencida.
+- [ ] Validar estatísticas, SRS, fila, erros, acessibilidade e responsividade da nova prática.
+- [ ] Publicar a prática agendada adicional e solicitar confirmação do usuário.
