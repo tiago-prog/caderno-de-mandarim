@@ -1,0 +1,1 @@
+ALTER TABLE `pendingCaptures` ADD CONSTRAINT `pending_user_hanzi_idx` UNIQUE(`userId`,`hanzi`);

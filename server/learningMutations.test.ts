@@ -16,11 +16,35 @@ describe("mutações de aprendizagem", () => {
 
   it("serializa tags e agenda uma palavra nova para revisão imediata", async () => {
     const values = vi.fn().mockResolvedValue(undefined);
-    mockedGetDb.mockResolvedValue({ insert: vi.fn(() => ({ values })) } as any);
+    const cleanup = vi.fn().mockResolvedValue(undefined);
+    const transaction = vi.fn(async callback => callback({ insert: vi.fn(() => ({ values })), delete: vi.fn(() => ({ where: cleanup })) }));
+    mockedGetDb.mockResolvedValue({ select: vi.fn(() => chainWithLimit([])), transaction } as any);
     const caller = learningRouter.createCaller(context);
     const created = await caller.word.create({ hanzi: "学习", pinyin: "xuéxí", meaning: "estudar", notes: "verbo", tags: ["hsk1", "verbos"] });
-    expect(created).toMatchObject({ hanzi: "学习", tags: ["hsk1", "verbos"], box: 1 });
+    expect(created).toMatchObject({ status: "created", word: { hanzi: "学习", tags: ["hsk1", "verbos"], box: 1 } });
     expect(values).toHaveBeenCalledWith(expect.objectContaining({ hanzi: "学习", tags: '["hsk1","verbos"]', userId: 17 }));
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it("trata cadastro repetido como idempotente e limpa a pendência correspondente", async () => {
+    const existing = { id: "word-1", userId: 17, hanzi: "我", pinyin: "wǒ", meaning: "eu", notes: "", tags: "[]", box: 1, nextReviewAt: new Date(), lastReviewedAt: null, createdAt: new Date(), updatedAt: new Date() };
+    const cleanup = vi.fn().mockResolvedValue(undefined);
+    mockedGetDb.mockResolvedValue({ select: vi.fn(() => chainWithLimit([existing])), delete: vi.fn(() => ({ where: cleanup })) } as any);
+    const result = await learningRouter.createCaller(context).word.create({ hanzi: "我", pinyin: "wǒ", meaning: "eu", notes: "", tags: [] });
+    expect(result).toMatchObject({ status: "existing", word: { id: "word-1", hanzi: "我", tags: [] } });
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it("recusa pendência quando a palavra já existe ou já foi capturada", async () => {
+    const existingWord = { id: "word-1", userId: 17, hanzi: "好" };
+    mockedGetDb.mockResolvedValue({ select: vi.fn(() => chainWithLimit([existingWord])) } as any);
+    const wordExists = await learningRouter.createCaller(context).pending.create({ hanzi: "好", pinyin: "hǎo", example: "你好", textTitle: "Texto" });
+    expect(wordExists).toEqual({ status: "word-exists" });
+
+    const existingPending = { id: "pending-1", userId: 17, hanzi: "你", pinyin: "nǐ", example: "你好", textId: null, textTitle: "Texto", createdAt: new Date() };
+    mockedGetDb.mockResolvedValue({ select: vi.fn().mockReturnValueOnce(chainWithLimit([])).mockReturnValueOnce(chainWithLimit([existingPending])) } as any);
+    const pendingExists = await learningRouter.createCaller(context).pending.create({ hanzi: "你", pinyin: "nǐ", example: "你好", textTitle: "Texto" });
+    expect(pendingExists).toMatchObject({ status: "pending-exists", pending: { id: "pending-1", hanzi: "你" } });
   });
 
   it("guarda uma tradução por sentença ao criar um texto", async () => {

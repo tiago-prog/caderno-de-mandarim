@@ -66,3 +66,8 @@
 - [x] Reconstruir o card de vocabulário e integrar ações sem conflito com overlays ou controles vizinhos.
 - [x] Criar ou atualizar testes do card de vocabulário e validar a experiência em desktop e mobile.
 - [x] Salvar e entregar a reconstrução do card da aba Palavras.
+- [x] Mapear a criação de palavras, pendências e a confirmação visual de captura no leitor.
+- [x] Definir a regra de unicidade para palavras já cadastradas e já pendentes.
+- [x] Aplicar prevenção transacional de duplicidade e atualização otimista na captura.
+- [x] Cobrir duplicidade, resposta instantânea e reversão por falha em testes; validar no leitor.
+- [x] Salvar e entregar a revisão de captura e cadastro.

@@ -4,13 +4,13 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { ReaderContextPanel } from "@/components/reader/ReaderContextPanel";
 import { ReaderDocument } from "@/components/reader/ReaderDocument";
 import { ReaderViewportLayers } from "@/components/reader/ReaderViewportLayers";
-import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab } from "@/components/reader/readerMachine";
+import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab, SelectionRange } from "@/components/reader/readerMachine";
 import { useIsMobile } from "@/hooks/useMobile";
-import { boxLabel, isCjk, LearningText, LearningWord, sentenceSplit } from "@/lib/learning";
+import { boxLabel, isCjk, LearningText, LearningWord, PendingCapture, sentenceSplit } from "@/lib/learning";
 import { contextualVocabulary } from "@/lib/readerInteraction";
 import { trpc } from "@/lib/trpc";
 import { Bookmark, Copy, Feather, Menu, PanelRight, Plus, Volume2, X } from "lucide-react";
-import { FormEvent, useEffect, useMemo, useReducer, useState } from "react";
+import { FormEvent, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { pinyin } from "pinyin-pro";
 import { toast } from "sonner";
 import { useLocation, useRoute } from "wouter";
@@ -32,14 +32,15 @@ export default function Reader() {
   const [query, setQuery] = useState("");
   const [activeWordId, setActiveWordId] = useState<string | null>(null);
   const [wordForm, setWordForm] = useState({ pinyin: "", meaning: "", notes: "" });
+  const lastCaptureRef = useRef<SelectionRange | null>(null);
 
   const text = (data?.texts.find(item => item.id === id) ?? null) as LearningText | null;
   const words = (data?.words || []) as LearningWord[];
   const touch = trpc.learning.text.touch.useMutation();
   const savePreferences = trpc.learning.preferences.useMutation();
   const setCompletion = trpc.learning.text.setCompletion.useMutation({ onSuccess: result => { utils.learning.bootstrap.invalidate(); toast.success(result.completed ? "Texto marcado como concluído" : "Leitura reaberta"); } });
-  const createPending = trpc.learning.pending.create.useMutation({ onSuccess: () => { utils.learning.bootstrap.invalidate(); dispatch({ type: "clear-selection" }); toast.success("Captura guardada nas pendências"); } });
-  const createWord = trpc.learning.word.create.useMutation({ onSuccess: () => { utils.learning.bootstrap.invalidate(); dispatch({ type: "clear-selection" }); toast.success("Palavra cadastrada"); } });
+  const createPending = trpc.learning.pending.create.useMutation({ onMutate: input => { const snapshot = utils.learning.bootstrap.getData(); const optimisticPending: PendingCapture = { id: `optimistic-${crypto.randomUUID()}`, userId: -1, hanzi: input.hanzi, pinyin: input.pinyin ?? "", example: input.example ?? "", textId: input.textId ?? null, textTitle: input.textTitle ?? "", createdAt: new Date() }; utils.learning.bootstrap.setData(undefined, current => current ? { ...current, pending: [optimisticPending, ...current.pending] } : current); dispatch({ type: "clear-selection" }); toast.success("Captura adicionada às pendências"); return { snapshot }; }, onError: (_error, _input, context) => { utils.learning.bootstrap.setData(undefined, context?.snapshot); const range = lastCaptureRef.current; if (range) dispatch({ type: "restore-selection", range }); toast.error("Não foi possível guardar a captura. Tente novamente."); }, onSuccess: result => { if (result.status === "word-exists") toast.info("Essa palavra já está no seu caderno."); if (result.status === "pending-exists") toast.info("Essa captura já está nas pendências."); }, onSettled: () => { lastCaptureRef.current = null; utils.learning.bootstrap.invalidate(); } });
+  const createWord = trpc.learning.word.create.useMutation({ onSuccess: result => { utils.learning.bootstrap.invalidate(); dispatch({ type: "clear-selection" }); toast[result.status === "created" ? "success" : "info"](result.status === "created" ? "Palavra cadastrada" : "Essa palavra já estava no caderno; a pendência foi resolvida."); } });
 
   useEffect(() => { if (data?.preferences) { setShowPinyin(data.preferences.pinyinVisible); setHanziSize(data.preferences.hanziSize); setPinyinSize(data.preferences.pinyinSize); } }, [data?.preferences]);
   useEffect(() => { if (text?.id) touch.mutate({ id: text.id, status: text.readingStatus === "not-started" ? "in-progress" : undefined }); }, [text?.id]);
@@ -64,7 +65,7 @@ export default function Reader() {
   const openPanel = (tab: ReaderTab = panelTab) => { setPanelTab(tab); dispatch({ type: "open-panel", tab }); };
   const changeTab = (tab: ReaderTab) => { setPanelTab(tab); if (mobile) dispatch({ type: "open-panel", tab }); };
   const selectCharacter = (line: number, index: number, character: string) => { dispatch({ type: "select-character", line, index, source: lines[line] }); if (!machine.capture) { const known = words.find(word => word.hanzi.includes(character)); if (known) { setActiveWordId(known.id); if (mobile) openPanel("translation"); } } };
-  const markSelection = () => { if (!selectedRange || !text) return; createPending.mutate({ hanzi: selectedRange.hanzi, pinyin: Array.from(selectedRange.hanzi).filter(isCjk).map(pinyinFor).join(" "), example: lines[selectedRange.line], textId: text.id, textTitle: text.title }); };
+  const markSelection = () => { if (!selectedRange || !text) return; if (words.some(word => word.hanzi === selectedRange.hanzi)) { dispatch({ type: "clear-selection" }); toast.info("Essa palavra já está no seu caderno."); return; } if ((data?.pending || []).some(capture => capture.hanzi === selectedRange.hanzi)) { dispatch({ type: "clear-selection" }); toast.info("Essa captura já está nas pendências."); return; } lastCaptureRef.current = selectedRange; createPending.mutate({ hanzi: selectedRange.hanzi, pinyin: Array.from(selectedRange.hanzi).filter(isCjk).map(pinyinFor).join(" "), example: lines[selectedRange.line], textId: text.id, textTitle: text.title }); };
   const openRegister = () => { if (!selectedRange) return; setWordForm({ pinyin: Array.from(selectedRange.hanzi).filter(isCjk).map(pinyinFor).join(" "), meaning: "", notes: `Frase: ${lines[selectedRange.line]}` }); dispatch({ type: "open-register" }); };
   const register = (event: FormEvent) => { event.preventDefault(); if (!selectedRange) return; createWord.mutate({ hanzi: selectedRange.hanzi, pinyin: wordForm.pinyin, meaning: wordForm.meaning, notes: wordForm.notes, tags: [] }); };
 
@@ -72,7 +73,7 @@ export default function Reader() {
   if (!text) return <LearningShell compact><div className="reader-loading"><p>Este texto não foi encontrado.</p><button className="button-seal" onClick={() => navigate("/texts")}>Voltar aos textos</button></div></LearningShell>;
 
   const contextPanel = (idPrefix: string) => <ReaderContextPanel idPrefix={idPrefix} tab={panelTab} onTabChange={changeTab} activeLine={activeLine} translation={activeLine === null ? undefined : translations[activeLine]} words={visibleWords} query={query} onQueryChange={setQuery} activeWordId={activeWordId} onActiveWordChange={setActiveWordId} percent={percent} mastered={mastered} learning={learning} unknown={unknown} showPinyin={showPinyin} hanziSize={hanziSize} pinyinSize={pinyinSize} onPreferenceChange={updatePreferences} />;
-  const selectionActions = selectedRange ? <div className="reader-next-selection-actions"><div><strong>{selectedRange.hanzi}</strong><button aria-label="Fechar ações" onClick={() => dispatch({ type: "clear-selection" })}><X size={18} /></button></div><nav><button onClick={() => speak(selectedRange.hanzi)}><Volume2 size={16} />Ouvir</button><button onClick={() => copy(selectedRange.hanzi)}><Copy size={16} />Copiar</button><button onClick={markSelection}><Bookmark size={16} />Marcar</button><button onClick={openRegister}><Plus size={16} />Cadastrar</button></nav></div> : null;
+  const selectionActions = selectedRange ? <div className="reader-next-selection-actions"><div><strong>{selectedRange.hanzi}</strong><button aria-label="Fechar ações" onClick={() => dispatch({ type: "clear-selection" })}><X size={18} /></button></div><nav><button onClick={() => speak(selectedRange.hanzi)}><Volume2 size={16} />Ouvir</button><button onClick={() => copy(selectedRange.hanzi)}><Copy size={16} />Copiar</button><button onClick={markSelection} disabled={createPending.isPending}><Bookmark size={16} />Marcar</button><button onClick={openRegister}><Plus size={16} />Cadastrar</button></nav></div> : null;
 
   return <LearningShell compact>
     <div className={`reader-next-shell ${machine.capture ? "capture-active" : ""}`}>

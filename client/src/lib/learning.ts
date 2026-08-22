@@ -11,7 +11,7 @@ export type LearningText = {
   startedAt: Date | null; lastOpenedAt: Date | null; completedAt: Date | null; createdAt: Date; updatedAt: Date;
 };
 
-export type PendingCapture = { id: string; hanzi: string; pinyin: string; example: string; textId: string | null; textTitle: string; createdAt: Date };
+export type PendingCapture = { id: string; userId: number; hanzi: string; pinyin: string; example: string; textId: string | null; textTitle: string; createdAt: Date };
 
 export const isCjk = (value: string) => /[\u3400-\u9fff]/.test(value);
 export const parseTags = (value: string) => value.split(",").map(tag => tag.trim()).filter(Boolean);

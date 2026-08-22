@@ -35,4 +35,10 @@ describe("readerMachineReducer", () => {
     expect(closed.anchor).toBeNull();
     expect(closed.capture).toBe(true);
   });
+
+  it("restaura a seleção quando a persistência otimista falha", () => {
+    const restored = readerMachineReducer(initialReaderMachineState, { type: "restore-selection", range: { line: 2, start: 1, end: 2, hanzi: "学习" } });
+    expect(restored.activeLine).toBe(2);
+    expect(restored.surface).toEqual({ kind: "selection", range: { line: 2, start: 1, end: 2, hanzi: "学习" } });
+  });
 });

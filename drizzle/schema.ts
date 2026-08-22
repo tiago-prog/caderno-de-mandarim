@@ -63,7 +63,7 @@ export const pendingCaptures = mysqlTable("pendingCaptures", {
   textId: varchar("textId", { length: 64 }),
   textTitle: varchar("textTitle", { length: 256 }).default("").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-}, table => [index("pending_user_created_idx").on(table.userId, table.createdAt)]);
+}, table => [index("pending_user_created_idx").on(table.userId, table.createdAt), uniqueIndex("pending_user_hanzi_idx").on(table.userId, table.hanzi)]);
 
 export const reviews = mysqlTable("reviews", {
   id: varchar("id", { length: 64 }).primaryKey(),

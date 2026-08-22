@@ -35,6 +35,7 @@ export type ReaderMachineAction =
   | { type: "open-register" }
   | { type: "cancel-register" }
   | { type: "clear-selection" }
+  | { type: "restore-selection"; range: SelectionRange }
   | { type: "set-active-line"; line: number | null };
 
 function rangeFrom(anchor: { line: number; index: number }, index: number, source: string): SelectionRange {
@@ -65,6 +66,8 @@ export function readerMachineReducer(state: ReaderMachineState, action: ReaderMa
       return state.surface.kind === "register" ? { ...state, surface: { kind: "selection", range: state.surface.range } } : state;
     case "clear-selection":
       return { ...state, anchor: null, surface: { kind: "none" } };
+    case "restore-selection":
+      return { ...state, anchor: null, activeLine: action.range.line, surface: { kind: "selection", range: action.range } };
     case "set-active-line":
       return { ...state, activeLine: action.line };
   }
