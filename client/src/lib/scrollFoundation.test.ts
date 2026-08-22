@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 const foundation = fs.readFileSync(path.resolve(import.meta.dirname, "..", "scroll-foundation.css"), "utf8");
 const words = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Words.tsx"), "utf8");
 const texts = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Texts.tsx"), "utf8");
+const accountStyles = fs.readFileSync(path.resolve(import.meta.dirname, "..", "index.css"), "utf8");
 
 describe("fundação de camadas e scroll", () => {
   it("define uma escala semântica única acima da navegação para as superfícies modais", () => {
@@ -20,11 +21,15 @@ describe("fundação de camadas e scroll", () => {
     expect(foundation).toContain("z-index: var(--layer-dialog) !important");
     expect(foundation).toContain("--manual-overlay-height");
     expect(foundation).toContain("touch-action: pan-y");
+    expect(accountStyles).not.toContain(".account-logout-dialog{z-index:70!important");
+    expect(accountStyles).not.toContain(".account-logout-dialog [data-slot=\"alert-dialog-overlay\"]{z-index:70!important}");
   });
 
-  it("restringe o lock manual aos dois formulários legados", () => {
-    expect(words).toContain("useDocumentScrollLock(showForm)");
+  it("mantém os dois formulários no contrato portalizado, sem lock manual concorrente", () => {
+    expect(words).not.toContain("useDocumentScrollLock(showForm)");
     expect(texts).not.toContain("useDocumentScrollLock(showForm)");
+    expect(words).toContain("<Dialog open={showForm}");
+    expect(words).toContain("word-form-dialog-scroll");
     expect(texts).toContain("<Dialog open={showForm}");
     expect(texts).toContain("text-form-dialog-scroll");
   });

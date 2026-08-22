@@ -92,7 +92,7 @@ export default function Review() {
 
   const rateScheduled = (rating: Rating) => {
     if (!word) return;
-    rate.mutate({ wordId: word.id, rating }, { onSuccess: () => { advance(rating, true); utils.learning.bootstrap.invalidate(); toast.success(rating === "forgot" ? "A palavra volta uma vez ao fim da sessão" : "Agenda de revisão atualizada"); } });
+    rate.mutate({ wordId: word.id, rating }, { onSuccess: () => { advance(rating, true); utils.learning.bootstrap.invalidate(); toast.success(rating === "forgot" ? "A palavra volta uma vez ao fim da sessão" : "Agenda de revisão atualizada"); }, onError: () => toast.error("Não foi possível atualizar a agenda de revisão. Tente novamente.") });
   };
 
   const reset = () => { setMode(null); setQueue([]); setIndex(0); setRepeatedIds(new Set()); setPracticeChoiceOpen(false); utils.learning.review.due.invalidate(); };

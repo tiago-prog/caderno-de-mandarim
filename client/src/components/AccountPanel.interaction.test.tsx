@@ -39,6 +39,27 @@ describe("AccountPanel", () => {
     await waitFor(() => expect(mocks.logout).toHaveBeenCalledTimes(1));
   });
 
+  it("fecha o drawer antes de apresentar a confirmação de logout", async () => {
+    mocks.mobile = true;
+    render(<AccountPanel />);
+    fireEvent.click(screen.getByRole("button", { name: "Abrir conta de Davi" }));
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sair desta sessão" }));
+    expect(await screen.findByRole("alertdialog")).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("fecha também o drawer lateral antes da confirmação no desktop", async () => {
+    render(<AccountPanel />);
+    fireEvent.click(screen.getByRole("button", { name: "Abrir conta de Davi" }));
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sair desta sessão" }));
+    expect(await screen.findByRole("alertdialog")).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
   it("abre como drawer inferior na variante móvel", async () => {
     mocks.mobile = true;
     render(<AccountPanel />);

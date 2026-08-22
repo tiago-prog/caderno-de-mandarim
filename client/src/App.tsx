@@ -14,4 +14,4 @@ import { Route, Switch } from "wouter";
 
 function Router() { return <Switch><Route path="/" component={Home} /><Route path="/words" component={Words} /><Route path="/texts" component={Texts} /><Route path="/review" component={Review} /><Route path="/reader/:id" component={Reader} /><Route component={NotFound} /></Switch>; }
 
-export default function App() { return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster richColors position="top-right" /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>; }
+export default function App() { return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster richColors closeButton position="top-right" visibleToasts={3} duration={4200} /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>; }

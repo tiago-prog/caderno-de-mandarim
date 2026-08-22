@@ -101,21 +101,33 @@
 - [x] Aplicar a escala P0 e o lock de fundo nos overlays compartilhados, sem migrar formulários ou alterar o leitor.
 - [x] Validar a etapa P0 em desktop, tablet e mobile com testes de foco, scroll e camadas.
 - [x] Salvar e apresentar a etapa P0 antes de iniciar qualquer outra correção de scroll.
-- [ ] Validar em dispositivo móvel real o formulário de Texto com teclado virtual antes de iniciar a etapa P1.
+- [x] Validar em dispositivo móvel real o formulário de Texto com teclado virtual antes de iniciar a etapa P1.
 - [x] Reproduzir e documentar o travamento da rolagem interna do formulário com teclado virtual aberto.
 - [x] Definir a correção de viewport e área rolável sem reintroduzir scroll de fundo.
-- [ ] Aplicar e testar a correção do formulário mobile com foco em teclado virtual.
+- [x] Aplicar e testar a correção do formulário mobile com foco em teclado virtual.
 - [ ] Salvar e entregar a correção do travamento de modal no mobile.
 - [x] Reanalisar a falha de centralização e scroll do modal manual com base nas evidências móveis.
 - [x] Definir o contrato de um diálogo portalizado com conteúdo rolável e cabeçalho estável.
-- [ ] Migrar primeiro o formulário de Texto para o diálogo portalizado e remover seu lock manual.
-- [ ] Validar o formulário de Texto em dispositivo móvel com teclado virtual antes de migrar Palavras.
-- [ ] Migrar o formulário de Palavra somente após a validação positiva do formulário de Texto.
-- [ ] Implementar a migração aprovada do formulário de Texto para um diálogo portalizado com área rolável interna.
+- [x] Migrar primeiro o formulário de Texto para o diálogo portalizado e remover seu lock manual.
+- [x] Validar o formulário de Texto em dispositivo móvel com teclado virtual antes de migrar Palavras.
+- [x] Migrar o formulário de Palavra somente após a validação positiva do formulário de Texto.
+- [x] Implementar a migração aprovada do formulário de Texto para um diálogo portalizado com área rolável interna.
 - [x] Verificar o servidor e a versão realmente servida pelo preview temporário.
 - [x] Corrigir a atualização do preview e confirmar o link atualizado antes de pedir novo teste mobile.
 - [x] Verificar a versão servida no URL temporário, confirmando os marcadores do diálogo portalizado no conteúdo entregue.
-- [ ] Corrigir o fluxo de atualização ou autenticação do preview e reconfirmar o link antes de pedir novo teste mobile.
-- [ ] Validar o preview no fluxo autenticado do usuário e confirmar que o link abre a aplicação atualizada, não somente o módulo-fonte.
-- [ ] Reenviar o link final confirmado após a validação autenticada e só então solicitar novo teste mobile.
-- [ ] Publicar a versão portalizada atual no host de produção para validação mobile.
+- [x] Corrigir o fluxo de atualização ou autenticação do preview e reconfirmar o link antes de pedir novo teste mobile.
+- [x] Validar o preview no fluxo autenticado do usuário e confirmar que o link abre a aplicação atualizada, não somente o módulo-fonte.
+- [x] Reenviar o link final confirmado após a validação autenticada e só então solicitar novo teste mobile.
+- [x] Publicar a versão portalizada atual no host de produção para validação mobile.
+- [x] Verificar o URL de produção após a publicação automática, confirmando a entrega da versão portalizada do formulário de Texto.
+- [x] Sincronizar e reiniciar a prévia com a versão mais recente do projeto compartilhado.
+- [x] Mapear ações prioritárias e mensagens de sucesso, erro e aviso para feedback visual.
+- [x] Integrar um componente toast acessível à escala de camadas do aplicativo.
+- [x] Exibir feedback nas ações prioritárias de Textos, Palavras, captura e revisão.
+- [x] Criar testes para os fluxos de notificação e validar a apresentação em desktop e mobile.
+- [ ] Salvar, publicar e entregar o sistema de feedback visual.
+- [x] Corrigir a transição de logout para fechar o drawer de conta antes de abrir a confirmação.
+- [x] Testar a sequência de logout em desktop e mobile sem sobreposição de superfícies.
+- [ ] Validar visualmente os toasts em desktop e mobile, incluindo largura, safe areas e prioridade sobre sheets e diálogos.
+- [x] Criar teste de renderização e interação dos toasts para confirmar mensagens e fechamento real.
+- [ ] Validar o formulário de Palavras em dispositivo móvel real com teclado virtual aberto.

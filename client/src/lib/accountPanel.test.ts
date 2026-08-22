@@ -11,6 +11,9 @@ describe("painel de conta", () => {
     expect(accountSource).toContain("<Sheet open={open}");
     expect(accountSource).toContain('side={mobile ? "bottom" : "right"}');
     expect(accountSource).toContain("<AlertDialog open={confirmingLogout}");
+    expect(accountSource).toContain("const openLogoutConfirmation = () => {");
+    expect(accountSource).toContain("setOpen(false);");
+    expect(accountSource).toContain("onClick={openLogoutConfirmation}");
     expect(accountSource).toContain("await logout()");
     expect(accountSource).toContain("onOpenAutoFocus={event => { event.preventDefault(); titleRef.current?.focus(); }}");
   });

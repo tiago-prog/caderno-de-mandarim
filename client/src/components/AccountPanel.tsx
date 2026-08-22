@@ -32,6 +32,11 @@ export function AccountPanel({ variant = "app", disabled = false }: AccountPanel
   const initial = (user?.name?.trim().slice(0, 1) || "生").toUpperCase();
   const triggerLabel = user?.name ? `Abrir conta de ${user.name}` : "Abrir conta";
 
+  const openLogoutConfirmation = () => {
+    setOpen(false);
+    setConfirmingLogout(true);
+  };
+
   const requestLogout = async () => {
     setLeaving(true);
     try {
@@ -56,7 +61,7 @@ export function AccountPanel({ variant = "app", disabled = false }: AccountPanel
         <div className="account-sheet-identity"><span className="account-sheet-medallion" aria-hidden="true">{initial}</span><div><SheetTitle ref={titleRef} tabIndex={-1}>{name}</SheetTitle><SheetDescription>{user?.email || "Sessão de estudo ativa"}</SheetDescription></div></div>
       </SheetHeader>
       <div className="account-sheet-context"><ShieldCheck size={17} aria-hidden="true" /><div><strong>生词本 · Caderno de estudo</strong><p>Seu caderno continua disponível enquanto esta sessão estiver ativa.</p></div></div>
-      <SheetFooter className="account-sheet-footer"><button className="account-logout-button" type="button" onClick={() => setConfirmingLogout(true)}><LogOut size={16} />Sair desta sessão</button></SheetFooter>
+      <SheetFooter className="account-sheet-footer"><button className="account-logout-button" type="button" onClick={openLogoutConfirmation}><LogOut size={16} />Sair desta sessão</button></SheetFooter>
     </SheetContent>
     <AlertDialog open={confirmingLogout} onOpenChange={setConfirmingLogout}>
       <AlertDialogContent className="account-logout-dialog"><AlertDialogHeader><AlertDialogTitle>Encerrar sessão?</AlertDialogTitle><AlertDialogDescription>Você precisará entrar novamente para continuar estudando no seu caderno.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel disabled={leaving}>Cancelar</AlertDialogCancel><AlertDialogAction disabled={leaving} onClick={event => { event.preventDefault(); void requestLogout(); }}>{leaving ? "Saindo…" : "Sair desta sessão"}</AlertDialogAction></AlertDialogFooter></AlertDialogContent>

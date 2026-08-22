@@ -35,6 +35,41 @@ html[data-manual-scroll-lock] {
   z-index: var(--layer-toast) !important;
 }
 
+[data-sonner-toast] {
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid var(--ink-soft) !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 rgba(23, 42, 53, .14) !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  border-left-color: var(--jade) !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  border-left-color: var(--seal) !important;
+}
+
+[data-sonner-toast][data-type="info"] {
+  border-left-color: var(--seal-dark) !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  border-color: var(--line) !important;
+  background: var(--paper) !important;
+  color: var(--ink-soft) !important;
+}
+
+@media (max-width: 720px) {
+  [data-sonner-toaster] {
+    --width: min(calc(100vw - 28px), 420px) !important;
+    top: max(14px, env(safe-area-inset-top)) !important;
+    right: 14px !important;
+    left: 14px !important;
+  }
+}
+
 .mobile-nav {
   z-index: var(--layer-navigation);
 }
@@ -158,6 +193,122 @@ html[data-manual-scroll-lock] .form-modal {
   background: var(--paper-3);
 }
 
+/* Palavras adota o mesmo contrato portalizado: uma única região de rolagem e controles estáveis. */
+.word-form-dialog {
+  display: flex !important;
+  width: min(calc(100% - 24px), 560px) !important;
+  height: min(calc(100dvh - 24px), 660px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-direction: column;
+  gap: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+  border-color: var(--line) !important;
+  border-radius: 6px !important;
+  background: var(--paper-3) !important;
+  color: var(--ink) !important;
+}
+
+.word-form-dialog-header {
+  position: relative;
+  flex: none;
+  padding: 25px 60px 19px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.word-form-dialog-header [data-slot="dialog-title"] {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font: 400 29px/1.05 'DM Serif Display', serif;
+}
+
+.word-form-dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.word-form-dialog-form {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.word-form-dialog-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 25px;
+  touch-action: pan-y;
+  scrollbar-color: rgba(200, 101, 74, .62) transparent;
+}
+
+.word-form-dialog-scroll label {
+  display: block;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.word-form-dialog-scroll .two-fields label {
+  min-width: 0;
+}
+
+.word-form-dialog-scroll input,
+.word-form-dialog-scroll textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  resize: vertical;
+  outline: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.word-form-dialog-scroll .input-with-action {
+  display: flex;
+  gap: 6px;
+}
+
+.word-form-dialog-scroll .input-with-action input {
+  min-width: 0;
+  flex: 1;
+}
+
+.word-form-dialog-scroll .input-with-action button {
+  flex: none;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--seal-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.word-form-dialog-footer {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 15px 24px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper-3);
+}
+
 @media (max-width: 720px) {
   .text-form-dialog {
     width: calc(100% - 16px) !important;
@@ -178,6 +329,33 @@ html[data-manual-scroll-lock] .form-modal {
   }
 
   .text-form-dialog-footer {
+    padding: 13px 19px calc(13px + env(safe-area-inset-bottom));
+  }
+
+  .word-form-dialog {
+    width: calc(100% - 16px) !important;
+    height: calc(100dvh - 16px) !important;
+    border-radius: 4px !important;
+  }
+
+  .word-form-dialog-header {
+    padding: 20px 52px 16px 19px;
+  }
+
+  .word-form-dialog-header [data-slot="dialog-title"] {
+    font-size: clamp(25px, 8vw, 31px);
+  }
+
+  .word-form-dialog-scroll {
+    padding: 0 19px 22px;
+  }
+
+  .word-form-dialog-scroll .two-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .word-form-dialog-footer {
     padding: 13px 19px calc(13px + env(safe-area-inset-bottom));
   }
 }
