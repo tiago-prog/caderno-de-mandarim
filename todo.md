@@ -40,3 +40,13 @@
 - [x] Ajustar comportamento de rolagem para desktop, mobile e redução de movimento.
 - [x] Testar e validar visualmente a revisão de rolagem.
 - [x] Salvar e entregar a revisão de rolagem.
+- [x] Mapear a hierarquia de captura, seleção e ações no leitor móvel.
+- [x] Reproduzir e isolar o deslocamento das ações para o fim do conteúdo.
+- [x] Consolidar causa-raiz e proposta de reconstrução sem modificar o aplicativo.
+- [x] Inventariar contratos de dados, componentes e comportamentos que devem ser preservados.
+- [x] Definir e implementar a fundação de estados e superfícies de viewport do novo leitor.
+- [x] Reconstruir layout e leitura de sentenças com rolagem independente.
+- [x] Reconstruir captura, ações de seleção, painel e tradução contextual por portal.
+- [x] Restaurar preferências, conclusão, acessibilidade e ajustes responsivos.
+- [x] Testar a reconstrução em desktop, tablet e mobile, incluindo fluxos de captura.
+- [x] Salvar e entregar o leitor reconstruído.
