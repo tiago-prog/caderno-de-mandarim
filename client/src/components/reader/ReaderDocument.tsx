@@ -17,6 +17,7 @@ type ReaderDocumentProps = {
   selection: SelectionRange | null;
   activeLine: number | null;
   pinyinMode: PinyinMode;
+  inlineTranslationVisible: boolean;
   adaptivePinyinSupport: Map<string, boolean>;
   revealPinyin: boolean;
   hanziSize: number;
@@ -28,7 +29,7 @@ type ReaderDocumentProps = {
   completionPending: boolean;
 };
 
-export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, pinyinMode, adaptivePinyinSupport, revealPinyin, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
+export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, revealPinyin, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
   const renderCountRef = useRef(0);
   const [hoveredCharacter, setHoveredCharacter] = React.useState<string | null>(null);
   useEffect(() => {
@@ -55,7 +56,7 @@ export function ReaderDocument({ text, lines, lineTokens, translations, charBoxe
                 return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? characterPinyin : ""}</rt></ruby>;
               })}
             </div>
-            <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>
+            {inlineTranslationVisible && <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>}
           </div>
           <button className="reader-next-line-speak" aria-label={`Ouvir sentença ${lineIndex + 1}`} onClick={() => onSpeak(line)}><Volume2 size={15} /></button>
         </section>)}

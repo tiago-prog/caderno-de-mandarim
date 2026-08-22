@@ -15,6 +15,7 @@ export const users = mysqlTable("users", {
   reviewsThisWeek: int("reviewsThisWeek").default(0).notNull(),
   pinyinVisible: int("pinyinVisible").default(1).notNull(),
   pinyinMode: varchar("pinyinMode", { length: 16 }).default("always").notNull(),
+  inlineTranslationVisible: int("inlineTranslationVisible").default(1).notNull(),
   hanziSize: int("hanziSize").default(30).notNull(),
   pinyinSize: int("pinyinSize").default(13).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),

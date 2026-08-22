@@ -18,6 +18,7 @@ const defaults = {
   selection: null,
   activeLine: null,
   pinyinMode: "always" as const,
+  inlineTranslationVisible: true,
   adaptivePinyinSupport: new Map<string, boolean>(),
   revealPinyin: false,
   hanziSize: 30,
@@ -55,6 +56,16 @@ describe("instrumentação do documento do leitor", () => {
     fireEvent.keyDown(character, { key: " " });
     expect(onCharacterSelect).toHaveBeenNthCalledWith(1, 0, 0, "你");
     expect(onCharacterSelect).toHaveBeenNthCalledWith(2, 0, 0, "你");
+  });
+
+  it("oculta somente a tradução inline sem afetar os caracteres interativos", () => {
+    const lines = ["你好。"];
+    const onCharacterSelect = vi.fn();
+    render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} translations={["Olá."]} inlineTranslationVisible={false} capture onCharacterSelect={onCharacterSelect} />);
+    expect(screen.queryByText("Olá.")).toBeNull();
+    const character = screen.getByRole("button", { name: "Selecionar 你" });
+    fireEvent.keyDown(character, { key: "Enter" });
+    expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "你");
   });
 
   it("mostra pinyin somente no caractere em aprendizagem no modo Adaptativo", () => {

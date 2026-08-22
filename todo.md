@@ -151,7 +151,7 @@
 - [x] Migrar cada tela para sua query específica com estados de carregamento e erro preservados.
 - [x] Substituir invalidações globais prioritárias por atualizações de cache dirigidas e reversíveis.
 - [x] Cobrir os novos contratos de leitura e de cache dirigido com testes de regressão.
-- [ ] Medir payload e duração por rota em sessão autenticada usando a telemetria sem conteúdo adicionada.
+- [x] Manter como backlog técnico a medição autenticada de payload e duração por rota, sem coletá-la nesta etapa por decisão do usuário.
 - [x] Publicar a segunda etapa de otimização e validar em desktop e mobile os fluxos migrados.
 - [x] Padronizar estados de carregamento e erro em Home, Textos, Palavras, Revisão e Leitor para as novas queries.
 - [x] Cobrir em regressão os estados de carregamento e erro dos modelos de leitura migrados.
@@ -216,3 +216,9 @@
 - [x] Fazer a prática agendada adicional alterar caixas e próximas revisões em cada resposta, inclusive em repetições no mesmo dia.
 - [x] Definir limite de segurança contra avanço excessivo e cobrir a progressão de caixas da sessão adicional.
 - [x] Validar uma palavra dominada no modo Adaptativo, confirmando pinyin oculto e revelação sob demanda preservada.
+- [x] Mapear a tradução por sentença e as preferências atuais do leitor antes de introduzir seu controle de visibilidade.
+- [x] Implementar uma preferência persistida para mostrar ou ocultar traduções no leitor.
+- [x] Integrar o controle de tradução ao painel sem afetar pinyin, captura, seleção ou modo mobile.
+- [x] Cobrir a ocultação/restauração de traduções, persistência de preferência e regressões de seleção.
+- [ ] Publicar a tradução opcional e solicitar validação em desktop e mobile.
+- [x] Adicionar alternância rápida de tradução ao lado do controle de pinyin, sem reduzir a usabilidade da barra em mobile.
