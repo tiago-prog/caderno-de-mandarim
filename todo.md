@@ -220,5 +220,5 @@
 - [x] Implementar uma preferência persistida para mostrar ou ocultar traduções no leitor.
 - [x] Integrar o controle de tradução ao painel sem afetar pinyin, captura, seleção ou modo mobile.
 - [x] Cobrir a ocultação/restauração de traduções, persistência de preferência e regressões de seleção.
-- [ ] Publicar a tradução opcional e solicitar validação em desktop e mobile.
+- [x] Publicar a tradução opcional e solicitar validação em desktop e mobile.
 - [x] Adicionar alternância rápida de tradução ao lado do controle de pinyin, sem reduzir a usabilidade da barra em mobile.
