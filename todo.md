@@ -50,3 +50,7 @@
 - [x] Restaurar preferências, conclusão, acessibilidade e ajustes responsivos.
 - [x] Testar a reconstrução em desktop, tablet e mobile, incluindo fluxos de captura.
 - [x] Salvar e entregar o leitor reconstruído.
+- [x] Inspecionar a cascata de fundo de painel, seleção e cadastro em mobile.
+- [x] Tornar opacos os fundos das surfaces e preservar transparência apenas no overlay.
+- [x] Validar contraste e fundo em painel, captura e cadastro móveis.
+- [x] Salvar e entregar a correção visual das superfícies móveis.
