@@ -34,34 +34,31 @@
 @media(max-width:960px){.vocab-card-grid-recent{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.text-card{min-height:210px}.vocab-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vocab-card-grid-recent{grid-template-columns:repeat(2,minmax(0,1fr))}.vocab-card-box{min-height:124px}.vocab-hanzi{font-size:37px}.vocab-card-meta{min-height:72px;padding:9px 10px 10px}.vocab-card-meaning{font-size:11px}.vocab-card-actions{opacity:1}.vocab-card.interactive .vocab-status{opacity:0}}
 
-/* Leitor móvel: painel lateral de largura limitada, independente da leitura. */
-.reader-panel-backdrop{display:none}
+/* Leitor: alturas de chrome e escala de camadas com uma fonte de verdade. */
+.reader-shell{--reader-chrome-height:151px;--reader-capture-height:0px;--z-reader-topbar:70;--z-reader-sticky:60;--z-reader-backdrop:80;--z-reader-panel:81;--z-reader-selection-overlay:90;--z-reader-selection-sheet:91;--z-reader-modal:100}.reader-shell.capture-active{--reader-capture-height:41px}.reader-columns{height:calc(100dvh - var(--reader-chrome-height) - var(--reader-capture-height))}.reader-panel-backdrop{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.translation-support small{display:block;margin-top:5px;color:var(--seal-dark);font:600 9px 'JetBrains Mono',monospace;letter-spacing:.08em}.ruby-char[role="button"]{cursor:pointer}.ruby-char[role="button"]:focus-visible{outline:2px solid var(--seal);outline-offset:2px}.reader-line:focus-within .line-speak{opacity:1}
+.reader-word-row{width:100%;border:0;text-align:left}.reader-word-row.active{background:var(--paper-2);box-shadow:inset 2px 0 0 var(--seal)}.reader-word-row:focus-visible{outline:2px solid var(--seal);outline-offset:-2px}
 @media(max-width:720px){
-  .reader-panel{z-index:86;top:58px;bottom:0;left:auto;width:min(84vw,336px);height:calc(100dvh - 58px);border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-18px 0 50px rgba(23,42,53,.18);transform:translateX(104%);transition:transform .24s var(--ease-out);will-change:transform}
-  .reader-panel.open{transform:translateX(0)}
-  .reader-panel-handle{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;height:62px;padding:0 12px 0 17px;border-bottom:1px solid var(--line);background:var(--paper-3)}
+  .reader-shell{padding-top:58px;--reader-chrome-height:0px}
+  .reader-topbar{position:fixed;z-index:var(--z-reader-topbar);top:0;right:0;left:0;width:100%;box-shadow:0 3px 14px rgba(23,42,53,.05)}
+  .reader-capture{min-height:36px;padding:8px 10px;font-weight:700}
+  .reader-subbar{position:sticky;z-index:var(--z-reader-sticky);top:58px;background:var(--paper-3)}
+  .reader-vocab-strip{position:sticky;z-index:var(--z-reader-sticky);top:106px;background:#f1eadf}
+  .capture-hint{position:sticky;z-index:var(--z-reader-sticky);top:143px;background:#f9e2da;box-shadow:0 3px 10px rgba(23,42,53,.04)}
+  .reader-columns{height:auto}
+  .reader-mobile-panel{display:none}
+  .reader-shell .reader-panel{z-index:var(--z-reader-panel);top:auto;right:0;bottom:0;left:0;width:100%;height:min(74dvh,640px);visibility:hidden;pointer-events:none;border:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -18px 50px rgba(23,42,53,.18);transform:translateY(104%);transition:transform .24s var(--ease-out),visibility 0s linear .24s;will-change:transform}
+  .reader-shell .reader-panel.open{visibility:visible;pointer-events:auto;transform:translateY(0);transition:transform .24s var(--ease-out)}
+  .reader-panel-handle{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;height:54px;padding:0 12px 0 17px;border-bottom:1px solid var(--line);background:var(--paper-3)}
   .reader-panel-handle>span{color:var(--ink);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
   .reader-panel-handle>i{width:1px;height:19px;border-radius:0;background:var(--line)}
   .reader-panel-handle button{position:static;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
   .reader-tabs{height:50px;padding:0 11px;background:var(--paper-3)}
   .reader-tabs button{flex:1;padding:0 5px;font-size:9px}
-  .reader-panel-scroll{height:calc(100dvh - 170px);padding:19px 16px 36px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .reader-panel-backdrop{position:fixed;z-index:85;top:58px;right:0;bottom:0;left:0;display:block;border:0;background:rgba(23,42,53,.24);backdrop-filter:blur(1px)}
-  .reader-overlay{z-index:90}
-  .selection-sheet{z-index:91}
-  .modal-backdrop{z-index:100}
+  .reader-panel-scroll{height:calc(100% - 104px);padding:19px 16px calc(36px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .reader-panel-backdrop{position:fixed;z-index:var(--z-reader-backdrop);top:58px;right:0;bottom:0;left:0;display:block;border:0;background:rgba(23,42,53,.24);backdrop-filter:blur(1px)}
+  .reader-overlay{z-index:var(--z-reader-selection-overlay)}
+  .selection-sheet{z-index:var(--z-reader-selection-sheet)}
+  .modal-backdrop{z-index:var(--z-reader-modal)}
 }
-
-/* Leitor móvel: controles de leitura permanecem no viewport e nunca disputam a área inferior. */
-@media(max-width:720px){
-  .reader-shell{padding-top:58px}
-  .reader-topbar{position:fixed;z-index:78;top:0;right:0;left:0;width:100%;box-shadow:0 3px 14px rgba(23,42,53,.05)}
-  .reader-capture{min-height:36px;padding:8px 10px;font-weight:700}
-  .reader-subbar{position:sticky;z-index:70;top:58px;background:var(--paper-3)}
-  .reader-vocab-strip{position:sticky;z-index:69;top:106px;background:#f1eadf}
-  .capture-hint{position:sticky;z-index:68;top:143px;background:#f9e2da;box-shadow:0 3px 10px rgba(23,42,53,.04)}
-  .reader-panel{z-index:74}
-  .reader-overlay{z-index:80}
-  .selection-sheet{z-index:81}
-  .modal-backdrop{z-index:90}
-}
+@media(min-width:721px) and (max-width:960px){.reader-columns{grid-template-columns:minmax(0,1fr) minmax(270px,38vw)}.reader-content{padding-right:clamp(28px,4vw,45px);padding-left:clamp(28px,4vw,45px)}.reader-panel-scroll{padding:20px 16px 34px}}

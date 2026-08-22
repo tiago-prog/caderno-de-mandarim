@@ -14,3 +14,16 @@
 - [x] Ajustar abertura, fechamento e relação do painel com barra superior, captura e seleção.
 - [x] Validar o painel em larguras e alturas móveis representativas.
 - [x] Salvar e entregar a revisão específica do painel móvel.
+- [x] Mapear estados, eventos e dependências da página do leitor para fins de análise.
+- [x] Auditar todas as regras CSS e media queries que afetam o leitor.
+- [x] Inspecionar visualmente os cenários críticos de leitor em desktop e mobile.
+- [x] Consolidar diagnóstico e recomendações sem alterar a implementação.
+- [x] Consolidar o diagnóstico em um plano único de correção do leitor.
+- [x] Unificar escala de camadas, painel, overlay e seleção em CSS sem regras concorrentes.
+- [x] Corrigir a altura do leitor quando a captura estiver ativa e garantir estados exclusivos.
+- [x] Redesenhar o painel responsivo, a faixa tablet e a tradução acionada por toque.
+- [x] Conectar o painel à palavra e à sentença ativas do texto.
+- [x] Aplicar semântica, foco e rótulos acessíveis aos controles do leitor.
+- [x] Ampliar testes para camadas, estados e comportamento contextual do leitor.
+- [x] Validar em desktop, tablet e mobile e salvar a revisão implementada.
+- [ ] Entregar a revisão do leitor e resumir as etapas concluídas.
