@@ -40,9 +40,9 @@ describe("instrumentação do documento do leitor", () => {
     const diagnostics = (window as typeof window & { __readerDocumentDiagnostics?: Array<{ cjkCharacters: number; pinyinLookupsPerRender: number }> }).__readerDocumentDiagnostics;
     expect(diagnostics?.at(-1)).toMatchObject({ cjkCharacters: 1080, pinyinLookupsPerRender: 0 });
     expect(screen.getAllByText("py:你").length).toBeGreaterThan(0);
-    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="on-demand" />);
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="off" />);
     expect(screen.queryByText("py:你")).toBeNull();
-    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="on-demand" revealPinyin />);
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="always" />);
     expect(screen.getAllByText("py:你").length).toBeGreaterThan(0);
   });
 

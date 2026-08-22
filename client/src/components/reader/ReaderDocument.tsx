@@ -19,7 +19,6 @@ type ReaderDocumentProps = {
   pinyinMode: PinyinMode;
   inlineTranslationVisible: boolean;
   adaptivePinyinSupport: Map<string, boolean>;
-  revealPinyin: boolean;
   hanziSize: number;
   pinyinSize: number;
   onLineActive: (line: number) => void;
@@ -29,7 +28,7 @@ type ReaderDocumentProps = {
   completionPending: boolean;
 };
 
-export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, revealPinyin, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
+export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
   const renderCountRef = useRef(0);
   const [hoveredCharacter, setHoveredCharacter] = React.useState<string | null>(null);
   useEffect(() => {
@@ -52,7 +51,7 @@ export function ReaderDocument({ text, lines, lineTokens, translations, charBoxe
                 const anchored = anchor?.line === lineIndex && anchor.index === index;
                 const interactive = capture || (charBoxes.get(character) || 0) > 0;
                 if (!isCjk(character)) return <span key={`${character}-${index}`} className="reader-next-punctuation">{character}</span>;
-                const pinyinVisible = revealPinyin || isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, hoveredCharacter === character ? new Set([character]) : new Set());
+                const pinyinVisible = isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, hoveredCharacter === character ? new Set([character]) : new Set());
                 return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? characterPinyin : ""}</rt></ruby>;
               })}
             </div>

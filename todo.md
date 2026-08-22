@@ -222,3 +222,12 @@
 - [x] Cobrir a ocultação/restauração de traduções, persistência de preferência e regressões de seleção.
 - [x] Publicar a tradução opcional e solicitar validação em desktop e mobile.
 - [x] Adicionar alternância rápida de tradução ao lado do controle de pinyin, sem reduzir a usabilidade da barra em mobile.
+- [x] Mapear o gesto e os contratos atuais do modo de pinyin Sob demanda, incluindo preferências persistidas e testes.
+- [x] Comparar a substituição por modos Sempre, Adaptativo e Desligado, com migração segura para usuários atuais.
+- [x] Apresentar recomendação de simplificação do pinyin e aguardar aprovação antes de modificar o leitor.
+- [x] Migrar preferências legadas de Sob demanda para Desligado com compatibilidade de leitura temporária.
+- [x] Substituir os modos de pinyin por Sempre, Adaptativo e Desligado no cliente e no servidor.
+- [x] Remover a revelação por pressão, hover e foco associada ao antigo Sob demanda.
+- [x] Atualizar controles rápidos, Ajustes e mensagens acessíveis para o modo Desligado.
+- [x] Cobrir migração, modos simplificados, captura e seleção em regressões automatizadas.
+- [ ] Publicar a simplificação de pinyin e solicitar validação em desktop e mobile.

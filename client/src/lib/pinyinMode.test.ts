@@ -12,10 +12,10 @@ describe("modo de pinyin adaptativo", () => {
     expect(isPinyinVisible("adaptive", "中", support)).toBe(true);
   });
 
-  it("preserva sempre e sob demanda como escolhas explícitas do estudante", () => {
+  it("preserva sempre e desligado como escolhas explícitas do estudante", () => {
     const support = createAdaptivePinyinSupport([word("word-1", "学", 4)]);
     expect(isPinyinVisible("always", "学", support)).toBe(true);
-    expect(isPinyinVisible("on-demand", "学", support)).toBe(false);
-    expect(isPinyinVisible("on-demand", "学", support, new Set(["学"]))).toBe(true);
+    expect(isPinyinVisible("off", "学", support)).toBe(false);
+    expect(isPinyinVisible("off", "学", support, new Set(["学"]))).toBe(true);
   });
 });

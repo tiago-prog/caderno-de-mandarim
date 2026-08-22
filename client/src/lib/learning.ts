@@ -13,7 +13,7 @@ export type LearningText = {
 
 export type PendingCapture = { id: string; userId: number; hanzi: string; pinyin: string; example: string; textId: string | null; textTitle: string; createdAt: Date };
 
-export type LearningPreferences = { pinyinVisible: boolean; pinyinMode: "always" | "adaptive" | "on-demand"; inlineTranslationVisible: boolean; hanziSize: number; pinyinSize: number };
+export type LearningPreferences = { pinyinVisible: boolean; pinyinMode: "always" | "adaptive" | "off"; inlineTranslationVisible: boolean; hanziSize: number; pinyinSize: number };
 export type LearningStats = { due: number; totalWords: number; totalTexts: number; distribution: number[]; totalReviews: number; reviewsToday: number; reviewsThisWeek: number; streakCount: number };
 export type DashboardReadModel = { recent: LearningWord[]; currentText: LearningText | null; stats: LearningStats };
 export type WordsReadModel = { words: LearningWord[]; pending: PendingCapture[] };

@@ -1,6 +1,6 @@
 import { isCjk, LearningWord } from "./learning";
 
-export const pinyinModes = ["always", "adaptive", "on-demand"] as const;
+export const pinyinModes = ["always", "adaptive", "off"] as const;
 export type PinyinMode = (typeof pinyinModes)[number];
 
 /** Em modo adaptativo, qualquer ocorrência ainda nova preserva o apoio de leitura do caractere. */
@@ -18,6 +18,6 @@ export function isPinyinVisible(mode: PinyinMode, character: string, adaptiveSup
   if (!isCjk(character)) return false;
   if (mode === "always") return true;
   if (revealedCharacters.has(character)) return true;
-  if (mode === "on-demand") return false;
+  if (mode === "off") return false;
   return adaptiveSupport.get(character) ?? true;
 }
