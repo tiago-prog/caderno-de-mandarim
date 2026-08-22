@@ -155,3 +155,31 @@ Foram adicionados modelos de leitura específicos para dashboard, Textos, Palavr
 | Regressão técnica | `pnpm check`, build e **85 testes** concluídos com sucesso. |
 
 Esta etapa otimiza transferência de dados por rota, não o bundle JavaScript inicial. A tentativa de medir agregados diretamente no banco não retornou colunas confiáveis devido a um aviso da ferramenta de consulta; portanto, nenhuma redução percentual de payload foi declarada. A telemetria já adicionada deve fornecer os bytes e tempos reais em uma sessão autenticada antes de qualquer mudança adicional de banco ou de renderização do leitor.
+
+## Preparação da terceira etapa: leitor
+
+A terceira etapa preserva o HTML, as ações de captura e os contratos de acessibilidade do leitor. A linha de base será obtida com o próprio texto carregado, sem registrar caracteres, palavras ou traduções. Serão comparados apenas contadores e durações de derivação.
+
+| Cenário | Sinal observado | Limite para intervir | Proteção |
+|---|---|---|---|
+| Texto curto | Caracteres CJK processados e buscas de vocabulário por renderização | Repetição de derivação ao alterar painel, seleção ou preferência | Não alterar o DOM de ruby nem os índices de seleção. |
+| Texto longo | Pinyin recalculado por caractere e candidatos de vocabulário examinados por linha ativa | Crescimento proporcional a cada renderização, não apenas à troca de texto | Não pré-computar conteúdo fora do ciclo de vida do texto aberto. |
+| Captura e teclado | Intervalos, pinyin do trecho e acessibilidade de tecla | Qualquer divergência de caractere, faixa ou rótulo | Manter testes de captura, seleção e foco como bloqueio de publicação. |
+
+A intervenção aprovada, se os contadores confirmarem repetição, é limitada a tokenizar cada linha uma vez por texto e reduzir os candidatos de vocabulário antes da comparação final por trecho. A comparação semântica `source.includes(word.hanzi)` permanecerá como filtro final; assim, uma indexação não poderá exibir uma palavra cuja sequência completa não ocorra na sentença.
+
+### Linha de base estrutural confirmada
+
+A função de perfil confirma dois trabalhos repetidos no desenho atual: pinyin é derivado uma vez por caractere CJK a cada renderização do documento, e a lista completa de palavras é percorrida uma vez para o texto completo mais uma vez a cada troca de linha ativa. Em um cenário sintético de duas linhas, seis caracteres CJK e doze palavras, isso equivale a seis derivações de pinyin e 36 comparações de vocabulário por renderização relevante. O resultado justifica tokenizar por texto e reduzir candidatos antes do filtro semântico final.
+
+O leitor agora registra, somente em desenvolvimento, os contadores efetivamente usados pela renderização em `window.__readerDiagnostics`; o teste de interação observou quatro caracteres CJK, quatro derivações de pinyin e três comparações contextuais no primeiro render do leitor. O próprio `ReaderDocument` também registra seus contadores em `window.__readerDocumentDiagnostics`.
+
+O cenário longo foi então observado no fluxo completo do `Reader`: 180 linhas renderizadas, 1.080 caracteres CJK e 40 palavras no contrato contextual produziram, no mesmo render, 1.080 derivações de pinyin no documento e 40 comparações contextuais no contêiner antes da seleção de uma sentença. A linha de base analítica complementar, que inclui a troca de cada uma das 180 sentenças ativas, estabelece até 7.240 comparações no desenho anterior. Esses valores não incluem conteúdo de estudo e confirmam que a otimização é justificada para textos longos.
+
+### Resultado da terceira etapa
+
+O documento agora recebe tokens `{ character, pinyin }` preparados quando `text.original` muda. Assim, o `ReaderDocument` não importa nem chama `pinyin-pro` dentro do loop JSX: a derivação permanece com custo inicial de uma vez por texto, enquanto o diagnóstico por renderização passou de **1.080 para 0** buscas de pinyin no cenário de 180 linhas. Alterar pinyin, painel, seleção ou sentença ativa não retokeniza o texto.
+
+O vocabulário contextual passou a usar um índice local por caractere CJK. O índice mantém a ordem original, deduplica por `id` e conserva `source.includes(word.hanzi)` como confirmação final, protegendo palavras de um e múltiplos hanzi. No cenário longo distribuído, o texto inteiro examina 40 candidatos no carregamento; ao ativar uma linha, examina somente 7 candidatos, em vez de percorrer novamente todas as 40 palavras. No percurso analítico de abertura mais 180 linhas ativas, isso reduz as comparações de 7.240 para 1.240, uma redução de **82,87%**, sem registrar conteúdo de estudo.
+
+Os diagnósticos locais em desenvolvimento agora registram somente contadores: `pinyinLookupsPerRender` é zero no documento tokenizado e `contextualWordComparisons` representa apenas os candidatos efetivamente derivados naquele render. Foram incluídos testes de equivalência semântica para palavras simples e compostas, ordem e deduplicação por identificador, alternância de pinyin, tradução por sentença, teclado por Enter/Espaço, captura e conclusão. `pnpm check`, `pnpm test` (**95 testes**) e `pnpm build` concluíram com sucesso.

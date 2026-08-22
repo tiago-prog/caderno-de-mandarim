@@ -152,7 +152,19 @@
 - [x] Substituir invalidações globais prioritárias por atualizações de cache dirigidas e reversíveis.
 - [x] Cobrir os novos contratos de leitura e de cache dirigido com testes de regressão.
 - [ ] Medir payload e duração por rota em sessão autenticada usando a telemetria sem conteúdo adicionada.
-- [ ] Publicar a segunda etapa de otimização e validar em desktop e mobile os fluxos migrados.
+- [x] Publicar a segunda etapa de otimização e validar em desktop e mobile os fluxos migrados.
 - [x] Padronizar estados de carregamento e erro em Home, Textos, Palavras, Revisão e Leitor para as novas queries.
 - [x] Cobrir em regressão os estados de carregamento e erro dos modelos de leitura migrados.
 - [x] Executar testes comportamentais de loading, erro e retry para Home, Textos, Palavras, Revisão e Leitor.
+- [x] Confirmar explicitamente os fluxos migrados no host publicado em desktop e em mobile.
+- [x] Definir cenários curtos e longos para medir pinyin, vocabulário contextual e renderização do leitor.
+- [x] Medir e isolar as derivações repetidas de pinyin e de correspondência de palavras por renderização.
+- [x] Pré-computar tokens de leitura e indexar vocabulário somente nos gargalos confirmados.
+- [x] Cobrir por testes captura, tradução, pinyin ligado/desligado, teclado e leitor otimizado.
+- [ ] Validar o leitor otimizado em desktop e mobile, publicar a terceira etapa e comparar a linha de base.
+- [x] Instrumentar Reader em diagnóstico local para contar comparações contextuais por renderização real.
+- [x] Instrumentar ReaderDocument em diagnóstico local para contar derivações de pinyin por renderização real.
+- [x] Registrar a linha de base observada em um leitor real com texto longo antes de otimizar o leitor.
+- [x] Executar um cenário longo no Reader completo, cobrindo diagnóstico de contexto e de documento na mesma renderização.
+- [x] Adicionar teste de tradução por sentença preservada após a tokenização do documento.
+- [x] Adicionar teste de teclado para seleção por Enter e Espaço nos caracteres interativos.

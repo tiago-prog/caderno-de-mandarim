@@ -9,7 +9,7 @@ import * as React from "react";
 import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab, SelectionRange } from "@/components/reader/readerMachine";
 import { useIsMobile } from "@/hooks/useMobile";
 import { boxLabel, isCjk, LearningText, LearningWord, PendingCapture, sentenceSplit } from "@/lib/learning";
-import { contextualVocabulary } from "@/lib/readerInteraction";
+import { contextualVocabularyFromIndex, createReaderRuntimeDiagnostic, createVocabularyIndex, recordReaderRuntimeDiagnostic, tokenizeReaderLines } from "@/lib/readerPerformance";
 import { trpc } from "@/lib/trpc";
 import { Bookmark, Copy, Feather, Menu, PanelRight, Plus, Volume2, X } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -35,6 +35,7 @@ export default function Reader() {
   const [activeWordId, setActiveWordId] = useState<string | null>(null);
   const [wordForm, setWordForm] = useState({ pinyin: "", meaning: "", notes: "" });
   const lastCaptureRef = useRef<SelectionRange | null>(null);
+  const renderCountRef = useRef(0);
 
   const text = (data?.text ?? null) as LearningText | null;
   const words = (data?.words || []) as LearningWord[];
@@ -47,7 +48,9 @@ export default function Reader() {
   useEffect(() => { if (data?.preferences) { setShowPinyin(data.preferences.pinyinVisible); setHanziSize(data.preferences.hanziSize); setPinyinSize(data.preferences.pinyinSize); } }, [data?.preferences]);
   useEffect(() => { if (text?.id) touch.mutate({ id: text.id, status: text.readingStatus === "not-started" ? "in-progress" : undefined }); }, [text?.id]);
 
-  const lines = useMemo(() => text ? sentenceSplit(text.original) : [], [text]);
+  const textOriginal = text?.original ?? "";
+  const lines = useMemo(() => textOriginal ? sentenceSplit(textOriginal) : [], [textOriginal]);
+  const lineTokens = useMemo(() => tokenizeReaderLines(lines), [lines]);
   const translations = useMemo(() => text && text.translationSegments.length === lines.length ? text.translationSegments : [], [text, lines.length]);
   const charBoxes = useMemo(() => { const map = new Map<string, number>(); words.forEach(word => Array.from(word.hanzi).filter(isCjk).forEach(character => map.set(character, Math.max(map.get(character) || 0, word.box)))); return map; }, [words]);
   const uniqueCharacters = useMemo(() => Array.from(new Set(Array.from(text?.original || "").filter(isCjk))), [text?.original]);
@@ -57,9 +60,16 @@ export default function Reader() {
   const percent = Math.round(((mastered + learning) / Math.max(1, uniqueCharacters.length)) * 100);
   const activeLine = machine.activeLine;
   const selectedRange = isSelectionSurface(machine.surface) ? machine.surface.range : null;
-  const textWords = useMemo(() => contextualVocabulary(words, text?.original), [words, text?.original]);
-  const contextualWords = useMemo(() => activeLine === null ? textWords : contextualVocabulary(textWords, lines[activeLine]), [activeLine, lines, textWords]);
+  const vocabularyIndex = useMemo(() => createVocabularyIndex(words), [words]);
+  const textLookup = useMemo(() => contextualVocabularyFromIndex(vocabularyIndex, text?.original), [vocabularyIndex, text?.original]);
+  const lineLookup = useMemo(() => activeLine === null ? textLookup : contextualVocabularyFromIndex(vocabularyIndex, lines[activeLine]), [activeLine, lines, textLookup, vocabularyIndex]);
+  const contextualWords = lineLookup.words;
   const visibleWords = useMemo(() => contextualWords.filter(word => `${word.hanzi} ${word.pinyin} ${word.meaning}`.toLowerCase().includes(query.toLowerCase())), [contextualWords, query]);
+  const contextualWordComparisons = activeLine === null ? textLookup.candidateCount : lineLookup.candidateCount;
+  useEffect(() => {
+    renderCountRef.current += 1;
+    recordReaderRuntimeDiagnostic(createReaderRuntimeDiagnostic(lines, 0, contextualWordComparisons, renderCountRef.current));
+  }, [contextualWordComparisons, lines]);
 
   const speak = (value: string) => { if (!window.speechSynthesis) return; window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(value); utterance.lang = "zh-CN"; utterance.rate = 0.85; window.speechSynthesis.speak(utterance); };
   const copy = async (value: string) => { if (!navigator.clipboard?.writeText) { toast.error("A cópia não está disponível neste navegador."); return; } try { await navigator.clipboard.writeText(value); toast.success("Hanzi copiado"); } catch { toast.error("Não foi possível copiar o hanzi. Tente novamente."); } };
@@ -88,7 +98,7 @@ export default function Reader() {
       <div className="reader-next-vocab-strip"><span><i className="status-dot mastered" />{mastered} consolidadas</span><span><i className="status-dot learning" />{learning} aprendendo</span><span><i className="status-dot unknown" />{unknown} desconhecidas</span></div>
       {machine.capture && <div className="reader-next-capture-hint" role="status" aria-live="polite"><Feather size={15} />{machine.anchor ? "Selecione outro caractere para confirmar o intervalo." : "Selecione um hanzi; toque em outro para marcar um intervalo."}</div>}
       <main className="reader-next-workspace">
-        <ReaderDocument text={text} lines={lines} translations={translations} charBoxes={charBoxes} capture={machine.capture} anchor={machine.anchor} selection={selectedRange} activeLine={activeLine} showPinyin={showPinyin} hanziSize={hanziSize} pinyinSize={pinyinSize} onLineActive={line => { dispatch({ type: "set-active-line", line }); setActiveWordId(null); }} onCharacterSelect={selectCharacter} onSpeak={speak} onCompletionToggle={() => setCompletion.mutate({ id: text.id, completed: text.readingStatus !== "completed" })} completionPending={setCompletion.isPending} />
+        <ReaderDocument text={text} lines={lines} lineTokens={lineTokens} translations={translations} charBoxes={charBoxes} capture={machine.capture} anchor={machine.anchor} selection={selectedRange} activeLine={activeLine} showPinyin={showPinyin} hanziSize={hanziSize} pinyinSize={pinyinSize} onLineActive={line => { dispatch({ type: "set-active-line", line }); setActiveWordId(null); }} onCharacterSelect={selectCharacter} onSpeak={speak} onCompletionToggle={() => setCompletion.mutate({ id: text.id, completed: text.readingStatus !== "completed" })} completionPending={setCompletion.isPending} />
         <aside className="reader-next-desktop-panel">{contextPanel("reader-next-desktop")}</aside>
       </main>
       <ReaderViewportLayers panelOpen={mobile && machine.surface.kind === "panel"} selectionOpen={machine.surface.kind === "selection"} onPanelOpenChange={open => { if (!open) dispatch({ type: "close-surface" }); }} onSelectionOpenChange={open => { if (!open) dispatch({ type: "clear-selection" }); }} panel={contextPanel("reader-next-mobile")} selection={selectionActions} />

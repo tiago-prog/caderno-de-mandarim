@@ -1,12 +1,14 @@
 import { Check, RotateCcw, Volume2 } from "lucide-react";
-import { pinyin } from "pinyin-pro";
-import { CSSProperties } from "react";
+import * as React from "react";
+import { CSSProperties, useEffect, useRef } from "react";
 import { formatDate, isCjk, LearningText } from "@/lib/learning";
+import { createReaderDocumentDiagnostic, recordReaderDocumentDiagnostic } from "@/lib/readerPerformance";
 import { SelectionRange } from "./readerMachine";
 
 type ReaderDocumentProps = {
   text: LearningText;
   lines: string[];
+  lineTokens: { character: string; pinyin: string }[][];
   translations: string[];
   charBoxes: Map<string, number>;
   capture: boolean;
@@ -23,9 +25,13 @@ type ReaderDocumentProps = {
   completionPending: boolean;
 };
 
-const pinyinFor = (character: string) => isCjk(character) ? pinyin(character, { toneType: "symbol" }) : "";
+export function ReaderDocument({ text, lines, lineTokens, translations, charBoxes, capture, anchor, selection, activeLine, showPinyin, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
+  const renderCountRef = useRef(0);
+  useEffect(() => {
+    renderCountRef.current += 1;
+    recordReaderDocumentDiagnostic(createReaderDocumentDiagnostic(lines, 0, renderCountRef.current));
+  }, [lines]);
 
-export function ReaderDocument({ text, lines, translations, charBoxes, capture, anchor, selection, activeLine, showPinyin, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending }: ReaderDocumentProps) {
   return <article className="reader-next-document-scroll">
     <div className="reader-next-document" style={{ "--hanzi-size": `${hanziSize}px`, "--pinyin-size": `${pinyinSize}px` } as CSSProperties}>
       <div className="reader-next-kicker"><span>01</span><i /><span>LEITURA</span></div>
@@ -36,12 +42,12 @@ export function ReaderDocument({ text, lines, translations, charBoxes, capture, 
           <span className="reader-next-line-number">{String(lineIndex + 1).padStart(2, "0")}</span>
           <div className="reader-next-line-copy">
             <div className="reader-next-hanzi-line">
-              {Array.from(line).map((character, index) => {
+              {(lineTokens[lineIndex] || []).map(({ character, pinyin: characterPinyin }, index) => {
                 const selected = selection?.line === lineIndex && index >= selection.start && index <= selection.end;
                 const anchored = anchor?.line === lineIndex && anchor.index === index;
                 const interactive = capture || (charBoxes.get(character) || 0) > 0;
                 if (!isCjk(character)) return <span key={`${character}-${index}`} className="reader-next-punctuation">{character}</span>;
-                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{showPinyin ? pinyinFor(character) : ""}</rt></ruby>;
+                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{showPinyin ? characterPinyin : ""}</rt></ruby>;
               })}
             </div>
             <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>

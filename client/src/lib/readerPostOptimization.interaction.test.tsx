@@ -31,7 +31,7 @@ vi.mock("@/lib/trpc", () => ({
   trpc: {
     useUtils: () => ({ learning: { bootstrap: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate }, read: { reader: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate } } } }),
     learning: {
-      read: { reader: { useQuery: () => ({ isLoading: false, data: { text: { id: "text-1", title: "Teste", original: "你。", pinyin: "nǐ", translation: "Você.", translationSegments: ["Você."], tags: [], readingStatus: "in-progress", completedAt: null }, words: [], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) } },
+      read: { reader: { useQuery: () => ({ isLoading: false, data: { text: { id: "text-1", title: "Teste", original: "你 好。学习。", pinyin: "nǐ hǎo. xuéxí.", translation: "Olá. Estudar.", translationSegments: ["Olá.", "Estudar."], tags: [], readingStatus: "in-progress", completedAt: null }, words: [{ id: "word-1", hanzi: "好", pinyin: "hǎo", meaning: "bom", box: 1 }, { id: "word-2", hanzi: "学习", pinyin: "xuéxí", meaning: "estudar", box: 2 }, { id: "word-3", hanzi: "文", pinyin: "wén", meaning: "texto", box: 1 }], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) } },
       text: {
         touch: { useMutation: () => ({ mutate: mocks.touch }) },
         setCompletion: { useMutation: () => ({ mutate: mocks.completion, isPending: false }) },
@@ -57,6 +57,9 @@ describe("leitor após otimização de rotas", () => {
   it("carrega o leitor sob demanda e mantém captura e conclusão funcionais", async () => {
     const { default: Reader } = await import("../pages/Reader");
     render(<Reader />);
+
+    const diagnostics = (window as typeof window & { __readerDiagnostics?: Array<{ cjkCharacters: number; pinyinLookupsPerRender: number; contextualWordComparisons: number }> }).__readerDiagnostics;
+    expect(diagnostics?.at(-1)).toMatchObject({ cjkCharacters: 4, pinyinLookupsPerRender: 0, contextualWordComparisons: 2 });
 
     fireEvent.click(screen.getByRole("button", { name: /Capturar/ }));
     fireEvent.click(screen.getByRole("button", { name: "Selecionar hanzi" }));

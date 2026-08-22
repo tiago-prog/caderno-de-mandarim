@@ -1,0 +1,55 @@
+// @vitest-environment jsdom
+import React from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ReaderDocument } from "./ReaderDocument";
+import { tokenizeReaderLines } from "@/lib/readerPerformance";
+
+vi.mock("pinyin-pro", () => ({ pinyin: (value: string) => `py:${value}` }));
+
+const text = { id: "text-1", title: "Linha de base", original: "", pinyin: "", translation: "", translationSegments: [], tags: [], readingStatus: "in-progress", completedAt: null } as any;
+const defaults = {
+  text,
+  translations: [],
+  lineTokens: [],
+  charBoxes: new Map<string, number>(),
+  capture: false,
+  anchor: null,
+  selection: null,
+  activeLine: null,
+  showPinyin: true,
+  hanziSize: 30,
+  pinyinSize: 13,
+  onLineActive: vi.fn(),
+  onCharacterSelect: vi.fn(),
+  onSpeak: vi.fn(),
+  onCompletionToggle: vi.fn(),
+  completionPending: false,
+};
+
+describe("instrumentação do documento do leitor", () => {
+  afterEach(() => cleanup());
+
+  it("observa a linha de base longa no documento realmente renderizado", () => {
+    const lines = Array.from({ length: 180 }, () => "你好学习中文。");
+    const lineTokens = tokenizeReaderLines(lines);
+    const view = render(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} />);
+    const diagnostics = (window as typeof window & { __readerDocumentDiagnostics?: Array<{ cjkCharacters: number; pinyinLookupsPerRender: number }> }).__readerDocumentDiagnostics;
+    expect(diagnostics?.at(-1)).toMatchObject({ cjkCharacters: 1080, pinyinLookupsPerRender: 0 });
+    expect(screen.getAllByText("py:你").length).toBeGreaterThan(0);
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} showPinyin={false} />);
+    expect(screen.queryByText("py:你")).toBeNull();
+  });
+
+  it("preserva a tradução alinhada e a seleção acessível por teclado", () => {
+    const lines = ["你好。"];
+    const onCharacterSelect = vi.fn();
+    render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} translations={["Olá."]} capture onCharacterSelect={onCharacterSelect} />);
+    expect(screen.getByText("Olá.").className).toContain("reader-next-translation");
+    const character = screen.getByRole("button", { name: "Selecionar 你" });
+    fireEvent.keyDown(character, { key: "Enter" });
+    fireEvent.keyDown(character, { key: " " });
+    expect(onCharacterSelect).toHaveBeenNthCalledWith(1, 0, 0, "你");
+    expect(onCharacterSelect).toHaveBeenNthCalledWith(2, 0, 0, "你");
+  });
+});
