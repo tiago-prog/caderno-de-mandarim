@@ -26,4 +26,8 @@
 - [x] Aplicar semântica, foco e rótulos acessíveis aos controles do leitor.
 - [x] Ampliar testes para camadas, estados e comportamento contextual do leitor.
 - [x] Validar em desktop, tablet e mobile e salvar a revisão implementada.
-- [ ] Entregar a revisão do leitor e resumir as etapas concluídas.
+- [x] Entregar a revisão do leitor e resumir as etapas concluídas.
+- [x] Localizar o elemento indicado pela edição visual e confirmar seu papel no layout do leitor.
+- [x] Confirmar e preservar a fixação no viewport, mais adequada que sticky para o diálogo de seleção e suas ações.
+- [x] Validar visualmente o comportamento de persistência e salvar um checkpoint revisado.
+- [ ] Entregar a confirmação da edição visual salva.
