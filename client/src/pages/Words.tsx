@@ -1,5 +1,6 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
 import { VocabularyCard } from "@/components/VocabularyCard";
+import { useDocumentScrollLock } from "@/hooks/useDocumentScrollLock";
 import { LearningWord, parseTags } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";
 import { Check, Plus, Search, X } from "lucide-react";
@@ -12,6 +13,7 @@ const blank = { hanzi: "", pinyin: "", meaning: "", notes: "", tags: "" };
 export default function Words() {
   const { data, isLoading } = trpc.learning.bootstrap.useQuery(); const utils = trpc.useUtils();
   const [query, setQuery] = useState(""); const [form, setForm] = useState(blank); const [editing, setEditing] = useState<LearningWord | null>(null); const [showForm, setShowForm] = useState(false);
+  useDocumentScrollLock(showForm);
   const create = trpc.learning.word.create.useMutation({ onSuccess: result => { utils.learning.bootstrap.invalidate(); toast[result.status === "created" ? "success" : "info"](result.status === "created" ? "Palavra adicionada ao caderno" : "A palavra já estava no caderno; pendências correspondentes foram resolvidas."); setShowForm(false); setForm(blank); } });
   const update = trpc.learning.word.update.useMutation({ onSuccess: result => { utils.learning.bootstrap.invalidate(); if (result.status === "existing") { toast.info("Já existe outra palavra com este hanzi."); return; } toast.success("Palavra atualizada"); setEditing(null); setShowForm(false); setForm(blank); } });
   const remove = trpc.learning.word.remove.useMutation({ onSuccess: () => { utils.learning.bootstrap.invalidate(); toast.success("Palavra removida"); } });

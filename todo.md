@@ -90,3 +90,15 @@
 - [x] Integrar o acionador em desktop, mobile e leitor com proteção contra overlays concorrentes.
 - [x] Cobrir a interface de conta e validar logout, foco e responsividade em todos os breakpoints.
 - [x] Salvar e entregar a implementação de conta e logout.
+- [x] Mapear superfícies roláveis, overlays e gatilhos de modal em todas as páginas.
+- [x] Auditar conflitos de scroll, overscroll, foco e z-index em desktop e mobile.
+- [x] Definir uma arquitetura única de scroll-lock e contenção para overlays.
+- [x] Documentar o plano priorizado de correção e os testes de regressão necessários.
+- [x] Apresentar a auditoria de scroll para validação antes de implementar qualquer ajuste.
+- [ ] Revalidar contratos de scroll, camadas e superfícies afetadas antes de cada etapa de implementação; interromper diante de ambiguidade.
+- [x] Revalidar a escala de camadas e os mecanismos de lock de fundo antes da etapa P0.
+- [x] Definir tokens únicos para conteúdo, navegação, overlay, sheet, diálogo e toast.
+- [x] Aplicar a escala P0 e o lock de fundo nos overlays compartilhados, sem migrar formulários ou alterar o leitor.
+- [x] Validar a etapa P0 em desktop, tablet e mobile com testes de foco, scroll e camadas.
+- [x] Salvar e apresentar a etapa P0 antes de iniciar qualquer outra correção de scroll.
+- [ ] Validar em dispositivo móvel real o formulário de Texto com teclado virtual antes de iniciar a etapa P1.

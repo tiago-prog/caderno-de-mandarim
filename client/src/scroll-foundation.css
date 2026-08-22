@@ -1,0 +1,50 @@
+:root {
+  --layer-content: 0;
+  --layer-floating: 20;
+  --layer-navigation: 30;
+  --layer-reader-chrome: 40;
+  --layer-overlay: 100;
+  --layer-sheet: 110;
+  --layer-dialog: 120;
+  --layer-toast: 130;
+}
+
+html[data-manual-scroll-lock] {
+  overscroll-behavior: none;
+}
+
+/* P0: uma escala compartilhada substitui valores dispersos em cada primitive. */
+[data-slot="sheet-overlay"],
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+.modal-backdrop {
+  z-index: var(--layer-overlay) !important;
+}
+
+[data-slot="sheet-content"] {
+  z-index: var(--layer-sheet) !important;
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+.account-logout-dialog {
+  z-index: var(--layer-dialog) !important;
+}
+
+[data-sonner-toaster] {
+  z-index: var(--layer-toast) !important;
+}
+
+.mobile-nav {
+  z-index: var(--layer-navigation);
+}
+
+.account-trigger {
+  z-index: var(--layer-floating);
+}
+
+/* O formulário continua manual nesta etapa, mas o seu fundo não pode encadear scroll. */
+.modal-backdrop {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}

@@ -1,0 +1,27 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const foundation = fs.readFileSync(path.resolve(import.meta.dirname, "..", "scroll-foundation.css"), "utf8");
+const words = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Words.tsx"), "utf8");
+const texts = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Texts.tsx"), "utf8");
+
+describe("fundação de camadas e scroll", () => {
+  it("define uma escala semântica única acima da navegação para as superfícies modais", () => {
+    expect(foundation).toContain("--layer-navigation: 30");
+    expect(foundation).toContain("--layer-overlay: 100");
+    expect(foundation).toContain("--layer-sheet: 110");
+    expect(foundation).toContain("--layer-dialog: 120");
+    expect(foundation).toContain("--layer-toast: 130");
+    expect(foundation).toContain("[data-slot=\"sheet-overlay\"]");
+    expect(foundation).toContain("z-index: var(--layer-overlay) !important");
+    expect(foundation).toContain("[data-slot=\"sheet-content\"]");
+    expect(foundation).toContain("z-index: var(--layer-sheet) !important");
+    expect(foundation).toContain("z-index: var(--layer-dialog) !important");
+  });
+
+  it("restringe o lock manual aos dois formulários legados", () => {
+    expect(words).toContain("useDocumentScrollLock(showForm)");
+    expect(texts).toContain("useDocumentScrollLock(showForm)");
+  });
+});

@@ -1,4 +1,5 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
+import { useDocumentScrollLock } from "@/hooks/useDocumentScrollLock";
 import { formatDate, LearningText, parseTags, sentenceSplit, textPreview } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";
 import { BookOpenText, CheckCircle2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
@@ -11,6 +12,7 @@ const emptyText = { title: "", original: "", pinyin: "", translationSegments: []
 export default function Texts() {
   const [, navigate] = useLocation(); const { data } = trpc.learning.bootstrap.useQuery(); const utils = trpc.useUtils();
   const [query, setQuery] = useState(""); const [form, setForm] = useState(emptyText); const [editing, setEditing] = useState<LearningText | null>(null); const [showForm, setShowForm] = useState(false);
+  useDocumentScrollLock(showForm);
   const create = trpc.learning.text.create.useMutation({ onSuccess: record => { utils.learning.bootstrap.invalidate(); toast.success("Texto salvo"); setShowForm(false); setForm(emptyText); navigate(`/reader/${record.id}`); } });
   const update = trpc.learning.text.update.useMutation({ onSuccess: () => { utils.learning.bootstrap.invalidate(); toast.success("Texto atualizado"); setShowForm(false); setEditing(null); } });
   const remove = trpc.learning.text.remove.useMutation({ onSuccess: () => { utils.learning.bootstrap.invalidate(); toast.success("Texto removido"); } });
