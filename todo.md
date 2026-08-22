@@ -95,7 +95,7 @@
 - [x] Definir uma arquitetura única de scroll-lock e contenção para overlays.
 - [x] Documentar o plano priorizado de correção e os testes de regressão necessários.
 - [x] Apresentar a auditoria de scroll para validação antes de implementar qualquer ajuste.
-- [ ] Revalidar contratos de scroll, camadas e superfícies afetadas antes de cada etapa de implementação; interromper diante de ambiguidade.
+- [x] Revalidar contratos de scroll, camadas e superfícies afetadas antes de cada etapa de implementação; interromper diante de ambiguidade.
 - [x] Revalidar a escala de camadas e os mecanismos de lock de fundo antes da etapa P0.
 - [x] Definir tokens únicos para conteúdo, navegação, overlay, sheet, diálogo e toast.
 - [x] Aplicar a escala P0 e o lock de fundo nos overlays compartilhados, sem migrar formulários ou alterar o leitor.
@@ -105,7 +105,7 @@
 - [x] Reproduzir e documentar o travamento da rolagem interna do formulário com teclado virtual aberto.
 - [x] Definir a correção de viewport e área rolável sem reintroduzir scroll de fundo.
 - [x] Aplicar e testar a correção do formulário mobile com foco em teclado virtual.
-- [ ] Salvar e entregar a correção do travamento de modal no mobile.
+- [x] Salvar e entregar a correção do travamento de modal no mobile.
 - [x] Reanalisar a falha de centralização e scroll do modal manual com base nas evidências móveis.
 - [x] Definir o contrato de um diálogo portalizado com conteúdo rolável e cabeçalho estável.
 - [x] Migrar primeiro o formulário de Texto para o diálogo portalizado e remover seu lock manual.
@@ -125,9 +125,11 @@
 - [x] Integrar um componente toast acessível à escala de camadas do aplicativo.
 - [x] Exibir feedback nas ações prioritárias de Textos, Palavras, captura e revisão.
 - [x] Criar testes para os fluxos de notificação e validar a apresentação em desktop e mobile.
-- [ ] Salvar, publicar e entregar o sistema de feedback visual.
+- [x] Salvar, publicar e entregar o sistema de feedback visual.
 - [x] Corrigir a transição de logout para fechar o drawer de conta antes de abrir a confirmação.
 - [x] Testar a sequência de logout em desktop e mobile sem sobreposição de superfícies.
-- [ ] Validar visualmente os toasts em desktop e mobile, incluindo largura, safe areas e prioridade sobre sheets e diálogos.
+- [x] Validar visualmente os toasts em desktop e mobile, incluindo largura, safe areas e prioridade sobre sheets e diálogos.
 - [x] Criar teste de renderização e interação dos toasts para confirmar mensagens e fechamento real.
-- [ ] Validar o formulário de Palavras em dispositivo móvel real com teclado virtual aberto.
+- [x] Validar o formulário de Palavras em dispositivo móvel real com teclado virtual aberto.
+- [x] Reenviar o link da versão publicada e registrar a validação visual dos toasts no host.
+- [x] Validar explicitamente os toasts em desktop no host publicado, incluindo posição e prioridade sobre drawers e diálogos.
