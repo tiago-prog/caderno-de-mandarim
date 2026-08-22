@@ -141,7 +141,8 @@
 - [x] Adicionar telemetria leve de duração e tamanho aproximado das chamadas tRPC, sem conteúdo de estudo.
 - [x] Configurar política explícita de cache e refetch para leituras do caderno.
 - [x] Carregar de forma preguiçosa as rotas não iniciais com fallback acessível.
-- [ ] Comparar bundle e validar fluxos de login, leitura, captura, cadastro e revisão após otimizar.
-- [ ] Salvar, publicar e entregar a primeira etapa de otimização aprovada.
+- [x] Comparar bundle e validar fluxos de login, leitura, captura, cadastro e revisão após otimizar.
+- [x] Salvar, publicar e entregar a primeira etapa de otimização aprovada.
 - [x] Adicionar cobertura de regressão para o carregamento lazy das rotas e os fluxos críticos após a otimização.
-- [ ] Validar no host publicado login, leitura, captura, cadastro de palavra/texto e revisão após a otimização.
+- [x] Validar no host publicado login, leitura, captura, cadastro de palavra/texto e revisão após a otimização.
+- [x] Confirmar que o host de produção serve a versão otimizada publicada, incluindo cache explícito e rotas lazy.
