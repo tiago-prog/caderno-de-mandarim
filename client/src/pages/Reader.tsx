@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { ReaderContextPanel } from "@/components/reader/ReaderContextPanel";
 import { ReaderDocument } from "@/components/reader/ReaderDocument";
 import { ReaderViewportLayers } from "@/components/reader/ReaderViewportLayers";
+import { AccountPanel } from "@/components/AccountPanel";
 import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab, SelectionRange } from "@/components/reader/readerMachine";
 import { useIsMobile } from "@/hooks/useMobile";
 import { boxLabel, isCjk, LearningText, LearningWord, PendingCapture, sentenceSplit } from "@/lib/learning";
@@ -79,7 +80,7 @@ export default function Reader() {
     <div className={`reader-next-shell ${machine.capture ? "capture-active" : ""}`}>
       <header className="reader-next-topbar">
         <div className="reader-next-title-lockup"><button className="reader-next-brand" onClick={() => navigate("/")}><span>生</span><strong>生词本</strong></button><BackToLibrary title={text.title} /></div>
-        <div className="reader-next-top-actions"><button className={`reader-next-capture ${machine.capture ? "active" : ""}`} aria-pressed={machine.capture} onClick={() => dispatch({ type: "toggle-capture" })}><Feather size={16} />{machine.capture ? "Cancelar" : "Capturar"}</button><button className="reader-next-panel-button" aria-label="Abrir painel de leitura" onClick={() => openPanel()}><PanelRight size={18} /></button></div>
+        <div className="reader-next-top-actions"><button className={`reader-next-capture ${machine.capture ? "active" : ""}`} aria-pressed={machine.capture} onClick={() => dispatch({ type: "toggle-capture" })}><Feather size={16} />{machine.capture ? "Cancelar" : "Capturar"}</button><button className="reader-next-panel-button" aria-label="Abrir painel de leitura" onClick={() => openPanel()}><PanelRight size={18} /></button><AccountPanel variant="reader" disabled={machine.surface.kind !== "none"} /></div>
       </header>
       <div className="reader-next-subbar"><button className="reader-next-pinyin-toggle" aria-pressed={showPinyin} onClick={() => updatePreferences({ pinyinVisible: !showPinyin })}><i className={showPinyin ? "on" : ""} />Pinyin <b>{showPinyin ? "ligado" : "desligado"}</b></button><div className="reader-next-coverage"><span>Marcador lexical</span><i><b style={{ width: `${percent}%` }} /></i><strong>{percent}%</strong></div><button className="reader-next-mobile-panel" onClick={() => openPanel()}><Menu size={16} />Painel</button></div>
       <div className="reader-next-vocab-strip"><span><i className="status-dot mastered" />{mastered} consolidadas</span><span><i className="status-dot learning" />{learning} aprendendo</span><span><i className="status-dot unknown" />{unknown} desconhecidas</span></div>

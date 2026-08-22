@@ -1,4 +1,5 @@
-import { BookOpenText, ChevronRight, FileText, Flame, Home, LogOut, PanelLeft, Sparkles, Tags } from "lucide-react";
+import { BookOpenText, ChevronRight, FileText, Flame, Home, PanelLeft, Sparkles, Tags } from "lucide-react";
+import { AccountPanel } from "@/components/AccountPanel";
 import { ReactNode, useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -13,7 +14,7 @@ const menu = [
 
 export function LearningShell({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   const [location, navigate] = useLocation();
-  const { user, logout, loading } = useAuth();
+  const { user, loading } = useAuth();
   const [leavingLogin, setLeavingLogin] = useState(false);
   const enterCaderno = () => { setLeavingLogin(true); window.setTimeout(() => startLogin(), 170); };
   if (loading) return <div className="auth-page"><div className="auth-content"><span className="auth-seal">词</span><p>Verificando sua sessão de estudo…</p></div></div>;
@@ -23,10 +24,10 @@ export function LearningShell({ children, compact = false }: { children: ReactNo
       <button className="brand-wordmark" onClick={() => navigate("/")}><span className="brand-seal">生</span><span><strong>生词本</strong><small>SHĒNGCÍBĚN · CADERNO</small></span></button>
       <nav aria-label="Navegação principal">{menu.map(item => { const active = item.href === "/" ? location === "/" : location.startsWith(item.href); const Icon = item.icon; return <button key={item.href} className={`side-nav-item ${active ? "active" : ""}`} onClick={() => navigate(item.href)}><span className="nav-glyph">{item.glyph}</span><span>{item.label}</span><Icon size={15} /></button>; })}</nav>
       <div className="sidebar-note"><Flame size={15} /><span>Estude pouco, mas estude sempre.</span></div>
-      <div className="profile-card"><span className="profile-initial">{user?.name?.slice(0, 1).toUpperCase() || "生"}</span><div><strong>{user?.name || "Sua conta"}</strong><small>{user?.email || "Sessão de estudo"}</small></div><button aria-label="Sair" onClick={() => logout()}><LogOut size={15} /></button></div>
     </aside>}
     <main className="learning-main" key={location}>{children}</main>
     {!compact && <nav className="mobile-nav" aria-label="Navegação móvel">{menu.map(item => { const active = item.href === "/" ? location === "/" : location.startsWith(item.href); const Icon = item.icon; return <button key={item.href} className={active ? "active" : ""} onClick={() => navigate(item.href)}><Icon size={18} /><span>{item.label}</span></button>; })}</nav>}
+    {!compact && <AccountPanel />}
   </div>;
 }
 

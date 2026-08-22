@@ -82,3 +82,11 @@
 - [x] Salvar e entregar a revisão cultural do dashboard.
 - [x] Corrigir a composição intermediária do pórtico cultural para preservar o mote em tablet.
 - [x] Salvar e entregar a revisão cultural responsiva do dashboard.
+- [x] Mapear os pontos atuais de sessão e logout em desktop, mobile e leitor.
+- [x] Definir o acionador circular e o painel lateral responsivos da conta.
+- [x] Documentar fluxos de abertura, fechamento, logout e requisitos de acessibilidade.
+- [x] Apresentar o plano de conta e logout para validação antes da implementação.
+- [x] Criar o componente de conta com medalhão, drawer responsivo e confirmação de logout.
+- [x] Integrar o acionador em desktop, mobile e leitor com proteção contra overlays concorrentes.
+- [x] Cobrir a interface de conta e validar logout, foco e responsividade em todos os breakpoints.
+- [x] Salvar e entregar a implementação de conta e logout.
