@@ -3,7 +3,7 @@ import * as React from "react";
 import { LearningWord } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";
 import { ArrowRight, BrainCircuit, CircleHelp, RefreshCw, RotateCcw, Sparkles, Volume2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { reviewResponseCue, ReviewRating } from "@/lib/reviewFeedback";
 
@@ -53,6 +53,8 @@ export default function Review() {
   const [repeatedIds, setRepeatedIds] = useState<Set<string>>(() => new Set());
   const [practiceChoiceOpen, setPracticeChoiceOpen] = useState(false);
   const [responseCue, setResponseCue] = useState<string | null>(null);
+  const extraSubmissionLock = useRef(false);
+  const [extraSubmissionLocked, setExtraSubmissionLocked] = useState(false);
   const rate = trpc.learning.review.rate.useMutation();
   const rateExtra = trpc.learning.review.rateExtra.useMutation();
   const word = queue[index];
@@ -68,6 +70,8 @@ export default function Review() {
     setRepeatedIds(new Set());
     setPracticeChoiceOpen(false);
     setResponseCue(null);
+    extraSubmissionLock.current = false;
+    setExtraSubmissionLocked(false);
   };
 
   const startScheduled = () => startQueue("scheduled", (due || []) as unknown as LearningWord[]);
@@ -103,8 +107,14 @@ export default function Review() {
   };
 
   const rateAdditional = (rating: Rating) => {
-    if (!word) return;
-    rateExtra.mutate({ wordId: word.id, rating }, { onSuccess: () => { advance(rating, true); invalidateReviewModels(); }, onError: () => toast.error("Não foi possível registrar este reforço. Tente novamente.") });
+    if (!word || extraSubmissionLock.current) return;
+    extraSubmissionLock.current = true;
+    setExtraSubmissionLocked(true);
+    rateExtra.mutate({ wordId: word.id, rating }, {
+      onSuccess: () => { advance(rating, true); invalidateReviewModels(); },
+      onError: error => toast.error(error.message || "Não foi possível registrar este reforço. Tente novamente."),
+      onSettled: () => { extraSubmissionLock.current = false; setExtraSubmissionLocked(false); },
+    });
   };
 
   const reset = () => {
@@ -129,7 +139,7 @@ export default function Review() {
       <button className="rating-easy" onClick={() => advance("easy", false)}><span>Dominei hoje</span><small>sem efeito</small></button>
     </>;
     const isExtra = mode === "extra";
-    const pending = rate.isPending || rateExtra.isPending;
+    const pending = rate.isPending || rateExtra.isPending || extraSubmissionLocked;
     return <>
       <button className="rating-forgot" onClick={() => isExtra ? rateAdditional("forgot") : rateScheduled("forgot")} disabled={pending}><span>Não lembrei</span><small>volta em 1 dia</small></button>
       <button className="rating-hard" onClick={() => isExtra ? rateAdditional("hard") : rateScheduled("hard")} disabled={pending}><span>Lembrei difícil</span><small>{isExtra ? "registra reforço" : "intervalo menor"}</small></button>

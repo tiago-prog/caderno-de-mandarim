@@ -204,3 +204,6 @@
 - [x] Integrar a prática agendada adicional repetível na tela de revisão, preservando prática livre e agenda vencida.
 - [ ] Validar estatísticas, SRS, fila, erros, acessibilidade e responsividade da nova prática.
 - [ ] Publicar a prática agendada adicional e solicitar confirmação do usuário.
+- [x] Reproduzir o erro intermitente ao registrar resposta na prática agendada adicional, observado no mobile.
+- [x] Diagnosticar e corrigir a mutação rateExtra sem afetar agenda, estatísticas ou prática livre.
+- [ ] Adicionar regressão de persistência repetida e solicitar reteste da prática adicional após publicar a correção.

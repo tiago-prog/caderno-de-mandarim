@@ -128,7 +128,10 @@ describe("fluxos críticos pós-otimização", () => {
     render(<Review />);
     fireEvent.click(screen.getByRole("button", { name: /Prática agendada adicional/ }));
     fireEvent.click(screen.getByText("你"));
-    fireEvent.click(screen.getByRole("button", { name: /Lembrei fácil/ }));
+    const easy = screen.getByRole("button", { name: /Lembrei fácil/ });
+    fireEvent.click(easy);
+    fireEvent.click(easy);
+    expect(mocks.rateExtra).toHaveBeenCalledTimes(1);
     expect(mocks.rateExtra).toHaveBeenCalledWith({ wordId: "word-1", rating: "easy" }, expect.any(Object));
   });
 });
