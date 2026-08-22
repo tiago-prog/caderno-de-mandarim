@@ -75,3 +75,8 @@
 - [x] Ajustar a escala responsiva do título para reduzir seu peso visual sem perder hierarquia.
 - [x] Validar visualmente e por build o ajuste tipográfico do leitor.
 - [x] Salvar e entregar o refinamento do título do leitor.
+- [x] Analisar a entrada atual do dashboard, o logotipo e as referências visuais legadas.
+- [x] Definir a direção cultural, a mensagem de boas-vindas e os elementos de marca do dashboard.
+- [x] Redesenhar a entrada do dashboard e integrar a nova identidade sem afetar seus dados e atalhos.
+- [x] Criar ou atualizar testes e validar a nova entrada em desktop e mobile.
+- [x] Salvar e entregar a revisão cultural do dashboard.
