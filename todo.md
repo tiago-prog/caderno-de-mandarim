@@ -61,3 +61,8 @@
 - [x] Documentar os refinamentos finais priorizados e seu impacto na experiência.
 - [x] Executar validação visual pós-ajustes em Home, Palavras, Textos, Revisão e Leitor, em desktop e mobile.
 - [x] Salvar e entregar a revisão final consolidada.
+- [x] Analisar o card atual da aba Palavras em seus estados de descanso, foco, edição, exclusão e captura pendente.
+- [x] Definir e documentar os contratos de layout, acessibilidade e camadas do card de vocabulário reconstruído.
+- [x] Reconstruir o card de vocabulário e integrar ações sem conflito com overlays ou controles vizinhos.
+- [x] Criar ou atualizar testes do card de vocabulário e validar a experiência em desktop e mobile.
+- [x] Salvar e entregar a reconstrução do card da aba Palavras.
