@@ -15,10 +15,11 @@ describe("prática agendada adicional", () => {
     expect(selectExtraReviewQueue([{ ...word("hard", 4, 9), reinforcementScore: 2 }, word("new", 1, 1)], 1, () => 0.5)[0].id).toBe("hard");
   });
 
-  it("registra reforço repetido sem avançar hard/easy e reage a novo esquecimento", () => {
-    const current = word("a", 3, 4);
-    expect(extraReviewSchedule(current, "easy", true, now)).toMatchObject({ box: 3, nextReviewAt: current.nextReviewAt, advancesSchedule: false });
-    expect(extraReviewSchedule(current, "hard", true, now)).toMatchObject({ box: 3, nextReviewAt: current.nextReviewAt, advancesSchedule: false });
-    expect(extraReviewSchedule(current, "forgot", true, now)).toMatchObject({ box: 1, advancesSchedule: true, nextReviewAt: new Date("2026-08-23T12:00:00.000Z") });
+  it("altera caixas e próximas revisões em cada resposta adicional, incluindo repetição no mesmo dia", () => {
+    const current = word("a", 1, 1);
+    expect(extraReviewSchedule(current, "easy", now)).toMatchObject({ box: 4, advancesSchedule: true, nextReviewAt: new Date("2026-08-28T12:00:00.000Z") });
+    expect(extraReviewSchedule(current, "hard", now)).toMatchObject({ box: 1, advancesSchedule: true, nextReviewAt: new Date("2026-08-23T12:00:00.000Z") });
+    expect(extraReviewSchedule(current, "forgot", now)).toMatchObject({ box: 1, advancesSchedule: true, nextReviewAt: new Date("2026-08-23T12:00:00.000Z") });
+    expect(extraReviewSchedule(word("capped", 5, 180), "easy", now)).toMatchObject({ days: 180, box: 5, advancesSchedule: true, nextReviewAt: new Date("2027-02-18T12:00:00.000Z") });
   });
 });

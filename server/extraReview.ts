@@ -18,8 +18,7 @@ export function selectExtraReviewQueue<T extends ExtraReviewWord>(words: T[], li
   return [...selected, ...shuffle(remaining, random)].slice(0, limit);
 }
 
-export function extraReviewSchedule(word: ExtraReviewWord, rating: ReviewRating, reviewedToday: boolean, now = new Date()) {
-  if (reviewedToday && rating !== "forgot") return { box: word.box, nextReviewAt: word.nextReviewAt, advancesSchedule: false };
+export function extraReviewSchedule(word: ExtraReviewWord, rating: ReviewRating, now = new Date()) {
   const schedule = nextSchedule(word, rating, now);
   return { ...schedule, advancesSchedule: true };
 }

@@ -213,3 +213,6 @@
 - [x] Ampliar compativelmente o limite de sessionMode para suportar extra-reinforcement e extra-scheduled.
 - [x] Remover logs de erro que expõem falhas tRPC/SQL no coletor visual do estudante.
 - [ ] Adicionar regressão para modos longos de sessão e publicar a correção definitiva da prática adicional.
+- [x] Fazer a prática agendada adicional alterar caixas e próximas revisões em cada resposta, inclusive em repetições no mesmo dia.
+- [x] Definir limite de segurança contra avanço excessivo e cobrir a progressão de caixas da sessão adicional.
+- [x] Validar uma palavra dominada no modo Adaptativo, confirmando pinyin oculto e revelação sob demanda preservada.
