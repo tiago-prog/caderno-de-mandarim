@@ -26,4 +26,12 @@ describe("contrato do painel lateral móvel", () => {
     expect(stylesheet).toContain(".selection-sheet-grab{display:grid;place-items:center;height:28px");
     expect(stylesheet).toContain("touch-action:none");
   });
+
+  it("aplica uma linguagem de rolagem consistente à leitura e ao painel", () => {
+    expect(stylesheet).toContain(".reader-scroll,.reader-panel-scroll{overscroll-behavior:contain;scrollbar-color:rgba(200,101,74,.62) transparent;scrollbar-width:thin}");
+    expect(stylesheet).toContain(".reader-scroll::-webkit-scrollbar,.reader-panel-scroll::-webkit-scrollbar{width:12px;height:12px}");
+    expect(stylesheet).toContain("@media(hover:none) and (pointer:coarse)");
+    expect(stylesheet).toContain(".reader-panel-scroll{overflow-x:hidden;overflow-y:auto}");
+    expect(stylesheet).toContain(".selection-sheet{max-height:calc(100dvh - 12px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain");
+  });
 });

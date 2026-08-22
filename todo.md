@@ -35,3 +35,8 @@
 - [x] Implementar arrasto vertical, retorno suave e fechamento por limiar.
 - [x] Cobrir por teste as transições de gesto e validar em viewport móvel.
 - [x] Salvar e entregar a revisão do gesto móvel.
+- [x] Mapear a rolagem da leitura, do painel e das superfícies móveis.
+- [x] Aplicar barras de rolagem e feedback visual consistentes no leitor.
+- [x] Ajustar comportamento de rolagem para desktop, mobile e redução de movimento.
+- [x] Testar e validar visualmente a revisão de rolagem.
+- [x] Salvar e entregar a revisão de rolagem.
