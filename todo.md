@@ -161,7 +161,7 @@
 - [x] Medir e isolar as derivações repetidas de pinyin e de correspondência de palavras por renderização.
 - [x] Pré-computar tokens de leitura e indexar vocabulário somente nos gargalos confirmados.
 - [x] Cobrir por testes captura, tradução, pinyin ligado/desligado, teclado e leitor otimizado.
-- [ ] Validar o leitor otimizado em desktop e mobile, publicar a terceira etapa e comparar a linha de base.
+- [x] Validar o leitor otimizado em desktop e mobile, publicar a terceira etapa e comparar a linha de base.
 - [x] Instrumentar Reader em diagnóstico local para contar comparações contextuais por renderização real.
 - [x] Instrumentar ReaderDocument em diagnóstico local para contar derivações de pinyin por renderização real.
 - [x] Registrar a linha de base observada em um leitor real com texto longo antes de otimizar o leitor.
