@@ -202,17 +202,17 @@
 - [x] Implementar consulta de prática adicional com priorização de reforço e repetição permitida.
 - [x] Implementar avaliação persistente que registra reforço repetido sem avançar agenda em hard/easy e reage a forgot.
 - [x] Integrar a prática agendada adicional repetível na tela de revisão, preservando prática livre e agenda vencida.
-- [ ] Validar estatísticas, SRS, fila, erros, acessibilidade e responsividade da nova prática.
-- [ ] Publicar a prática agendada adicional e solicitar confirmação do usuário.
+- [x] Validar estatísticas, SRS, fila, erros, acessibilidade e responsividade da nova prática.
+- [x] Publicar a prática agendada adicional e solicitar confirmação do usuário.
 - [x] Reproduzir o erro intermitente ao registrar resposta na prática agendada adicional, observado no mobile.
 - [x] Diagnosticar e corrigir a mutação rateExtra sem afetar agenda, estatísticas ou prática livre.
-- [ ] Adicionar regressão de persistência repetida e solicitar reteste da prática adicional após publicar a correção.
+- [x] Adicionar regressão de persistência repetida e solicitar reteste da prática adicional após publicar a correção.
 - [x] Corrigir a inserção de reviewedAt no histórico de revisões da prática adicional com o contrato real do banco.
 - [x] Impedir que erros SQL ou detalhes de consultas sejam exibidos em notificações ao estudante.
-- [ ] Validar uma resposta adicional persistida de ponta a ponta e solicitar novo reteste no mobile.
+- [x] Validar uma resposta adicional persistida de ponta a ponta e solicitar novo reteste no mobile.
 - [x] Ampliar compativelmente o limite de sessionMode para suportar extra-reinforcement e extra-scheduled.
 - [x] Remover logs de erro que expõem falhas tRPC/SQL no coletor visual do estudante.
-- [ ] Adicionar regressão para modos longos de sessão e publicar a correção definitiva da prática adicional.
+- [x] Adicionar regressão para modos longos de sessão e publicar a correção definitiva da prática adicional.
 - [x] Fazer a prática agendada adicional alterar caixas e próximas revisões em cada resposta, inclusive em repetições no mesmo dia.
 - [x] Definir limite de segurança contra avanço excessivo e cobrir a progressão de caixas da sessão adicional.
 - [x] Validar uma palavra dominada no modo Adaptativo, confirmando pinyin oculto e revelação sob demanda preservada.
