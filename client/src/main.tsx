@@ -6,9 +6,19 @@ import { createRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
+import { recordTrpcTiming, trpcPathFromRequest, createTrpcTiming } from "./lib/clientPerformance";
 import "./index.css";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      gcTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 const redirectToLoginIfUnauthorized = (error: unknown) => {
   if (!(error instanceof TRPCClientError)) return;
@@ -63,10 +73,21 @@ const trpcClient = trpc.createClient({
         return {};
       },
       fetch(input, init) {
+        const startedAt = performance.now();
+        const path = trpcPathFromRequest(input);
         return globalThis.fetch(input, {
           ...(init ?? {}),
           credentials: "include",
-        });
+        }).then(
+          response => {
+            recordTrpcTiming(createTrpcTiming(path, startedAt, response.status, response.headers.get("content-length")));
+            return response;
+          },
+          error => {
+            recordTrpcTiming(createTrpcTiming(path, startedAt, 0, null));
+            throw error;
+          },
+        );
       },
     }),
   ],

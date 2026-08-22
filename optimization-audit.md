@@ -115,3 +115,16 @@ Não é recomendado agora alterar o esquema do banco, criar índices novos, remo
 Toda etapa deve executar `pnpm check`, `pnpm test` e `pnpm build`. Além disso, serão comparados os tamanhos gzip do JavaScript e CSS antes/depois, as requisições autenticadas em cache frio e quente e os fluxos móveis previamente validados: abrir os dois formulários com teclado, capturar palavra, concluir leitura, avaliar flashcard e encerrar sessão.
 
 Uma etapa será revertida se aumentar a transferência inicial, introduzir repetição de requisições, atrasar a navegação ou alterar o resultado funcional de uma mutação. A aprovação para a primeira implementação deve ser explícita, pois a solicitação atual se limita à análise e preparação.
+
+## Resultado da primeira etapa aprovada
+
+Foram implementadas três mudanças de baixo risco: telemetria local e sem conteúdo das chamadas tRPC, política explícita de cache e carregamento preguiçoso de Textos, Palavras, Revisão e Leitor. As rotas mantêm fallback com status acessível durante o carregamento.
+
+| Medida do JavaScript inicial | Antes | Depois | Variação |
+|---|---:|---:|---:|
+| Bruto | 1.133.765 B | 1.019.410 B | -114.355 B (-10,08%) |
+| Gzip | 360.926 B | 346.162 B | -14.764 B (-4,09%) |
+
+O código removido do carregamento inicial passa a ser solicitado somente com a rota correspondente: Reader (8.803 B gzip), Review (4.000 B), Words (3.324 B) e Texts (2.992 B). O JavaScript total do produto não é a métrica primária desta etapa, pois parte do código foi deslocada para navegação posterior; a redução confirmada é no custo do dashboard inicial.
+
+Os testes de tipos, a suíte completa (**75 testes**) e o build concluíram com sucesso após a mudança. A cobertura pós-otimização agora carrega os módulos lazy de Reader, Review, Texts e Words e exercita em interação os cadastros de palavra/texto, a avaliação agendada, a captura e a conclusão de leitura com a camada tRPC mockada. A telemetria passa a registrar apenas caminho tRPC, duração, status e `content-length` quando disponível; nenhum parâmetro de consulta ou conteúdo de estudo é incluído. A aferição de timings percebidos continua dependente de uma sessão autenticada de uso real.

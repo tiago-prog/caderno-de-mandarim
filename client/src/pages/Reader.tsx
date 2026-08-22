@@ -5,6 +5,7 @@ import { ReaderContextPanel } from "@/components/reader/ReaderContextPanel";
 import { ReaderDocument } from "@/components/reader/ReaderDocument";
 import { ReaderViewportLayers } from "@/components/reader/ReaderViewportLayers";
 import { AccountPanel } from "@/components/AccountPanel";
+import * as React from "react";
 import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab, SelectionRange } from "@/components/reader/readerMachine";
 import { useIsMobile } from "@/hooks/useMobile";
 import { boxLabel, isCjk, LearningText, LearningWord, PendingCapture, sentenceSplit } from "@/lib/learning";

@@ -1,0 +1,70 @@
+// @vitest-environment jsdom
+
+import React from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  capture: vi.fn(),
+  completion: vi.fn(),
+  touch: vi.fn(),
+  invalidate: vi.fn(),
+}));
+
+vi.mock("@/components/LearningShell", () => ({ LearningShell: ({ children }: { children: React.ReactNode }) => <div>{children}</div>, BackToLibrary: () => <span>Textos</span> }));
+vi.mock("@/components/AccountPanel", () => ({ AccountPanel: () => <span>Conta</span> }));
+vi.mock("@/components/reader/ReaderContextPanel", () => ({ ReaderContextPanel: () => <aside>Painel</aside> }));
+vi.mock("@/components/reader/ReaderDocument", () => ({
+  ReaderDocument: ({ onCharacterSelect, onCompletionToggle }: { onCharacterSelect: (line: number, index: number, char: string) => void; onCompletionToggle: () => void }) => <main><button onClick={() => onCharacterSelect(0, 0, "你")}>Selecionar hanzi</button><button onClick={onCompletionToggle}>Concluir teste</button></main>,
+}));
+vi.mock("@/components/reader/ReaderViewportLayers", () => ({
+  ReaderViewportLayers: ({ selection }: { selection: React.ReactNode }) => <div>{selection}</div>,
+}));
+vi.mock("@/components/ui/dialog", () => ({
+  Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  DialogContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  DialogDescription: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
+  DialogTitle: ({ children }: { children: React.ReactNode }) => <h2>{children}</h2>,
+}));
+vi.mock("@/hooks/useMobile", () => ({ useIsMobile: () => false }));
+vi.mock("@/lib/trpc", () => ({
+  trpc: {
+    useUtils: () => ({ learning: { bootstrap: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate } } }),
+    learning: {
+      bootstrap: { useQuery: () => ({ isLoading: false, data: { texts: [{ id: "text-1", title: "Teste", original: "你。", pinyin: "nǐ", translation: "Você.", translationSegments: ["Você."], tags: [], readingStatus: "in-progress", completedAt: null }], words: [], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) },
+      text: {
+        touch: { useMutation: () => ({ mutate: mocks.touch }) },
+        setCompletion: { useMutation: () => ({ mutate: mocks.completion, isPending: false }) },
+      },
+      pending: { create: { useMutation: () => ({ mutate: mocks.capture, isPending: false }) } },
+      word: { create: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) } },
+      preferences: { useMutation: () => ({ mutate: vi.fn() }) },
+    },
+  },
+}));
+vi.mock("wouter", () => ({ useRoute: () => [true, { id: "text-1" }], useLocation: () => ["/reader/text-1", vi.fn()] }));
+vi.mock("pinyin-pro", () => ({ pinyin: () => "nǐ" }));
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
+
+describe("leitor após otimização de rotas", () => {
+  afterEach(() => {
+    cleanup();
+    mocks.capture.mockReset();
+    mocks.completion.mockReset();
+    mocks.touch.mockReset();
+  });
+
+  it("carrega o leitor sob demanda e mantém captura e conclusão funcionais", async () => {
+    const { default: Reader } = await import("../pages/Reader");
+    render(<Reader />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Capturar/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Selecionar hanzi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Selecionar hanzi" }));
+    fireEvent.click(screen.getByRole("button", { name: /Marcar/ }));
+    expect(mocks.capture).toHaveBeenCalledWith(expect.objectContaining({ hanzi: "你", textId: "text-1" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Concluir teste" }));
+    expect(mocks.completion).toHaveBeenCalledWith({ id: "text-1", completed: true });
+  });
+});

@@ -1,4 +1,5 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
+import * as React from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatDate, LearningText, parseTags, sentenceSplit, textPreview } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";

@@ -1,4 +1,5 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
+import * as React from "react";
 import { LearningWord } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";
 import { ArrowRight, BrainCircuit, Check, CircleHelp, Headphones, RefreshCw, RotateCcw, Sparkles, Volume2 } from "lucide-react";

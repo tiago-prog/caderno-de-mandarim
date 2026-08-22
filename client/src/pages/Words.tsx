@@ -1,3 +1,4 @@
+import * as React from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { LearningShell, PageHeader } from "@/components/LearningShell";
 import { VocabularyCard } from "@/components/VocabularyCard";
