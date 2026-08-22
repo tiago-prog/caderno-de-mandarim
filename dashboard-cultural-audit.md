@@ -34,3 +34,5 @@ Visualmente, o pórtico combinará papel marfim, tinta azul-escura, coral de sel
 O dashboard agora abre como um pórtico de estudo. Em desktop, o selo `生词`, o nome `生词本`, a inscrição `词语札记` e o mote formam uma assinatura visual anterior aos dados do dia. A caixa **今日功课 · HOJE** mantém a decisão prática do dashboard legado: levar a pessoa para revisão, continuidade de leitura ou início da biblioteca de acordo com o estado real do caderno.
 
 Em mobile, o selo e o mote permanecem acima da ação diária, compensando a ausência da barra lateral. A composição em uma coluna não esconde o CTA, a revisão de hoje, a constância ou a leitura em foco.
+
+No intervalo de tablet, entre 721 px e 960 px, o pórtico também passa a uma coluna. Essa regra evita que a largura reduzida pela sidebar force o mote chinês a quebrar verticalmente e mantém o selo, a máxima e a ação diária em leitura natural.

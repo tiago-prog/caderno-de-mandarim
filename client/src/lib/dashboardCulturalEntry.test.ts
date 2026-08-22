@@ -22,5 +22,6 @@ describe("entrada cultural do dashboard", () => {
     expect(styles).toContain(".dashboard-preamble");
     expect(styles).toContain("@media(max-width:720px){.dashboard-page");
     expect(styles).toContain(".dashboard-preamble{grid-template-columns:1fr");
+    expect(styles).toContain("@media(min-width:721px) and (max-width:960px){.dashboard-preamble{grid-template-columns:1fr");
   });
 });

@@ -80,3 +80,5 @@
 - [x] Redesenhar a entrada do dashboard e integrar a nova identidade sem afetar seus dados e atalhos.
 - [x] Criar ou atualizar testes e validar a nova entrada em desktop e mobile.
 - [x] Salvar e entregar a revisão cultural do dashboard.
+- [x] Corrigir a composição intermediária do pórtico cultural para preservar o mote em tablet.
+- [x] Salvar e entregar a revisão cultural responsiva do dashboard.
