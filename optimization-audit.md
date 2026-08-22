@@ -116,6 +116,20 @@ Toda etapa deve executar `pnpm check`, `pnpm test` e `pnpm build`. Além disso, 
 
 Uma etapa será revertida se aumentar a transferência inicial, introduzir repetição de requisições, atrasar a navegação ou alterar o resultado funcional de uma mutação. A aprovação para a primeira implementação deve ser explícita, pois a solicitação atual se limita à análise e preparação.
 
+## Contrato de compatibilidade da segunda etapa
+
+A segunda etapa preserva `learning.bootstrap` durante toda a migração para assegurar reversão imediata. Os novos modelos de leitura são estritamente aditivos e cada tela passa a consultar somente seu contrato: `dashboard`, `texts.list`, `words.list`, `reader.byId` e `review.summary`. As mutações, seus formatos de retorno e as regras de SRS não serão alterados.
+
+| Tela | Contrato novo | Não recebe mais |
+|---|---|---|
+| Início | resumo, palavras recentes e texto em foco | biblioteca completa de textos e pendências |
+| Textos | textos do usuário | palavras, pendências e preferências |
+| Palavras | palavras e pendências | textos, preferências e estatísticas gerais |
+| Leitor | texto solicitado, vocabulário contextual, pendências e preferências | textos não abertos e palavras fora do contexto |
+| Revisão | palavras para treino livre e resumo de agenda | textos, pendências e preferências |
+
+Cada mutação atualizará primeiro a leitura diretamente afetada; invalidações de outros modelos só ocorrerão quando sua projeção também mudar. Enquanto houver qualquer ambiguidade de cache, `bootstrap` continuará disponível como rota de retorno.
+
 ## Resultado da primeira etapa aprovada
 
 Foram implementadas três mudanças de baixo risco: telemetria local e sem conteúdo das chamadas tRPC, política explícita de cache e carregamento preguiçoso de Textos, Palavras, Revisão e Leitor. As rotas mantêm fallback com status acessível durante o carregamento.
@@ -128,3 +142,16 @@ Foram implementadas três mudanças de baixo risco: telemetria local e sem conte
 O código removido do carregamento inicial passa a ser solicitado somente com a rota correspondente: Reader (8.803 B gzip), Review (4.000 B), Words (3.324 B) e Texts (2.992 B). O JavaScript total do produto não é a métrica primária desta etapa, pois parte do código foi deslocada para navegação posterior; a redução confirmada é no custo do dashboard inicial.
 
 Os testes de tipos, a suíte completa (**75 testes**) e o build concluíram com sucesso após a mudança. A cobertura pós-otimização agora carrega os módulos lazy de Reader, Review, Texts e Words e exercita em interação os cadastros de palavra/texto, a avaliação agendada, a captura e a conclusão de leitura com a camada tRPC mockada. A telemetria passa a registrar apenas caminho tRPC, duração, status e `content-length` quando disponível; nenhum parâmetro de consulta ou conteúdo de estudo é incluído. A aferição de timings percebidos continua dependente de uma sessão autenticada de uso real.
+
+## Resultado da segunda etapa aprovada
+
+Foram adicionados modelos de leitura específicos para dashboard, Textos, Palavras, Revisão e Leitor. `learning.bootstrap` foi preservado como contrato de compatibilidade, mas as telas migradas não o consultam mais. O Leitor agora recebe apenas o texto aberto e vocabulário que ocorre nele; dashboard e listas deixam de receber coleções sem relação com a tela atual. As mutações passaram a invalidar somente as projeções afetadas, e a captura otimista atualiza o cache do leitor em foco.
+
+| Evidência | Resultado |
+|---|---|
+| Contratos tRPC | Dashboard, listas, revisão e leitor cobertos por procedures independentes e testes de mapeamento. |
+| Estados de interface | Loading, erro e retry exercitados em renderização para as cinco telas migradas. |
+| Cache | Não restaram invalidações de `bootstrap` nas telas migradas; a captura mantém reversão no contexto do leitor atual. |
+| Regressão técnica | `pnpm check`, build e **85 testes** concluídos com sucesso. |
+
+Esta etapa otimiza transferência de dados por rota, não o bundle JavaScript inicial. A tentativa de medir agregados diretamente no banco não retornou colunas confiáveis devido a um aviso da ferramenta de consulta; portanto, nenhuma redução percentual de payload foi declarada. A telemetria já adicionada deve fornecer os bytes e tempos reais em uma sessão autenticada antes de qualquer mudança adicional de banco ou de renderização do leitor.

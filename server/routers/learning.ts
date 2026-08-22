@@ -28,6 +28,75 @@ async function seedIfEmpty(userId: number) { const db = await getDb(); if (!db) 
 
 export const learningRouter = router({
   bootstrap: protectedProcedure.query(async ({ ctx }) => { await seedIfEmpty(ctx.user.id); const db = await getDb(); if (!db) throw new Error("Banco indisponível"); const [wordRows, textRows, pendingRows, userRows] = await Promise.all([db.select().from(words).where(eq(words.userId, ctx.user.id)).orderBy(desc(words.updatedAt)), db.select().from(texts).where(eq(texts.userId, ctx.user.id)).orderBy(desc(texts.updatedAt)), db.select().from(pendingCaptures).where(eq(pendingCaptures.userId, ctx.user.id)).orderBy(desc(pendingCaptures.createdAt)), db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1)]); const normalizedTexts = await Promise.all(textRows.map(async text => { const translationSegments = decodeSegments(text.translationSegments, text.original, text.translation); if (!text.translationSegments && translationSegments.length) await db.update(texts).set({ translationSegments: JSON.stringify(translationSegments) }).where(eq(texts.id, text.id)); return { ...text, tags: decodeTags(text.tags), translationSegments }; })); const now = new Date(); const due = wordRows.filter(word => word.nextReviewAt <= now); const distribution = [1, 2, 3, 4, 5].map(box => wordRows.filter(word => word.box === box).length); return { words: wordRows.map(word => ({ ...word, tags: decodeTags(word.tags) })), texts: normalizedTexts, pending: pendingRows, stats: { due: due.length, totalWords: wordRows.length, totalTexts: textRows.length, distribution, totalReviews: userRows[0]?.totalReviews ?? 0, reviewsToday: userRows[0]?.reviewsToday ?? 0, reviewsThisWeek: userRows[0]?.reviewsThisWeek ?? 0, streakCount: userRows[0]?.streakCount ?? 0 }, preferences: { pinyinVisible: (userRows[0]?.pinyinVisible ?? 1) === 1, hanziSize: userRows[0]?.hanziSize ?? 30, pinyinSize: userRows[0]?.pinyinSize ?? 13 } }; }),
+  read: router({
+    dashboard: protectedProcedure.query(async ({ ctx }) => {
+      await seedIfEmpty(ctx.user.id);
+      const db = await getDb();
+      if (!db) throw new Error("Banco indisponível");
+      const now = new Date();
+      const [recentRows, activeRows, fallbackRows, accountRows, dueRows, wordCountRows, textCountRows, distributionRows] = await Promise.all([
+        db.select().from(words).where(eq(words.userId, ctx.user.id)).orderBy(desc(words.updatedAt)).limit(4),
+        db.select().from(texts).where(and(eq(texts.userId, ctx.user.id), eq(texts.readingStatus, "in-progress"))).orderBy(desc(texts.lastOpenedAt), desc(texts.updatedAt)).limit(1),
+        db.select().from(texts).where(eq(texts.userId, ctx.user.id)).orderBy(desc(texts.updatedAt)).limit(1),
+        db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1),
+        db.select({ value: sql<number>`count(*)` }).from(words).where(and(eq(words.userId, ctx.user.id), lte(words.nextReviewAt, now))),
+        db.select({ value: sql<number>`count(*)` }).from(words).where(eq(words.userId, ctx.user.id)),
+        db.select({ value: sql<number>`count(*)` }).from(texts).where(eq(texts.userId, ctx.user.id)),
+        db.select({ box: words.box, value: sql<number>`count(*)` }).from(words).where(eq(words.userId, ctx.user.id)).groupBy(words.box),
+      ]);
+      const current = activeRows[0] ?? fallbackRows[0] ?? null;
+      const distribution = [1, 2, 3, 4, 5].map(box => Number(distributionRows.find(item => item.box === box)?.value ?? 0));
+      return {
+        recent: recentRows.map(publicWord),
+        currentText: current ? { ...current, tags: decodeTags(current.tags), translationSegments: decodeSegments(current.translationSegments, current.original, current.translation) } : null,
+        stats: { due: Number(dueRows[0]?.value ?? 0), totalWords: Number(wordCountRows[0]?.value ?? 0), totalTexts: Number(textCountRows[0]?.value ?? 0), distribution, totalReviews: accountRows[0]?.totalReviews ?? 0, reviewsToday: accountRows[0]?.reviewsToday ?? 0, reviewsThisWeek: accountRows[0]?.reviewsThisWeek ?? 0, streakCount: accountRows[0]?.streakCount ?? 0 },
+      };
+    }),
+    texts: protectedProcedure.query(async ({ ctx }) => {
+      await seedIfEmpty(ctx.user.id);
+      const db = await getDb();
+      if (!db) throw new Error("Banco indisponível");
+      const rows = await db.select().from(texts).where(eq(texts.userId, ctx.user.id)).orderBy(desc(texts.updatedAt));
+      return { texts: rows.map(text => ({ ...text, tags: decodeTags(text.tags), translationSegments: decodeSegments(text.translationSegments, text.original, text.translation) })) };
+    }),
+    words: protectedProcedure.query(async ({ ctx }) => {
+      await seedIfEmpty(ctx.user.id);
+      const db = await getDb();
+      if (!db) throw new Error("Banco indisponível");
+      const [wordRows, pendingRows] = await Promise.all([
+        db.select().from(words).where(eq(words.userId, ctx.user.id)).orderBy(desc(words.updatedAt)),
+        db.select().from(pendingCaptures).where(eq(pendingCaptures.userId, ctx.user.id)).orderBy(desc(pendingCaptures.createdAt)),
+      ]);
+      return { words: wordRows.map(publicWord), pending: pendingRows };
+    }),
+    reader: protectedProcedure.input(z.object({ id: z.string().min(1) })).query(async ({ ctx, input }) => {
+      await seedIfEmpty(ctx.user.id);
+      const db = await getDb();
+      if (!db) throw new Error("Banco indisponível");
+      const [textRows, wordRows, pendingRows, accountRows] = await Promise.all([
+        db.select().from(texts).where(and(eq(texts.id, input.id), eq(texts.userId, ctx.user.id))).limit(1),
+        db.select().from(words).where(eq(words.userId, ctx.user.id)),
+        db.select().from(pendingCaptures).where(eq(pendingCaptures.userId, ctx.user.id)).orderBy(desc(pendingCaptures.createdAt)),
+        db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1),
+      ]);
+      const current = textRows[0] ?? null;
+      const text = current ? { ...current, tags: decodeTags(current.tags), translationSegments: decodeSegments(current.translationSegments, current.original, current.translation) } : null;
+      const contextualWords = text ? wordRows.filter(word => text.original.includes(word.hanzi)).map(publicWord) : [];
+      return { text, words: contextualWords, pending: pendingRows, preferences: { pinyinVisible: (accountRows[0]?.pinyinVisible ?? 1) === 1, hanziSize: accountRows[0]?.hanziSize ?? 30, pinyinSize: accountRows[0]?.pinyinSize ?? 13 } };
+    }),
+    review: protectedProcedure.query(async ({ ctx }) => {
+      await seedIfEmpty(ctx.user.id);
+      const db = await getDb();
+      if (!db) throw new Error("Banco indisponível");
+      const now = new Date();
+      const [wordRows, accountRows, dueRows] = await Promise.all([
+        db.select().from(words).where(eq(words.userId, ctx.user.id)).orderBy(desc(words.updatedAt)),
+        db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1),
+        db.select({ value: sql<number>`count(*)` }).from(words).where(and(eq(words.userId, ctx.user.id), lte(words.nextReviewAt, now))),
+      ]);
+      return { words: wordRows.map(publicWord), stats: { due: Number(dueRows[0]?.value ?? 0), streakCount: accountRows[0]?.streakCount ?? 0, totalReviews: accountRows[0]?.totalReviews ?? 0 } };
+    }),
+  }),
   word: router({
     create: protectedProcedure.input(wordInput).mutation(async ({ ctx, input }) => { const db = await getDb(); if (!db) throw new Error("Banco indisponível"); const [existing] = await db.select().from(words).where(and(eq(words.userId, ctx.user.id), eq(words.hanzi, input.hanzi))).limit(1); if (existing) { await db.delete(pendingCaptures).where(and(eq(pendingCaptures.userId, ctx.user.id), eq(pendingCaptures.hanzi, input.hanzi))); return { status: "existing" as const, word: publicWord(existing) }; } const now = new Date(); const record = { id: nanoid(), userId: ctx.user.id, ...input, tags: JSON.stringify(input.tags), box: input.box ?? 1, nextReviewAt: now, createdAt: now, updatedAt: now }; try { await db.transaction(async tx => { await tx.insert(words).values(record); await tx.delete(pendingCaptures).where(and(eq(pendingCaptures.userId, ctx.user.id), eq(pendingCaptures.hanzi, input.hanzi))); }); return { status: "created" as const, word: { ...record, tags: input.tags } }; } catch (error) { if (!isDuplicateEntry(error)) throw error; const [winner] = await db.select().from(words).where(and(eq(words.userId, ctx.user.id), eq(words.hanzi, input.hanzi))).limit(1); if (!winner) throw error; await db.delete(pendingCaptures).where(and(eq(pendingCaptures.userId, ctx.user.id), eq(pendingCaptures.hanzi, input.hanzi))); return { status: "existing" as const, word: publicWord(winner) }; } }),
     update: protectedProcedure.input(wordInput.extend({ id: z.string().min(1) })).mutation(async ({ ctx, input }) => { const db = await getDb(); if (!db) throw new Error("Banco indisponível"); const { id, tags, ...changes } = input; const [existing] = await db.select().from(words).where(and(eq(words.userId, ctx.user.id), eq(words.hanzi, changes.hanzi), ne(words.id, id))).limit(1); if (existing) return { status: "existing" as const, word: publicWord(existing) }; await db.transaction(async tx => { await tx.update(words).set({ ...changes, tags: JSON.stringify(tags) }).where(and(eq(words.id, id), eq(words.userId, ctx.user.id))); await tx.delete(pendingCaptures).where(and(eq(pendingCaptures.userId, ctx.user.id), eq(pendingCaptures.hanzi, changes.hanzi))); }); return { status: "updated" as const, word: { id, ...changes, tags } }; }),

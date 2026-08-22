@@ -13,6 +13,14 @@ export type LearningText = {
 
 export type PendingCapture = { id: string; userId: number; hanzi: string; pinyin: string; example: string; textId: string | null; textTitle: string; createdAt: Date };
 
+export type LearningPreferences = { pinyinVisible: boolean; hanziSize: number; pinyinSize: number };
+export type LearningStats = { due: number; totalWords: number; totalTexts: number; distribution: number[]; totalReviews: number; reviewsToday: number; reviewsThisWeek: number; streakCount: number };
+export type DashboardReadModel = { recent: LearningWord[]; currentText: LearningText | null; stats: LearningStats };
+export type WordsReadModel = { words: LearningWord[]; pending: PendingCapture[] };
+export type TextsReadModel = { texts: LearningText[] };
+export type ReaderReadModel = { text: LearningText | null; words: LearningWord[]; pending: PendingCapture[]; preferences: LearningPreferences };
+export type ReviewReadModel = { words: LearningWord[]; stats: Pick<LearningStats, "due" | "streakCount" | "totalReviews"> };
+
 export const isCjk = (value: string) => /[\u3400-\u9fff]/.test(value);
 export const parseTags = (value: string) => value.split(",").map(tag => tag.trim()).filter(Boolean);
 export const formatDate = (value: Date | null | undefined) => value ? new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(new Date(value)) : "—";

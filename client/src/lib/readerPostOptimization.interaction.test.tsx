@@ -29,9 +29,9 @@ vi.mock("@/components/ui/dialog", () => ({
 vi.mock("@/hooks/useMobile", () => ({ useIsMobile: () => false }));
 vi.mock("@/lib/trpc", () => ({
   trpc: {
-    useUtils: () => ({ learning: { bootstrap: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate } } }),
+    useUtils: () => ({ learning: { bootstrap: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate }, read: { reader: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate } } } }),
     learning: {
-      bootstrap: { useQuery: () => ({ isLoading: false, data: { texts: [{ id: "text-1", title: "Teste", original: "你。", pinyin: "nǐ", translation: "Você.", translationSegments: ["Você."], tags: [], readingStatus: "in-progress", completedAt: null }], words: [], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) },
+      read: { reader: { useQuery: () => ({ isLoading: false, data: { text: { id: "text-1", title: "Teste", original: "你。", pinyin: "nǐ", translation: "Você.", translationSegments: ["Você."], tags: [], readingStatus: "in-progress", completedAt: null }, words: [], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) } },
       text: {
         touch: { useMutation: () => ({ mutate: mocks.touch }) },
         setCompletion: { useMutation: () => ({ mutate: mocks.completion, isPending: false }) },

@@ -146,3 +146,13 @@
 - [x] Adicionar cobertura de regressão para o carregamento lazy das rotas e os fluxos críticos após a otimização.
 - [x] Validar no host publicado login, leitura, captura, cadastro de palavra/texto e revisão após a otimização.
 - [x] Confirmar que o host de produção serve a versão otimizada publicada, incluindo cache explícito e rotas lazy.
+- [x] Definir contratos compatíveis de leitura para dashboard, listas e leitor sem remover o bootstrap existente.
+- [x] Implementar queries tRPC menores para dashboard, Textos, Palavras e leitor individual.
+- [x] Migrar cada tela para sua query específica com estados de carregamento e erro preservados.
+- [x] Substituir invalidações globais prioritárias por atualizações de cache dirigidas e reversíveis.
+- [x] Cobrir os novos contratos de leitura e de cache dirigido com testes de regressão.
+- [ ] Medir payload e duração por rota em sessão autenticada usando a telemetria sem conteúdo adicionada.
+- [ ] Publicar a segunda etapa de otimização e validar em desktop e mobile os fluxos migrados.
+- [x] Padronizar estados de carregamento e erro em Home, Textos, Palavras, Revisão e Leitor para as novas queries.
+- [x] Cobrir em regressão os estados de carregamento e erro dos modelos de leitura migrados.
+- [x] Executar testes comportamentais de loading, erro e retry para Home, Textos, Palavras, Revisão e Leitor.

@@ -36,9 +36,13 @@ vi.mock("@/components/ui/dialog", () => ({
 }));
 vi.mock("@/lib/trpc", () => ({
   trpc: {
-    useUtils: () => ({ learning: { bootstrap: { invalidate: mocks.invalidate }, review: { due: { invalidate: mocks.invalidate } } } }),
+    useUtils: () => ({ learning: { bootstrap: { invalidate: mocks.invalidate }, read: { words: { invalidate: mocks.invalidate }, texts: { invalidate: mocks.invalidate }, review: { invalidate: mocks.invalidate } }, review: { due: { invalidate: mocks.invalidate } } } }),
     learning: {
-      bootstrap: { useQuery: () => ({ data: mocks.data, isLoading: false }) },
+      read: {
+        words: { useQuery: () => ({ data: { words: mocks.data.words, pending: mocks.data.pending }, isLoading: false }) },
+        texts: { useQuery: () => ({ data: { texts: mocks.data.texts }, isLoading: false }) },
+        review: { useQuery: () => ({ data: { words: mocks.data.words, stats: mocks.data.stats }, isLoading: false }) },
+      },
       word: {
         create: { useMutation: () => ({ mutate: mocks.wordCreate, isPending: false }) },
         update: { useMutation: () => ({ mutate: mocks.wordUpdate, isPending: false }) },

@@ -7,14 +7,14 @@ const readerSource = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pa
 describe("confirmação imediata de captura", () => {
   it("atualiza a pendência no cache e fecha a seleção antes do retorno da rede", () => {
     expect(readerSource).toContain("onMutate: input =>");
-    expect(readerSource).toContain("utils.learning.bootstrap.setData(undefined, current => current ? { ...current, pending: [optimisticPending, ...current.pending] } : current)");
+    expect(readerSource).toContain("utils.learning.read.reader.setData({ id }, current => current ? { ...current, pending: [optimisticPending, ...current.pending] } : current)");
     expect(readerSource).toContain('dispatch({ type: "clear-selection" })');
     expect(readerSource).toContain('toast.success("Captura adicionada às pendências")');
   });
 
   it("restaura cache e seleção quando a persistência falha", () => {
     expect(readerSource).toContain("onError: (_error, _input, context)");
-    expect(readerSource).toContain("utils.learning.bootstrap.setData(undefined, context?.snapshot)");
+    expect(readerSource).toContain("utils.learning.read.reader.setData({ id }, context?.snapshot)");
     expect(readerSource).toContain('dispatch({ type: "restore-selection", range })');
   });
 

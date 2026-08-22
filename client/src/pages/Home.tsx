@@ -1,4 +1,5 @@
-import { LearningShell } from "@/components/LearningShell";
+import { LearningShell, PageHeader } from "@/components/LearningShell";
+import * as React from "react";
 import { boxLabel, formatDate, LearningText, LearningWord, textPreview, wordStatus } from "@/lib/learning";
 import { trpc } from "@/lib/trpc";
 import { ArrowRight, BookOpenText, Flame, Layers3, Sparkles, Tags } from "lucide-react";
@@ -6,14 +7,18 @@ import { useLocation } from "wouter";
 
 export default function Home() {
   const [, navigate] = useLocation();
-  const { data, isLoading } = trpc.learning.bootstrap.useQuery();
+  const { data, isLoading, isError, refetch } = trpc.learning.read.dashboard.useQuery();
 
-  if (isLoading || !data) {
+  if (isLoading) {
     return <LearningShell><div className="page-loading"><span className="brand-seal">生</span><p>Preparando o seu caderno…</p></div></LearningShell>;
   }
 
-  const recent = data.words.slice(0, 4) as LearningWord[];
-  const currentText = (data.texts.find(text => text.readingStatus === "in-progress") || data.texts[0]) as LearningText | undefined;
+  if (isError || !data) {
+    return <LearningShell><div className="page-loading"><span className="brand-seal">生</span><p>Não foi possível carregar o seu caderno.</p><button className="button-quiet" onClick={() => refetch()}>Tentar novamente</button></div></LearningShell>;
+  }
+
+  const recent = data.recent as LearningWord[];
+  const currentText = data.currentText as LearningText | null;
   const due = data.stats.due;
   const dailyTitle = due ? `${due} ${due === 1 ? "palavra pede revisão" : "palavras pedem revisão"}` : currentText ? "A leitura continua aberta" : "O caderno aguarda o primeiro texto";
   const dailyCopy = due ? "Uma sessão breve mantém as palavras em movimento." : currentText ? "Retome o texto em foco e registre o próximo encontro." : "Comece por uma leitura em chinês e deixe o caderno crescer.";
