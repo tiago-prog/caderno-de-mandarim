@@ -133,3 +133,8 @@
 - [x] Validar o formulário de Palavras em dispositivo móvel real com teclado virtual aberto.
 - [x] Reenviar o link da versão publicada e registrar a validação visual dos toasts no host.
 - [x] Validar explicitamente os toasts em desktop no host publicado, incluindo posição e prioridade sobre drawers e diálogos.
+- [x] Definir métricas de desempenho, cenários de uso e limites de risco para a otimização.
+- [x] Auditar bundle do cliente, renderizações, cache tRPC, rotas e consultas do banco.
+- [x] Medir gargalos reproduzíveis e priorizar otimizações por impacto, esforço e risco de regressão.
+- [x] Documentar o plano de otimização com métricas de sucesso e estratégia de validação.
+- [ ] Apresentar a análise e obter aprovação antes de alterar o comportamento ou a arquitetura do sistema.

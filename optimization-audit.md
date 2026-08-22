@@ -1,0 +1,117 @@
+# Auditoria e preparação para otimização
+
+> **Estado:** análise e preparação. Nenhuma alteração de comportamento, dados ou arquitetura de produção foi aplicada neste documento.
+
+## Objetivo e limites
+
+Esta auditoria prepara uma otimização incremental do **生词本**, mantendo a experiência validada de leitura, captura, SRS, logout, diálogos portalizados e notificações. A prioridade é reduzir trabalho e transferência desnecessários, sem antecipar mudanças que dependam de métricas ainda não observadas em sessão autenticada.
+
+| Área | Pergunta de desempenho | Critério de decisão |
+|---|---|---|
+| Entrega inicial | Quanto código e estilo chegam antes de o usuário abrir uma rota? | Separar somente rotas ou dependências que não sejam necessárias à primeira tela. |
+| Dados | O cliente recebe mais conteúdo do que a tela atual usa? | Criar modelos de leitura menores antes de alterar entidades ou regras de SRS. |
+| Cache | Uma mutação invalida mais dados do que o fluxo exige? | Preferir atualização local ou invalidação dirigida quando houver regressão mensurável. |
+| Leitor | Seleção, captura ou preferência recalcula conteúdo por caractere? | Memorizar apenas derivações que apareçam no perfil de renderização. |
+| Banco | Consultas por usuário preservam índices compostos adequados? | Manter os índices existentes e acrescentar novos somente após `EXPLAIN` com volume representativo. |
+
+## Linha de base de entrega
+
+O build de produção atual produz um único artefato principal de JavaScript e um único de CSS. Os valores abaixo foram medidos localmente após o build da versão validada.
+
+| Artefato | Tamanho bruto | Tamanho gzip | Observação |
+|---|---:|---:|---|
+| JavaScript principal | 1.133.765 B | 360.926 B | Todas as rotas principais entram pela importação estática de `App.tsx`. |
+| CSS principal | 170.407 B | 29.732 B | Estilos globais e das rotas compartilham o mesmo arquivo. |
+| HTML inicial | 367.909 B | 104.963 B | Inclui runtime injetado pela plataforma; não deve ser alterado pela aplicação sem uma análise específica da infraestrutura. |
+| Total de `dist/public` | 1.697.306 B | — | Referência para comparar reduções futuras, não uma meta isolada. |
+
+## Métricas que orientarão decisões
+
+A próxima implementação só deve avançar com uma hipótese, uma métrica e uma reversão clara. Os indicadores propostos são:
+
+| Métrica | Como coletar | Meta inicial de comparação |
+|---|---|---|
+| Transferência por rota | Network panel em sessão autenticada, cache frio e quente | Reduzir o custo inicial do dashboard sem atrasar a entrada no leitor. |
+| Resposta tRPC | Duração de `learning.bootstrap` e consultas específicas | Separar leituras quando a resposta ou a renderização crescer com a biblioteca. |
+| Trabalho de renderização | React Profiler no leitor com textos curtos e longos | Evitar recomputar pinyin ou listas completas ao selecionar um único caractere. |
+| Consultas SQL | `EXPLAIN` e duração com volume representativo | Proteger os filtros por `userId`, vencimento e ordenação. |
+| Regressão funcional | Vitest, build, validação desktop/mobile | Nenhuma otimização é aceita se reduzir a consistência da captura ou do SRS. |
+
+## Limitação de observabilidade atual
+
+Os logs disponíveis nesta sessão registram tentativas não autenticadas do ambiente de análise; eles não representam a latência percebida pelo usuário autenticado. Portanto, esta auditoria diferencia **achados estruturais** de **hipóteses que exigem medição em uma sessão real**. A instrumentação leve de timings e de tamanho de payload deve preceder qualquer alteração de banco ou de cache em larga escala.
+
+## Achados estruturais
+
+### 1. O bundle inicial agrega todas as rotas principais
+
+`App.tsx` importa estaticamente Dashboard, Palavras, Textos, Revisão e Leitor. Com isso, dependências específicas de leitura, como `pinyin-pro`, e o código das telas de edição e revisão entram no mesmo artefato carregado para a primeira rota. O build confirma apenas um arquivo JavaScript principal acima de 1 MB bruto.
+
+**Oportunidade:** usar `React.lazy` e `Suspense` para dividir rotas, começando por Leitor e Revisão. Essa mudança é local ao roteamento, tem reversão simples e não altera os contratos de dados.
+
+### 2. `learning.bootstrap` é um modelo de leitura amplo e compartilhado
+
+Cinco telas consultam `learning.bootstrap`. A procedure carrega todas as palavras, todos os textos — incluindo `original`, pinyin e traduções — todas as pendências e preferências; em seguida normaliza os segmentos de cada texto em memória. A mesma resposta é suficiente para o leitor, mas excede as necessidades do dashboard, de Palavras e de Textos.
+
+**Oportunidade:** evoluir por etapas para consultas de leitura específicas: `dashboard`, `words.list`, `texts.list` com prévias e `reader.byId`. O bootstrap pode permanecer temporariamente para não expandir o escopo de regressão.
+
+### 3. Mutações disparam invalidações amplas do bootstrap
+
+Há 11 chamadas de `learning.bootstrap.invalidate()` distribuídas entre páginas e componentes. A invalidação é correta para consistência, mas pode buscar e reconciliar todas as coleções após uma alteração local, como descartar uma captura ou concluir uma leitura.
+
+**Oportunidade:** após separar os modelos de leitura, substituir gradualmente invalidações globais por atualização otimista ou invalidação dirigida. Antes disso, definir `staleTime` e uma política explícita de refetch no `QueryClient` reduz refetches por montagem/foco sem comprometer mutações que já invalidam a fonte de verdade.
+
+### 4. O leitor recalcula dados em granularidade de caractere
+
+`ReaderDocument` percorre cada sentença e cada caractere em toda renderização, chama `pinyin()` durante o JSX e cria handlers por elemento. `Reader.tsx` também filtra o vocabulário completo pelo texto e novamente pela sentença ativa com `source.includes(word.hanzi)`.
+
+**Oportunidade:** pré-calcular tokens com pinyin por texto e indexar o vocabulário por hanzi/trecho em `useMemo`, preservando o DOM e a acessibilidade atuais. Essa é uma otimização de segunda etapa: seu benefício depende do tamanho dos textos e da biblioteca de cada usuário.
+
+### 5. Os índices prioritários já cobrem os caminhos quentes conhecidos
+
+O schema possui índices compostos para `words(userId, nextReviewAt)`, `texts(userId, updatedAt)`, `pendingCaptures(userId, createdAt)` e `reviews(userId, reviewedAt)`. A inspeção de planos das três consultas principais retornou operações de faixa/lookup indexadas, sem evidência de varredura integral no cenário consultado.
+
+**Conclusão:** não há justificativa atual para uma migração de índice. O foco deve permanecer na forma do payload e no trabalho do cliente. Novos índices exigem medição com volume representativo e `EXPLAIN` completo.
+
+## Observação sobre a entrega de HTML
+
+O HTML produzido contém runtime injetado pela plataforma, responsável por grande parte do seu tamanho bruto. Ele fica fora do escopo de alterações do aplicativo. A primeira rodada deve, portanto, concentrar-se nos recursos controlados pelo projeto: divisão de rotas, payloads tRPC e cache.
+
+## Priorização recomendada
+
+| Prioridade | Intervenção | Impacto esperado | Risco | Dependência | Decisão |
+|---|---|---|---|---|---|
+| P0 | Instrumentar tamanho de payload e duração das consultas autenticadas | Habilita decisões baseadas em uso real | Baixo | Sessão de teste autenticada | Executar antes de mudanças estruturais. |
+| P1 | Dividir rotas com `React.lazy` | Reduz o JavaScript inicial do dashboard e de telas simples | Baixo | Comparar build antes/depois | Primeiro candidato de implementação. |
+| P1 | Política explícita de `staleTime` e refetch | Reduz requisições repetidas sem alterar dados | Baixo | Definir comportamento de atualização por rota | Implementar junto com telemetria leve. |
+| P2 | Substituir bootstrap amplo por modelos de leitura específicos | Reduz payload e parsing em bibliotecas maiores | Médio | Contratos tRPC e cobertura de mutações | Fazer de forma incremental, com compatibilidade temporária. |
+| P2 | Atualização de cache dirigida por mutação | Reduz recarregamento de coleções inteiras | Médio | Modelos de leitura separados | Aplicar fluxo a fluxo, começando por pendências. |
+| P3 | Memoizar tokens de leitura e indexar vocabulário contextual | Melhora seleção e painel em textos longos | Médio | Perfil de renderização com dados reais | Só realizar se o Profiler confirmar custo perceptível. |
+| P4 | Criar ou alterar índices SQL | Incerto no volume atual | Alto | `EXPLAIN` e dados representativos | Não executar agora. |
+
+### Sequência segura
+
+1. **Observar:** adicionar medição discreta de duração e bytes das respostas tRPC em sessão autenticada, sem registrar conteúdo de estudo.
+2. **Entregar rapidamente:** aplicar divisão de rotas e uma política de cache explícita; comparar o tamanho gzip e a quantidade de chamadas antes e depois.
+3. **Reestruturar com evidência:** introduzir endpoints específicos apenas quando o bootstrap mostrar crescimento de payload ou tempo de renderização.
+4. **Especializar o leitor:** somente após perfil de textos longos, evitar otimizações que aumentem a complexidade da captura sem benefício comprovado.
+
+### Itens explicitamente adiados
+
+Não é recomendado agora alterar o esquema do banco, criar índices novos, remover o bootstrap nem introduzir cache persistente no navegador. Essas mudanças têm maior custo de reversão e ainda não possuem evidência suficiente de um gargalo em produção autenticada.
+
+## Plano de implementação proposto
+
+| Etapa | Mudança limitada | Proteções obrigatórias | Resultado esperado |
+|---|---|---|---|
+| 0 — observabilidade | Registrar duração, status e tamanho aproximado das respostas tRPC, sem conteúdo do usuário. | Opt-in para diagnóstico, remoção simples e ausência de dados de estudo nos logs. | Linha de base autenticada por rota. |
+| 1 — entrega | Carregar Dashboard inicialmente e tornar Leitor, Revisão, Textos e Palavras rotas lazy com fallback editorial. | Testes de rotas, foco, autenticação e comparação de bundle gzip. | Menor JavaScript na primeira visita ao dashboard. |
+| 2 — cache | Definir `staleTime` por leitura e preservar invalidações após mutações críticas. | Testar criação, atualização, captura, revisão e logout. | Menos refetches redundantes, sem dados desatualizados após ação. |
+| 3 — modelos de leitura | Introduzir uma query pequena para dashboard e listas com prévias; manter bootstrap como compatibilidade durante a transição. | Contratos tRPC tipados, testes de payload e rollback por rota. | Menos transferência e parsing fora do leitor. |
+| 4 — leitor | Pré-tokenizar pinyin e memorizar vocabulário contextual somente se o Profiler demonstrar trabalho excessivo. | Comparar seleção, captura, pinyin ligado/desligado e acessibilidade de teclado. | Interações estáveis em textos e bibliotecas maiores. |
+
+## Estratégia de validação por etapa
+
+Toda etapa deve executar `pnpm check`, `pnpm test` e `pnpm build`. Além disso, serão comparados os tamanhos gzip do JavaScript e CSS antes/depois, as requisições autenticadas em cache frio e quente e os fluxos móveis previamente validados: abrir os dois formulários com teclado, capturar palavra, concluir leitura, avaliar flashcard e encerrar sessão.
+
+Uma etapa será revertida se aumentar a transferência inicial, introduzir repetição de requisições, atrasar a navegação ou alterar o resultado funcional de uma mutação. A aprovação para a primeira implementação deve ser explícita, pois a solicitação atual se limita à análise e preparação.
