@@ -207,3 +207,6 @@
 - [x] Reproduzir o erro intermitente ao registrar resposta na prática agendada adicional, observado no mobile.
 - [x] Diagnosticar e corrigir a mutação rateExtra sem afetar agenda, estatísticas ou prática livre.
 - [ ] Adicionar regressão de persistência repetida e solicitar reteste da prática adicional após publicar a correção.
+- [x] Corrigir a inserção de reviewedAt no histórico de revisões da prática adicional com o contrato real do banco.
+- [x] Impedir que erros SQL ou detalhes de consultas sejam exibidos em notificações ao estudante.
+- [ ] Validar uma resposta adicional persistida de ponta a ponta e solicitar novo reteste no mobile.

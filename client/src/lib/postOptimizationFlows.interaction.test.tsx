@@ -134,4 +134,17 @@ describe("fluxos críticos pós-otimização", () => {
     expect(mocks.rateExtra).toHaveBeenCalledTimes(1);
     expect(mocks.rateExtra).toHaveBeenCalledWith({ wordId: "word-1", rating: "easy" }, expect.any(Object));
   });
+
+  it("mantém o erro de persistência adicional seguro para o estudante", async () => {
+    mocks.data.stats.due = 0;
+    mocks.data.extra = { available: true, reason: null, words: mocks.data.words };
+    mocks.rateExtra.mockImplementation((_input, callbacks) => callbacks.onError?.({ message: "Failed query: insert into reviews (...)" }));
+    const { default: Review } = await import("../pages/Review");
+    render(<Review />);
+    fireEvent.click(screen.getByRole("button", { name: /Prática agendada adicional/ }));
+    fireEvent.click(screen.getByText("你"));
+    fireEvent.click(screen.getByRole("button", { name: /Lembrei fácil/ }));
+    expect(mocks.toastError).toHaveBeenCalledWith("Não foi possível registrar este reforço. Tente novamente.");
+    expect(mocks.toastError).not.toHaveBeenCalledWith(expect.stringContaining("Failed query"));
+  });
 });
