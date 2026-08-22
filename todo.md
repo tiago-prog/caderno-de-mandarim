@@ -168,3 +168,12 @@
 - [x] Executar um cenário longo no Reader completo, cobrindo diagnóstico de contexto e de documento na mesma renderização.
 - [x] Adicionar teste de tradução por sentença preservada após a tokenização do documento.
 - [x] Adicionar teste de teclado para seleção por Enter e Espaço nos caracteres interativos.
+- [x] Analisar a utilidade e o fluxo de coleta da telemetria autenticada por rota, sem implementá-la ou alterá-la nesta etapa.
+- [x] Mapear as notificações emitidas após a resposta do flashcard e identificar quais são redundantes durante a prática.
+- [x] Propor uma política de feedback discreto para respostas de lembrei, mais ou menos e não lembrei, preservando erros e ações críticas.
+- [x] Consolidar as novas ideias do usuário em uma recomendação priorizada antes de qualquer implementação.
+- [x] Mapear como status SRS, preferências de pinyin e seleção por caractere podem sustentar um modo de pinyin sob demanda.
+- [x] Avaliar pinyin somente em vocabulário não consolidado e revelação por hover/toque, incluindo comportamento mobile e acessibilidade.
+- [x] Propor níveis de visibilidade de pinyin que evitem dependência visual sem prejudicar consulta, captura ou leitura inicial.
+- [x] Consolidar a regra pedagógica de redução gradual por domínio com opção explícita de escolha do estudante.
+- [x] Produzir diagnóstico integrado de pinyin adaptativo, notificações de flashcard e telemetria opcional antes de qualquer alteração de código.
