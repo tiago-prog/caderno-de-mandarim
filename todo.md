@@ -238,4 +238,4 @@
 - [x] Preservar segmentos existentes e evitar alinhamento automático incorreto de tradução integral.
 - [x] Exibir a tradução integral uma única vez no leitor e no painel quando não houver segmentos completos.
 - [x] Cobrir criação, edição, fallback de tradução e preferência de ocultação em regressões.
-- [ ] Publicar o cadastro simplificado e solicitar validação em desktop e mobile.
+- [x] Publicar o cadastro simplificado e solicitar validação em desktop e mobile.
