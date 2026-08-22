@@ -184,10 +184,14 @@
 - [x] Integrar os novos modos de pinyin ao painel e ao leitor sem alterar seleção, captura, tradução ou conclusão.
 - [x] Implementar revelação sob demanda acessível por hover/foco em desktop e gesto seguro em mobile.
 - [x] Cobrir modos de pinyin, teclado, gesto mobile, captura e traduções com testes de regressão.
-- [ ] Validar em desktop e mobile, publicar as etapas e solicitar confirmação do usuário.
+- [x] Validar em desktop e mobile, publicar as etapas e solicitar confirmação do usuário.
 - [x] Clarificar na interface que Sob demanda mantém o pinyin oculto, revela por hover/foco no desktop e por pressão no controle no mobile.
 - [x] Adicionar cenário de regressão que demonstre pinyin Adaptativo ocultando caractere consolidado e preservando caractere em aprendizagem.
 - [x] Registrar como backlog a prática agendada adicional após a agenda do dia, sem alterar a prática livre nem implementar esse fluxo agora.
 - [x] Impedir seleção e cópia nativas enquanto o controle Pinyin é mantido pressionado no mobile.
 - [x] Cobrir o gesto de pressão sem seleção nativa e revalidar captura, teclado e revelação temporária.
-- [ ] Publicar a correção do gesto móvel e solicitar confirmação do usuário.
+- [x] Publicar a correção do gesto móvel e solicitar confirmação do usuário.
+- [x] Mapear fila de revisão atual, agenda SRS e estatísticas para uma futura prática agendada adicional.
+- [x] Definir critérios de elegibilidade, limite de repetição e impacto na agenda para prática agendada extra.
+- [x] Propor uma interface que separe claramente prática livre de prática agendada adicional.
+- [x] Documentar o diagnóstico de revisão e aguardar aprovação antes de implementar mudanças no SRS.
