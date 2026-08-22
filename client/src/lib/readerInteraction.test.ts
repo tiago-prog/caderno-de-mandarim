@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contextualVocabulary, openPanelSurface, selectWordSurface, toggleCaptureSurface } from "./readerInteraction";
+import { contextualVocabulary, openPanelSurface, selectWordSurface, selectionSheetDragOffset, shouldDismissSelectionSheet, toggleCaptureSurface } from "./readerInteraction";
 
 describe("transições de superfície do leitor", () => {
   it("fecha o painel ao ativar a captura", () => {
@@ -22,5 +22,13 @@ describe("transições de superfície do leitor", () => {
     const words = [{ hanzi: "你好" }, { hanzi: "学生" }, { hanzi: "中国" }];
     expect(contextualVocabulary(words, "你好，我是学生。")).toEqual([{ hanzi: "你好" }, { hanzi: "学生" }]);
     expect(contextualVocabulary(words, "")).toEqual([]);
+  });
+
+  it("fecha a selection sheet por arrasto longo ou gesto rápido para baixo", () => {
+    expect(selectionSheetDragOffset(200, 160)).toBe(0);
+    expect(selectionSheetDragOffset(200, 268)).toBe(68);
+    expect(shouldDismissSelectionSheet(87, 400)).toBe(false);
+    expect(shouldDismissSelectionSheet(88, 400)).toBe(true);
+    expect(shouldDismissSelectionSheet(42, 50)).toBe(true);
   });
 });

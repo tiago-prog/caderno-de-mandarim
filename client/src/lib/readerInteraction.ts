@@ -20,3 +20,16 @@ export function contextualVocabulary<T extends { hanzi: string }>(words: T[], so
   if (!source) return [];
   return words.filter(word => source.includes(word.hanzi));
 }
+
+export const SELECTION_SHEET_CLOSE_DISTANCE = 88;
+export const SELECTION_SHEET_FLING_DISTANCE = 34;
+export const SELECTION_SHEET_FLING_VELOCITY = 0.6;
+
+export function selectionSheetDragOffset(startY: number, currentY: number): number {
+  return Math.max(0, currentY - startY);
+}
+
+export function shouldDismissSelectionSheet(offset: number, elapsedMs: number): boolean {
+  const velocity = offset / Math.max(1, elapsedMs);
+  return offset >= SELECTION_SHEET_CLOSE_DISTANCE || (offset >= SELECTION_SHEET_FLING_DISTANCE && velocity >= SELECTION_SHEET_FLING_VELOCITY);
+}

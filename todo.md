@@ -30,4 +30,8 @@
 - [x] Localizar o elemento indicado pela edição visual e confirmar seu papel no layout do leitor.
 - [x] Confirmar e preservar a fixação no viewport, mais adequada que sticky para o diálogo de seleção e suas ações.
 - [x] Validar visualmente o comportamento de persistência e salvar um checkpoint revisado.
-- [ ] Entregar a confirmação da edição visual salva.
+- [x] Entregar a confirmação da edição visual salva.
+- [x] Definir o limiar e os estados do gesto de arrastar para fechar a selection sheet móvel.
+- [x] Implementar arrasto vertical, retorno suave e fechamento por limiar.
+- [x] Cobrir por teste as transições de gesto e validar em viewport móvel.
+- [x] Salvar e entregar a revisão do gesto móvel.

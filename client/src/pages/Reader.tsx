@@ -1,10 +1,10 @@
 import { BackToLibrary, LearningShell } from "@/components/LearningShell";
 import { boxLabel, formatDate, isCjk, LearningText, LearningWord, sentenceSplit, wordStatus } from "@/lib/learning";
-import { contextualVocabulary, openPanelSurface, selectWordSurface, toggleCaptureSurface } from "@/lib/readerInteraction";
+import { contextualVocabulary, openPanelSurface, selectWordSurface, selectionSheetDragOffset, shouldDismissSelectionSheet, toggleCaptureSurface } from "@/lib/readerInteraction";
 import { trpc } from "@/lib/trpc";
 import { pinyin } from "pinyin-pro";
 import { Bookmark, Check, ChevronDown, Copy, Feather, Menu, Minus, PanelRight, Plus, RotateCcw, Search, Volume2, X } from "lucide-react";
-import { CSSProperties, FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { CSSProperties, FormEvent, PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useLocation, useRoute } from "wouter";
 
@@ -31,9 +31,12 @@ export default function Reader() {
   const [activeWordId, setActiveWordId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [selectionSheetDrag, setSelectionSheetDrag] = useState(0);
+  const [selectionSheetDragging, setSelectionSheetDragging] = useState(false);
   const [wordForm, setWordForm] = useState({ pinyin: "", meaning: "", notes: "" });
   const panelCloseRef = useRef<HTMLButtonElement>(null);
   const panelTriggerRef = useRef<HTMLElement | null>(null);
+  const selectionDragStartRef = useRef<{ y: number; time: number } | null>(null);
 
   const text = (data?.texts.find(item => item.id === id) ?? null) as LearningText | null;
   const words = (data?.words || []) as LearningWord[];
@@ -113,6 +116,31 @@ export default function Reader() {
   const closeSelection = () => {
     setAnchor(null);
     setSelection(null);
+    setSelectionSheetDrag(0);
+    setSelectionSheetDragging(false);
+  };
+  const startSelectionSheetDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    selectionDragStartRef.current = { y: event.clientY, time: Date.now() };
+    setSelectionSheetDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const moveSelectionSheetDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!selectionDragStartRef.current) return;
+    setSelectionSheetDrag(selectionSheetDragOffset(selectionDragStartRef.current.y, event.clientY));
+  };
+  const resetSelectionSheetDrag = () => {
+    selectionDragStartRef.current = null;
+    setSelectionSheetDragging(false);
+    setSelectionSheetDrag(0);
+  };
+  const endSelectionSheetDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = selectionDragStartRef.current;
+    if (!start) return;
+    const offset = selectionSheetDragOffset(start.y, event.clientY);
+    const shouldClose = shouldDismissSelectionSheet(offset, Date.now() - start.time);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    if (shouldClose) closeSelection();
+    else resetSelectionSheetDrag();
   };
   const openPanel = (trigger?: HTMLElement) => {
     panelTriggerRef.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
@@ -274,7 +302,7 @@ export default function Reader() {
         </div>
 
         {panelOpen && <button className="reader-panel-backdrop" onClick={closePanel} aria-label="Fechar painel" />}
-        {selection && <><button className="reader-overlay" onClick={closeSelection} aria-label="Fechar seleção" /><section className="selection-sheet" role="dialog" aria-modal="true" aria-label="Ações da seleção"><i /><div><strong>{selection.hanzi}</strong><button onClick={closeSelection} aria-label="Fechar ações"><X size={17} /></button></div><nav><button onClick={() => speak(selection.hanzi)}><Volume2 size={16} />Ouvir</button><button onClick={() => copy(selection.hanzi)}><Copy size={16} />Copiar</button><button onClick={mark}><Bookmark size={16} />Marcar</button><button onClick={openRegister}><Plus size={16} />Cadastrar</button></nav></section></>}
+        {selection && <><button className="reader-overlay" onClick={closeSelection} aria-label="Fechar seleção" /><section className={`selection-sheet ${selectionSheetDragging ? "dragging" : ""}`} style={{ "--selection-sheet-drag": `${selectionSheetDrag}px` } as CSSProperties} role="dialog" aria-modal="true" aria-label="Ações da seleção"><div className="selection-sheet-grab" aria-hidden="true" onPointerDown={startSelectionSheetDrag} onPointerMove={moveSelectionSheetDrag} onPointerUp={endSelectionSheetDrag} onPointerCancel={resetSelectionSheetDrag}><i /></div><div><strong>{selection.hanzi}</strong><button onClick={closeSelection} aria-label="Fechar ações"><X size={17} /></button></div><nav><button onClick={() => speak(selection.hanzi)}><Volume2 size={16} />Ouvir</button><button onClick={() => copy(selection.hanzi)}><Copy size={16} />Copiar</button><button onClick={mark}><Bookmark size={16} />Marcar</button><button onClick={openRegister}><Plus size={16} />Cadastrar</button></nav></section></>}
         {registerOpen && <div className="modal-backdrop"><form className="form-modal compact-form" role="dialog" aria-modal="true" aria-label="Cadastrar nova palavra" onSubmit={register}><button className="modal-close" type="button" aria-label="Fechar cadastro" onClick={() => setRegisterOpen(false)}><X size={18} /></button><span className="card-kicker">NOVA PALAVRA</span><h2>Cadastrar “{selection?.hanzi}”</h2><label>Pinyin<input value={wordForm.pinyin} onChange={event => setWordForm({ ...wordForm, pinyin: event.target.value })} /></label><label>Significado<input required autoFocus value={wordForm.meaning} onChange={event => setWordForm({ ...wordForm, meaning: event.target.value })} /></label><label>Notas<textarea rows={3} value={wordForm.notes} onChange={event => setWordForm({ ...wordForm, notes: event.target.value })} /></label><div className="modal-actions"><button type="button" className="button-quiet" onClick={() => setRegisterOpen(false)}>Cancelar</button><button className="button-seal" disabled={createWord.isPending}>Salvar</button></div></form></div>}
       </div>
     </LearningShell>

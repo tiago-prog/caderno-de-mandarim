@@ -20,4 +20,10 @@ describe("contrato do painel lateral móvel", () => {
     expect(stylesheet).toContain("--z-reader-backdrop:80");
     expect(stylesheet).toContain(".reader-panel-backdrop{position:fixed;z-index:var(--z-reader-backdrop);top:58px;right:0;bottom:0;left:0");
   });
+
+  it("mantém um puxador de toque e transição de deslocamento na selection sheet", () => {
+    expect(stylesheet).toContain(".selection-sheet{transform:translate3d(0,var(--selection-sheet-drag,0px),0)");
+    expect(stylesheet).toContain(".selection-sheet-grab{display:grid;place-items:center;height:28px");
+    expect(stylesheet).toContain("touch-action:none");
+  });
 });
