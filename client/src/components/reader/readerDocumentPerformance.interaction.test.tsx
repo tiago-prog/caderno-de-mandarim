@@ -17,7 +17,9 @@ const defaults = {
   anchor: null,
   selection: null,
   activeLine: null,
-  showPinyin: true,
+  pinyinMode: "always" as const,
+  adaptivePinyinSupport: new Map<string, boolean>(),
+  revealPinyin: false,
   hanziSize: 30,
   pinyinSize: 13,
   onLineActive: vi.fn(),
@@ -37,8 +39,10 @@ describe("instrumentação do documento do leitor", () => {
     const diagnostics = (window as typeof window & { __readerDocumentDiagnostics?: Array<{ cjkCharacters: number; pinyinLookupsPerRender: number }> }).__readerDocumentDiagnostics;
     expect(diagnostics?.at(-1)).toMatchObject({ cjkCharacters: 1080, pinyinLookupsPerRender: 0 });
     expect(screen.getAllByText("py:你").length).toBeGreaterThan(0);
-    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} showPinyin={false} />);
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="on-demand" />);
     expect(screen.queryByText("py:你")).toBeNull();
+    view.rerender(<ReaderDocument {...defaults} lines={lines} lineTokens={lineTokens} pinyinMode="on-demand" revealPinyin />);
+    expect(screen.getAllByText("py:你").length).toBeGreaterThan(0);
   });
 
   it("preserva a tradução alinhada e a seleção acessível por teclado", () => {

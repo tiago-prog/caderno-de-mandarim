@@ -15,6 +15,9 @@ const mocks = vi.hoisted(() => ({
   textRemove: vi.fn(),
   pendingRemove: vi.fn(),
   rate: vi.fn(),
+  toastSuccess: vi.fn(),
+  toastError: vi.fn(),
+  toastInfo: vi.fn(),
   data: {
     words: [{ id: "word-1", hanzi: "你", pinyin: "nǐ", meaning: "você", notes: "", tags: [], box: 1, nextReviewAt: new Date(), updatedAt: new Date() }],
     texts: [],
@@ -63,7 +66,7 @@ vi.mock("@/lib/trpc", () => ({
 }));
 vi.mock("wouter", () => ({ useLocation: () => ["/", mocks.navigate] }));
 vi.mock("pinyin-pro", () => ({ pinyin: (value: string) => `py:${value}` }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
+vi.mock("sonner", () => ({ toast: { success: mocks.toastSuccess, error: mocks.toastError, info: mocks.toastInfo } }));
 
 describe("fluxos críticos pós-otimização", () => {
   beforeEach(() => {
@@ -99,5 +102,16 @@ describe("fluxos críticos pós-otimização", () => {
     fireEvent.click(screen.getByText("你"));
     fireEvent.click(screen.getByRole("button", { name: /Lembrei fácil/ }));
     expect(mocks.rate).toHaveBeenCalledWith({ wordId: "word-1", rating: "easy" }, expect.any(Object));
+  });
+
+  it("mantém a prática livre silenciosa e indica repetição junto ao progresso", async () => {
+    const { default: Review } = await import("../pages/Review");
+    render(<Review />);
+    fireEvent.click(screen.getByRole("button", { name: /Praticar palavras/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Iniciar prática livre" }));
+    fireEvent.click(screen.getByText("你"));
+    fireEvent.click(screen.getByRole("button", { name: /Repetir/ }));
+    expect(screen.getByText("A palavra volta uma vez nesta sessão.")).toBeTruthy();
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
   });
 });

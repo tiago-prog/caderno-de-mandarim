@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `pinyinMode` varchar(16) DEFAULT 'always' NOT NULL;

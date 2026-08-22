@@ -7,7 +7,7 @@ vi.mock("./db", () => ({ getDb: vi.fn() }));
 const mockedGetDb = vi.mocked(getDb);
 const context = { user: { id: 17 } } as any;
 const now = new Date("2026-08-22T00:00:00.000Z");
-const account = { id: 17, firstRunDone: 1, pinyinVisible: 1, hanziSize: 30, pinyinSize: 13, totalReviews: 8, reviewsToday: 2, reviewsThisWeek: 5, streakCount: 3 };
+const account = { id: 17, firstRunDone: 1, pinyinVisible: 1, pinyinMode: "always", hanziSize: 30, pinyinSize: 13, totalReviews: 8, reviewsToday: 2, reviewsThisWeek: 5, streakCount: 3 };
 const word = { id: "word-1", userId: 17, hanzi: "你", pinyin: "nǐ", meaning: "você", notes: "", tags: '["hsk1"]', box: 2, nextReviewAt: new Date("2026-08-21T00:00:00.000Z"), lastReviewedAt: null, createdAt: now, updatedAt: now };
 const text = { id: "text-1", userId: 17, title: "Teste", original: "你 好。", pinyin: "nǐ hǎo", translation: "Olá.", translationSegments: '["Olá."]', tags: '["hsk1"]', readingStatus: "in-progress", lastPosition: 0, startedAt: now, lastOpenedAt: now, completedAt: null, createdAt: now, updatedAt: now };
 const pending = { id: "pending-1", userId: 17, hanzi: "好", pinyin: "hǎo", example: "你好", textId: "text-1", textTitle: "Teste", createdAt: now };
@@ -41,7 +41,7 @@ describe("modelos de leitura de aprendizagem", () => {
     const unrelated = { ...word, id: "word-2", hanzi: "学" };
     queueDatabase([[account], [text], [word, unrelated], [pending], [account]]);
     const result = await learningRouter.createCaller(context).read.reader({ id: "text-1" });
-    expect(result).toMatchObject({ text: { id: "text-1" }, words: [{ id: "word-1" }], pending: [{ id: "pending-1" }], preferences: { pinyinVisible: true, hanziSize: 30 } });
+    expect(result).toMatchObject({ text: { id: "text-1" }, words: [{ id: "word-1" }], pending: [{ id: "pending-1" }], preferences: { pinyinVisible: true, pinyinMode: "always", hanziSize: 30 } });
     expect(result.words).toHaveLength(1);
   });
 

@@ -9,13 +9,14 @@ const mocks = vi.hoisted(() => ({
   completion: vi.fn(),
   touch: vi.fn(),
   invalidate: vi.fn(),
+  preferences: vi.fn(),
 }));
 
 vi.mock("@/components/LearningShell", () => ({ LearningShell: ({ children }: { children: React.ReactNode }) => <div>{children}</div>, BackToLibrary: () => <span>Textos</span> }));
 vi.mock("@/components/AccountPanel", () => ({ AccountPanel: () => <span>Conta</span> }));
 vi.mock("@/components/reader/ReaderContextPanel", () => ({ ReaderContextPanel: () => <aside>Painel</aside> }));
 vi.mock("@/components/reader/ReaderDocument", () => ({
-  ReaderDocument: ({ onCharacterSelect, onCompletionToggle }: { onCharacterSelect: (line: number, index: number, char: string) => void; onCompletionToggle: () => void }) => <main><button onClick={() => onCharacterSelect(0, 0, "你")}>Selecionar hanzi</button><button onClick={onCompletionToggle}>Concluir teste</button></main>,
+  ReaderDocument: ({ onCharacterSelect, onCompletionToggle, pinyinMode, revealPinyin }: { onCharacterSelect: (line: number, index: number, char: string) => void; onCompletionToggle: () => void; pinyinMode: string; revealPinyin: boolean }) => <main><output data-testid="pinyin-mode">{pinyinMode}:{String(revealPinyin)}</output><button onClick={() => onCharacterSelect(0, 0, "你")}>Selecionar hanzi</button><button onClick={onCompletionToggle}>Concluir teste</button></main>,
 }));
 vi.mock("@/components/reader/ReaderViewportLayers", () => ({
   ReaderViewportLayers: ({ selection }: { selection: React.ReactNode }) => <div>{selection}</div>,
@@ -31,14 +32,14 @@ vi.mock("@/lib/trpc", () => ({
   trpc: {
     useUtils: () => ({ learning: { bootstrap: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate }, read: { reader: { getData: vi.fn(), setData: vi.fn(), invalidate: mocks.invalidate } } } }),
     learning: {
-      read: { reader: { useQuery: () => ({ isLoading: false, data: { text: { id: "text-1", title: "Teste", original: "你 好。学习。", pinyin: "nǐ hǎo. xuéxí.", translation: "Olá. Estudar.", translationSegments: ["Olá.", "Estudar."], tags: [], readingStatus: "in-progress", completedAt: null }, words: [{ id: "word-1", hanzi: "好", pinyin: "hǎo", meaning: "bom", box: 1 }, { id: "word-2", hanzi: "学习", pinyin: "xuéxí", meaning: "estudar", box: 2 }, { id: "word-3", hanzi: "文", pinyin: "wén", meaning: "texto", box: 1 }], pending: [], preferences: { pinyinVisible: true, hanziSize: 30, pinyinSize: 13 } } }) } },
+      read: { reader: { useQuery: () => ({ isLoading: false, data: { text: { id: "text-1", title: "Teste", original: "你 好。学习。", pinyin: "nǐ hǎo. xuéxí.", translation: "Olá. Estudar.", translationSegments: ["Olá.", "Estudar."], tags: [], readingStatus: "in-progress", completedAt: null }, words: [{ id: "word-1", hanzi: "好", pinyin: "hǎo", meaning: "bom", box: 1 }, { id: "word-2", hanzi: "学习", pinyin: "xuéxí", meaning: "estudar", box: 2 }, { id: "word-3", hanzi: "文", pinyin: "wén", meaning: "texto", box: 1 }], pending: [], preferences: { pinyinVisible: true, pinyinMode: "always", hanziSize: 30, pinyinSize: 13 } } }) } },
       text: {
         touch: { useMutation: () => ({ mutate: mocks.touch }) },
         setCompletion: { useMutation: () => ({ mutate: mocks.completion, isPending: false }) },
       },
       pending: { create: { useMutation: () => ({ mutate: mocks.capture, isPending: false }) } },
       word: { create: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) } },
-      preferences: { useMutation: () => ({ mutate: vi.fn() }) },
+      preferences: { useMutation: () => ({ mutate: mocks.preferences }) },
     },
   },
 }));
@@ -52,6 +53,7 @@ describe("leitor após otimização de rotas", () => {
     mocks.capture.mockReset();
     mocks.completion.mockReset();
     mocks.touch.mockReset();
+    mocks.preferences.mockReset();
   });
 
   it("carrega o leitor sob demanda e mantém captura e conclusão funcionais", async () => {
@@ -69,5 +71,20 @@ describe("leitor após otimização de rotas", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Concluir teste" }));
     expect(mocks.completion).toHaveBeenCalledWith({ id: "text-1", completed: true });
+  });
+
+  it("troca para pinyin sob demanda e revela temporariamente por pressão", async () => {
+    const { default: Reader } = await import("../pages/Reader");
+    render(<Reader />);
+    const control = screen.getByRole("button", { name: /Alternar entre pinyin/ });
+    expect(screen.getByTestId("pinyin-mode").textContent).toBe("always:false");
+    fireEvent.click(control);
+    expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:false");
+    expect(mocks.preferences).toHaveBeenCalledWith(expect.objectContaining({ pinyinMode: "on-demand", pinyinVisible: false }));
+    const revealControl = screen.getByRole("button", { name: /Mantenha pressionado/ });
+    fireEvent.pointerDown(revealControl);
+    expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:true");
+    fireEvent.pointerUp(revealControl);
+    expect(screen.getByTestId("pinyin-mode").textContent).toBe("on-demand:false");
   });
 });

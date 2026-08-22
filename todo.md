@@ -177,3 +177,11 @@
 - [x] Propor níveis de visibilidade de pinyin que evitem dependência visual sem prejudicar consulta, captura ou leitura inicial.
 - [x] Consolidar a regra pedagógica de redução gradual por domínio com opção explícita de escolha do estudante.
 - [x] Produzir diagnóstico integrado de pinyin adaptativo, notificações de flashcard e telemetria opcional antes de qualquer alteração de código.
+- [x] Criar testes de regressão para respostas de flashcard sem toast de sucesso e preservação de erros.
+- [x] Implementar feedback discreto de repetição e remover notificações repetitivas da prática livre e agendada.
+- [x] Evoluir a preferência persistida de pinyin de booleano para os modos Sempre, Adaptativo e Sob demanda, com migração compatível.
+- [x] Derivar suporte de pinyin conservador por caractere e contexto, preservando palavras compostas em aprendizagem.
+- [x] Integrar os novos modos de pinyin ao painel e ao leitor sem alterar seleção, captura, tradução ou conclusão.
+- [x] Implementar revelação sob demanda acessível por hover/foco em desktop e gesto seguro em mobile.
+- [x] Cobrir modos de pinyin, teclado, gesto mobile, captura e traduções com testes de regressão.
+- [ ] Validar em desktop e mobile, publicar as etapas e solicitar confirmação do usuário.
