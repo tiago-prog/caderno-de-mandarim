@@ -71,3 +71,7 @@
 - [x] Aplicar prevenção transacional de duplicidade e atualização otimista na captura.
 - [x] Cobrir duplicidade, resposta instantânea e reversão por falha em testes; validar no leitor.
 - [x] Salvar e entregar a revisão de captura e cadastro.
+- [x] Inspecionar a escala atual do título do leitor em desktop e mobile.
+- [x] Ajustar a escala responsiva do título para reduzir seu peso visual sem perder hierarquia.
+- [x] Validar visualmente e por build o ajuste tipográfico do leitor.
+- [x] Salvar e entregar o refinamento do título do leitor.
