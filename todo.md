@@ -230,4 +230,4 @@
 - [x] Remover a revelação por pressão, hover e foco associada ao antigo Sob demanda.
 - [x] Atualizar controles rápidos, Ajustes e mensagens acessíveis para o modo Desligado.
 - [x] Cobrir migração, modos simplificados, captura e seleção em regressões automatizadas.
-- [ ] Publicar a simplificação de pinyin e solicitar validação em desktop e mobile.
+- [x] Publicar a simplificação de pinyin e solicitar validação em desktop e mobile.
