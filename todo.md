@@ -250,4 +250,4 @@
 - [x] Preservar segmentos manuais completos e manter fallback integral quando a correspondência não for segura.
 - [x] Informar no cadastro quando a tradução tiver sido segmentada automaticamente.
 - [x] Cobrir criação, edição e divergência de sentenças em regressões automatizadas.
-- [ ] Publicar a segmentação automática e solicitar validação do fluxo de texto e leitor.
+- [x] Publicar a segmentação automática e solicitar validação do fluxo de texto e leitor.
