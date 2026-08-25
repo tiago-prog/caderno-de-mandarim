@@ -243,3 +243,11 @@
 - [x] Preservar traduções por sentença já alinhadas e fallback seguro no painel contextual.
 - [x] Cobrir o texto de teste, tradução visível/oculta e regressões de captura e pinyin.
 - [x] Publicar a correção da tradução e solicitar nova validação no mobile.
+- [x] Mapear a divisão automática da tradução integral e os casos-limite entre chinês e português.
+- [x] Comparar alinhamento por pontuação, edição manual e fallback seguro quando as contagens divergem.
+- [x] Apresentar recomendação de automação e aguardar aprovação antes de implementar.
+- [x] Gerar segmentos automaticamente ao criar ou editar uma tradução integral com contagem correspondente.
+- [x] Preservar segmentos manuais completos e manter fallback integral quando a correspondência não for segura.
+- [x] Informar no cadastro quando a tradução tiver sido segmentada automaticamente.
+- [x] Cobrir criação, edição e divergência de sentenças em regressões automatizadas.
+- [ ] Publicar a segmentação automática e solicitar validação do fluxo de texto e leitor.

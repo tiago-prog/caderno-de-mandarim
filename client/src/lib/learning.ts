@@ -26,5 +26,5 @@ export const parseTags = (value: string) => value.split(",").map(tag => tag.trim
 export const formatDate = (value: Date | null | undefined) => value ? new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(new Date(value)) : "—";
 export const boxLabel = (box: number) => box >= 4 ? "Consolidada" : box >= 2 ? "Aprendendo" : "Nova";
 export const wordStatus = (box: number) => box >= 4 ? "mastered" : box >= 2 ? "learning" : "unknown";
-export const sentenceSplit = (text: string) => text.match(/[^。！？!?\n]+[。！？!?]?/g)?.map(item => item.trim()).filter(Boolean) ?? [];
+export const sentenceSplit = (text: string) => text.match(/[^。！？.!?\n]+[。！？.!?]?/g)?.map(item => item.trim()).filter(Boolean) ?? [];
 export const textPreview = (value: string, length = 105) => value.length > length ? `${value.slice(0, length)}…` : value;

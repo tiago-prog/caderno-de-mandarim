@@ -22,8 +22,9 @@ describe("diálogo de Texto", () => {
 
   it("prioriza a tradução integral e mantém o detalhamento por sentença como opção", () => {
     expect(source).toContain("Tradução do texto");
-    expect(source).toContain("Uma tradução integral já é suficiente.");
+    expect(source).toContain("O sistema divide automaticamente quando as sentenças coincidem.");
     expect(source).toContain("Detalhar tradução por sentença");
     expect(source).toContain("Preparar sentenças");
+    expect(source).toContain("tradução dividida em");
   });
 });

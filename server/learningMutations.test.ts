@@ -55,6 +55,31 @@ describe("mutações de aprendizagem", () => {
     expect(values).toHaveBeenCalledWith(expect.objectContaining({ translationSegments: '["Eu acordo."]', tags: '["hsk1"]', userId: 17 }));
   });
 
+  it("divide automaticamente uma tradução integral quando a pontuação coincide com o original", async () => {
+    const values = vi.fn().mockResolvedValue(undefined);
+    mockedGetDb.mockResolvedValue({ insert: vi.fn(() => ({ values })) } as any);
+    const result = await learningRouter.createCaller(context).text.create({ title: "Rotina", original: "我起床。你学习。", pinyin: "", translation: "Eu acordo. Você estuda.", translationSegments: [], tags: [] });
+    expect(result).toMatchObject({ autoSegmented: true, translationSegments: ["Eu acordo.", "Você estuda."] });
+    expect(values).toHaveBeenCalledWith(expect.objectContaining({ translationSegments: '["Eu acordo.","Você estuda."]' }));
+  });
+
+  it("preserva o fallback integral quando a tradução e o original não têm a mesma quantidade de sentenças", async () => {
+    const values = vi.fn().mockResolvedValue(undefined);
+    mockedGetDb.mockResolvedValue({ insert: vi.fn(() => ({ values })) } as any);
+    const result = await learningRouter.createCaller(context).text.create({ title: "Rotina", original: "我起床。你学习。", pinyin: "", translation: "Eu acordo e você estuda.", translationSegments: [], tags: [] });
+    expect(result).toMatchObject({ autoSegmented: false, translationSegments: [] });
+    expect(values).toHaveBeenCalledWith(expect.objectContaining({ translationSegments: "[]" }));
+  });
+
+  it("refaz automaticamente os segmentos ao editar uma tradução integral", async () => {
+    const where = vi.fn().mockResolvedValue(undefined);
+    const set = vi.fn(() => ({ where }));
+    mockedGetDb.mockResolvedValue({ update: vi.fn(() => ({ set })) } as any);
+    const result = await learningRouter.createCaller(context).text.update({ id: "text-1", title: "Rotina", original: "我起床。你学习。", pinyin: "", translation: "Eu acordo. Você estuda.", translationSegments: [], tags: [] });
+    expect(result).toMatchObject({ autoSegmented: true, translationSegments: ["Eu acordo.", "Você estuda."] });
+    expect(set).toHaveBeenCalledWith(expect.objectContaining({ translationSegments: '["Eu acordo.","Você estuda."]' }));
+  });
+
   it("marca e desmarca a conclusão de um texto sem apagar sua leitura", async () => {
     const where = vi.fn().mockResolvedValue(undefined);
     const set = vi.fn(() => ({ where }));
