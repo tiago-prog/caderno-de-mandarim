@@ -242,4 +242,4 @@
 - [x] Corrigir a derivação da tradução integral para aparecer abaixo das sentenças do leitor.
 - [x] Preservar traduções por sentença já alinhadas e fallback seguro no painel contextual.
 - [x] Cobrir o texto de teste, tradução visível/oculta e regressões de captura e pinyin.
-- [ ] Publicar a correção da tradução e solicitar nova validação no mobile.
+- [x] Publicar a correção da tradução e solicitar nova validação no mobile.
