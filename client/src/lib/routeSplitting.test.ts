@@ -11,6 +11,8 @@ describe("divisão de rotas", () => {
     expect(app).toContain('lazy(() => import("./pages/Review"))');
     expect(app).toContain('lazy(() => import("./pages/Texts"))');
     expect(app).toContain('lazy(() => import("./pages/Words"))');
+    expect(app).toContain('lazy(() => import("./pages/PublicProfile"))');
+    expect(app).toContain('<Route path="/people/:handle" component={PublicProfile} />');
   });
 
   it("mantém um fallback acessível enquanto a rota é carregada", () => {

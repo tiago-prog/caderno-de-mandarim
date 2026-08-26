@@ -294,3 +294,13 @@
 - [x] Preservar pesquisa, compartilhamentos, leituras recebidas e perfil próprio.
 - [x] Cobrir navegação mobile e perfis públicos em regressões.
 - [x] Publicar o refinamento da área Pessoas e solicitar validação.
+
+## Reestruturação de perfil público e conexão
+
+- [x] Separar a página de perfil público do diálogo de solicitação de conexão.
+- [x] Criar uma rota contextual para visualizar o perfil de colega ou usuário pesquisável.
+- [x] Manter o perfil próprio no avatar e preservar a visibilidade definida pelo titular.
+- [x] Restringir o diálogo a pedir, aceitar, recusar ou bloquear conexões.
+- [x] Melhorar os estados de carregamento, privacidade, erro e retorno da página de perfil público.
+- [x] Cobrir navegação, privacidade e ações de conexão com regressões automatizadas.
+- [x] Validar em desktop e mobile, publicar e solicitar novo teste.

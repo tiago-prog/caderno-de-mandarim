@@ -41,18 +41,24 @@
 .share-card p { margin: .25rem 0; font-family: inherit; font-size: .75rem; }
 .share-card-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .35rem; }
 .share-card-actions button { white-space: nowrap; }
-.social-profile-overlay { position: fixed; z-index: 80; top: 50%; left: 50%; width: min(460px, calc(100vw - 2rem)); max-height: min(670px, calc(100dvh - 2rem)); overflow: auto; transform: translate(-50%, -50%); padding: 1.5rem; color: #172a35; border: 1px solid rgba(23, 42, 53, .2); border-top: 4px solid #c8654a; background: #fffcf4; box-shadow: 0 24px 70px rgba(23, 42, 53, .24); }
-.social-profile-overlay::before { content: ""; position: fixed; z-index: -1; top: 50%; left: 50%; width: 100vw; height: 100dvh; transform: translate(-50%, -50%); background: rgba(23, 42, 53, .32); }
 .social-overlay-close { position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center; width: 34px; height: 34px; color: #172a35; border: 1px solid rgba(23, 42, 53, .14); background: transparent; cursor: pointer; }
-.social-profile-overlay .public-profile-avatar { width: 64px; height: 64px; margin-bottom: 1rem; box-shadow: 4px 4px 0 #c8654a; font-size: 1.8rem; }
-.social-profile-overlay h2 { margin: .35rem 0 .1rem; font-family: "DM Serif Display", serif; font-size: 2rem; font-weight: 400; }
-.public-handle { margin: 0; color: #777c76; font-family: "JetBrains Mono", monospace; font-size: .72rem; }
-.public-profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.2rem 0; }
-.public-profile-stats span { padding: .6rem; border: 1px solid rgba(23, 42, 53, .12); color: #777c76; font-size: .68rem; }
-.public-profile-stats strong { display: block; color: #172a35; font-family: "DM Serif Display", serif; font-size: 1.5rem; font-weight: 400; }
-.public-profile-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
-.public-profile-badges span { padding: .4rem .55rem; color: #fffdf6; background: #557b61; font-family: "Noto Serif SC", serif; }
-.social-profile-overlay > .button-seal { border: 0; cursor: pointer; }
+.public-profile-page { max-width: 1180px; }
+.public-profile-back { white-space: nowrap; }
+.public-profile-hero { grid-template-columns: auto minmax(0, 1fr) minmax(190px, 250px); }
+.public-profile-connection { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding-left: 1.2rem; border-left: 1px solid rgba(23, 42, 53, .14); }
+.public-profile-connection > span { color: #c8654a; font-family: "JetBrains Mono", monospace; font-size: .63rem; font-weight: 700; letter-spacing: .12em; }
+.public-profile-connection strong { color: #172a35; font-family: "DM Serif Display", serif; font-size: 1.2rem; font-weight: 400; }
+.public-profile-connection small { color: #6e756f; font-size: .72rem; line-height: 1.4; }
+.public-profile-connection .button-seal, .public-profile-connection .button-quiet { margin-top: auto; border: 0; cursor: pointer; }
+.public-profile-connection--accepted strong { color: #557b61; }
+.public-profile-connection--blocked strong { color: #c8654a; }
+.public-profile-private-panel { display: flex; align-items: flex-start; gap: .9rem; }
+.public-profile-private-panel > svg { flex: 0 0 auto; margin-top: .2rem; color: #c8654a; }
+.public-profile-private-panel h2 { margin: .25rem 0; color: #172a35; font-family: "DM Serif Display", serif; font-size: 1.5rem; font-weight: 400; }
+.public-profile-private-panel p { margin: 0; color: #6e756f; font-size: .82rem; line-height: 1.55; }
+.public-profile-state { display: grid; justify-items: start; gap: .75rem; max-width: 540px; margin: 14vh auto; padding: 1.5rem; border: 1px solid rgba(23, 42, 53, .14); border-left: 4px solid #c8654a; background: rgba(255, 252, 244, .74); }
+.public-profile-state svg { color: #c8654a; }.public-profile-state h1 { margin: 0; color: #172a35; font-family: "DM Serif Display", serif; font-size: 2rem; font-weight: 400; }.public-profile-state p { margin: 0; color: #6e756f; line-height: 1.55; }
+.connection-request-dialog { max-width: 430px; color: #172a35; border-color: rgba(23, 42, 53, .18); border-top: 4px solid #c8654a; background: #fffcf4; }.connection-request-dialog [data-slot="dialog-title"] { color: #172a35; font-family: "DM Serif Display", serif; font-size: 1.8rem; font-weight: 400; }.connection-request-dialog [data-slot="dialog-description"] { color: #6e756f; line-height: 1.5; }.connection-request-dialog [data-slot="dialog-close"] { color: #172a35; }.connection-request-person { display: flex; align-items: center; gap: .7rem; padding: .75rem; border: 1px solid rgba(23, 42, 53, .12); background: rgba(255,255,255,.38); }.connection-request-person strong, .connection-request-person small { display: block; }.connection-request-person strong { color: #172a35; font-size: .85rem; }.connection-request-person small { margin-top: .15rem; color: #777c76; font-family: "JetBrains Mono", monospace; font-size: .68rem; }.connection-request-dialog [data-slot="dialog-footer"] button { border: 0; cursor: pointer; }
 @media (max-width: 760px) {
   .social-grid { grid-template-columns: 1fr; }
   .social-panel { padding: 1rem; }
@@ -61,7 +67,7 @@
   .share-form > button { grid-column: 1; justify-self: stretch; justify-content: center; }
   .share-card { display: grid; gap: .8rem; }
   .share-card-actions { justify-content: start; }
-  .social-profile-overlay { padding: 1.2rem; }
+  .public-profile-hero { grid-template-columns: auto minmax(0, 1fr); }.public-profile-connection { grid-column: 1 / -1; padding: 1rem 0 0; border-top: 1px solid rgba(23, 42, 53, .14); border-left: 0; }.public-profile-connection .button-seal, .public-profile-connection .button-quiet { margin-top: .3rem; }
 }
 
 .shared-text-overlay { position: fixed; z-index: 81; top: 50%; left: 50%; width: min(680px, calc(100vw - 2rem)); max-height: min(720px, calc(100dvh - 2rem)); overflow: auto; transform: translate(-50%, -50%); padding: 1.5rem; color: #172a35; border: 1px solid rgba(23, 42, 53, .2); border-top: 4px solid #557b61; background: #fffcf4; box-shadow: 0 24px 70px rgba(23, 42, 53, .24); }

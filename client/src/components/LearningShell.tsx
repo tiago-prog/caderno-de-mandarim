@@ -18,16 +18,17 @@ export function LearningShell({ children, compact = false }: { children: ReactNo
   const { user, loading } = useAuth();
   const [leavingLogin, setLeavingLogin] = useState(false);
   const enterCaderno = () => { setLeavingLogin(true); window.setTimeout(() => startLogin(), 170); };
+  const itemIsActive = (href: string) => href === "/" ? location === "/" : href === "/social" ? location.startsWith("/social") || location.startsWith("/people/") : location.startsWith(href);
   if (loading) return <div className="auth-page"><div className="auth-content"><span className="auth-seal">词</span><p>Verificando sua sessão de estudo…</p></div></div>;
   if (!user) return <div className={`auth-page ${leavingLogin ? "leaving" : ""}`}><span className="auth-watermark" aria-hidden="true">词</span><span className="auth-dot" aria-hidden="true" /><span className="auth-corner" aria-hidden="true">生词本</span><div className="auth-content"><span className="auth-seal">词</span><h1>生词本</h1><div className="auth-rule"><i /><b>◇</b><i /></div><p>Caderno de Vocabulário em Mandarim</p><button className="auth-login-button" onClick={enterCaderno}><span>生</span>Entrar no caderno</button></div><footer><strong>学而时习之，不亦说乎</strong><span>Aprender e praticar constantemente — não é isso uma alegria?</span></footer></div>;
   return <div className={`learning-app ${compact ? "reader-app" : ""}`}>
     {!compact && <aside className="learning-sidebar">
       <button className="brand-wordmark" onClick={() => navigate("/")}><span className="brand-seal">生</span><span><strong>生词本</strong><small>SHĒNGCÍBĚN · CADERNO</small></span></button>
-      <nav aria-label="Navegação principal">{menu.map(item => { const active = item.href === "/" ? location === "/" : location.startsWith(item.href); const Icon = item.icon; return <button key={item.href} className={`side-nav-item ${active ? "active" : ""}`} onClick={() => navigate(item.href)}><span className="nav-glyph">{item.glyph}</span><span>{item.label}</span><Icon size={15} /></button>; })}</nav>
+      <nav aria-label="Navegação principal">{menu.map(item => { const active = itemIsActive(item.href); const Icon = item.icon; return <button key={item.href} className={`side-nav-item ${active ? "active" : ""}`} onClick={() => navigate(item.href)}><span className="nav-glyph">{item.glyph}</span><span>{item.label}</span><Icon size={15} /></button>; })}</nav>
       <div className="sidebar-note"><Flame size={15} /><span>Estude pouco, mas estude sempre.</span></div>
     </aside>}
     <main className="learning-main" key={location}>{children}</main>
-    {!compact && <nav className="mobile-nav" aria-label="Navegação móvel">{menu.map(item => { const active = item.href === "/" ? location === "/" : location.startsWith(item.href); const Icon = item.icon; return <button key={item.href} className={active ? "active" : ""} onClick={() => navigate(item.href)}><Icon size={18} /><span>{item.label}</span></button>; })}</nav>}
+    {!compact && <nav className="mobile-nav" aria-label="Navegação móvel">{menu.map(item => { const active = itemIsActive(item.href); const Icon = item.icon; return <button key={item.href} className={active ? "active" : ""} onClick={() => navigate(item.href)}><Icon size={18} /><span>{item.label}</span></button>; })}</nav>}
     {!compact && <AccountPanel />}
   </div>;
 }
