@@ -344,3 +344,11 @@
 - [x] Priorizar a tradução editorial no leitor, painel e salvamento no caderno.
 - [x] Cobrir cobertura, fallback em inglês, persistência de sentido e regressões de SRS.
 - [x] Validar e publicar a camada editorial de português.
+
+## Revisão de rolagem do leitor em desktop
+
+- [x] Auditar as áreas roláveis do documento, painel e controles do leitor em desktop.
+- [x] Reproduzir e isolar conflitos de altura, overflow e rolagem concorrente no desktop.
+- [ ] Corrigir apenas os conflitos confirmados, preservando o comportamento mobile aprovado.
+- [ ] Cobrir a rolagem desktop e os estados de captura e painel em regressões.
+- [x] Validar o diagnóstico em desktop sem alterar o comportamento mobile aprovado.
