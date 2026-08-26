@@ -376,3 +376,13 @@
 - [x] Preparar arquivo ZIP limpo com o código, documentação, lockfile e arquivos de configuração essenciais.
 - [x] Criar e preencher o repositório privado caso a conta GitHub esteja autorizada nesta sessão.
 - [x] Entregar o arquivo e informar claramente o resultado da publicação privada.
+
+## Google OAuth e publicação npm
+
+- [x] Diagnosticar o Docker de publicação que ainda tenta executar pnpm e restaurar o deploy com npm.
+- [x] Mapear o fluxo de autenticação original e as dependências do login atual.
+- [x] Definir a migração para Google OAuth sem perder o vínculo dos usuários e seus dados.
+- [ ] Configurar as credenciais e URLs de retorno necessárias para Google OAuth.
+- [x] Implementar a entrada, retorno e encerramento de sessão por Google OAuth.
+- [x] Cobrir regressões de autenticação e validar localmente a build e o redirecionamento Google.
+- [ ] Publicar e validar o callback de produção após a autorização da URI Google.

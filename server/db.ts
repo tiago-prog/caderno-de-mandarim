@@ -89,4 +89,57 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
+export async function linkGoogleIdentity(profile: {
+  subject: string;
+  email: string;
+  name: string | null;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is unavailable");
+
+  const googleOpenId = `google:${profile.subject}`;
+  const now = new Date();
+  const byGoogleSubject = await db.select().from(users).where(eq(users.googleSubject, profile.subject)).limit(1);
+  const existingGoogleUser = byGoogleSubject[0];
+
+  if (existingGoogleUser) {
+    await db.update(users).set({
+      openId: googleOpenId,
+      email: profile.email,
+      name: profile.name,
+      loginMethod: "google",
+      lastSignedIn: now,
+    }).where(eq(users.id, existingGoogleUser.id));
+    return { openId: googleOpenId, name: profile.name ?? existingGoogleUser.name ?? "" };
+  }
+
+  const sameEmailUsers = await db.select().from(users).where(eq(users.email, profile.email)).limit(2);
+  if (sameEmailUsers.length > 1) {
+    throw new Error("Ambiguous existing account for this verified Google email");
+  }
+
+  const existingEmailUser = sameEmailUsers[0];
+  if (existingEmailUser) {
+    await db.update(users).set({
+      openId: googleOpenId,
+      googleSubject: profile.subject,
+      email: profile.email,
+      name: profile.name,
+      loginMethod: "google",
+      lastSignedIn: now,
+    }).where(eq(users.id, existingEmailUser.id));
+    return { openId: googleOpenId, name: profile.name ?? existingEmailUser.name ?? "" };
+  }
+
+  await db.insert(users).values({
+    openId: googleOpenId,
+    googleSubject: profile.subject,
+    email: profile.email,
+    name: profile.name,
+    loginMethod: "google",
+    lastSignedIn: now,
+  });
+  return { openId: googleOpenId, name: profile.name ?? "" };
+}
+
 // TODO: add feature queries here as your schema grows.

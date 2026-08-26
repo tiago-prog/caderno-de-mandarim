@@ -289,7 +289,13 @@ class SDKServer {
     const signedInAt = new Date();
     let user = await db.getUserByOpenId(sessionUserId);
 
-    // If user not in DB, sync from OAuth server automatically
+    // Google identities are created during the OAuth callback. Never fall back
+    // to the former provider for an unknown Google subject.
+    if (!user && sessionUserId.startsWith("google:")) {
+      throw ForbiddenError("Google session does not match a local account");
+    }
+
+    // If user not in DB, preserve the legacy provider sync for existing sessions.
     if (!user) {
       try {
         const userInfo = await this.getUserInfoWithJwt(sessionToken ?? "");
