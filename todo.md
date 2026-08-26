@@ -284,3 +284,13 @@
 - [x] Integrar privacidade e visibilidade dos selos ao perfil.
 - [x] Cobrir perfil, selos, privacidade, autenticação e responsividade em testes.
 - [x] Publicar a primeira etapa social e solicitar validação do usuário.
+
+## Refinamento de Pessoas — retomado após restauração da base social
+
+- [x] Corrigir o overflow da navegação com cinco abas no mobile.
+- [x] Permitir abrir o perfil público ao tocar em uma conexão.
+- [x] Criar a visualização correta de perfis de conexões e usuários com perfil visível.
+- [x] Aplicar a privacidade e bloquear a visualização quando o perfil estiver fechado.
+- [x] Preservar pesquisa, compartilhamentos, leituras recebidas e perfil próprio.
+- [x] Cobrir navegação mobile e perfis públicos em regressões.
+- [x] Publicar o refinamento da área Pessoas e solicitar validação.
