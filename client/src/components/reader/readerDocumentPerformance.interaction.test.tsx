@@ -88,7 +88,18 @@ describe("instrumentação do documento do leitor", () => {
     const onDictionarySelect = vi.fn();
     const entry = { id: "hsk20-1-学习", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: ["to study"], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] }, translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null };
     render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} dictionaryLines={[[{ value: "我", entry: null }, { value: "学习", entry }, { value: "中文", entry: null }, { value: "。", entry: null }]]} onDictionarySelect={onDictionarySelect} />);
-    fireEvent.click(screen.getByRole("button", { name: "Consultar 学习 no dicionário HSK 2.0" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Consultar 学习 no dicionário HSK 2.0" })[0]!);
     expect(onDictionarySelect).toHaveBeenCalledWith(entry, 0);
+  });
+
+  it("mantém um ruby por hanzi ao exibir uma palavra HSK de vários caracteres", () => {
+    const lines = ["我学习。"];
+    const entry = { id: "hsk20-1-学习", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: ["to study"], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] }, translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null };
+    render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} dictionaryLines={[[{ value: "我", entry: null }, { value: "学习", entry }, { value: "。", entry: null }]]} onDictionarySelect={vi.fn()} />);
+    const dictionaryRubies = screen.getAllByRole("button", { name: "Consultar 学习 no dicionário HSK 2.0" });
+    expect(dictionaryRubies).toHaveLength(2);
+    expect(dictionaryRubies.map(ruby => ruby.firstChild?.textContent)).toEqual(["学", "习"]);
+    expect(dictionaryRubies[0]?.textContent).toContain("xué");
+    expect(dictionaryRubies[1]?.textContent).toContain("xí");
   });
 });

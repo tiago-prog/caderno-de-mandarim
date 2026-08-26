@@ -58,11 +58,21 @@ export function ReaderDocument({ text, lines, lineTokens, translations, fullTran
                 if (!isCjk(character)) return <span key={`${character}-${index}`} className="reader-next-punctuation">{character}</span>;
                 const pinyinVisible = isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, hoveredCharacter === character ? new Set([character]) : new Set());
                 return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? characterPinyin : ""}</rt></ruby>;
-              }) : (dictionaryLines[lineIndex] || []).map(({ value, entry }, index) => {
-                if (!entry) return <span key={`${value}-${index}`} className={isCjk(value) ? "reader-next-ruby reader-next-ruby--unmatched" : "reader-next-punctuation"}>{value}</span>;
-                const pinyinVisible = pinyinMode === "always" || (pinyinMode === "adaptive" && Array.from(value).some(character => isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set())));
-                return <button type="button" key={`${entry.id}-${index}`} className="reader-next-dictionary-token" aria-label={`Consultar ${entry.simplified} no dicionário HSK 2.0`} onClick={() => onDictionarySelect(entry, lineIndex)}><ruby><span>{value}</span><rt>{pinyinVisible ? entry.pinyin : ""}</rt></ruby></button>;
-              })}
+              }) : (() => {
+                let characterOffset = 0;
+                return (dictionaryLines[lineIndex] || []).map(({ value, entry }, index) => {
+                  const characters = Array.from(value);
+                  const fallbackPinyin = characters.map((_, characterIndex) => lineTokens[lineIndex]?.[characterOffset + characterIndex]?.pinyin ?? "");
+                  characterOffset += characters.length;
+                  if (!entry) {
+                    if (!isCjk(value)) return <span key={`${value}-${index}`} className="reader-next-punctuation">{value}</span>;
+                    return <React.Fragment key={`${value}-${index}`}>{characters.map((character, characterIndex) => <ruby key={`${character}-${characterIndex}`} className="reader-next-ruby reader-next-ruby--unmatched">{character}<rt>{isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set()) ? fallbackPinyin[characterIndex] : ""}</rt></ruby>)}</React.Fragment>;
+                  }
+                  const dictionaryPinyin = entry.pinyin.trim().split(/\s+/).filter(Boolean);
+                  const pinyinByCharacter = dictionaryPinyin.length === characters.length ? dictionaryPinyin : fallbackPinyin;
+                  return <React.Fragment key={`${entry.id}-${index}`}>{characters.map((character, characterIndex) => <ruby key={`${entry.id}-${characterIndex}`} className="reader-next-ruby reader-next-dictionary-ruby" role="button" tabIndex={0} aria-label={`Consultar ${entry.simplified} no dicionário HSK 2.0`} onClick={() => onDictionarySelect(entry, lineIndex)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onDictionarySelect(entry, lineIndex); } }}>{character}<rt>{isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set()) ? pinyinByCharacter[characterIndex] : ""}</rt></ruby>)}</React.Fragment>;
+                });
+              })()}
             </div>
             {inlineTranslationVisible && translations.length === lines.length && <p className={`reader-next-translation ${translations[lineIndex] ? "" : "missing"}`}>{translations[lineIndex] || "Tradução não definida para esta sentença."}</p>}
           </div>

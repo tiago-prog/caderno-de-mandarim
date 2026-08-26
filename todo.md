@@ -314,3 +314,11 @@
 - [x] Registrar a palavra com frase e texto de origem sem romper captura, SRS, tradução ou pinyin existentes.
 - [x] Cobrir dados, busca, adição ao caderno e regressões do leitor com testes automatizados.
 - [x] Validar o MVP em desktop e mobile, publicar e solicitar teste.
+
+## Correção de alinhamento pinyin–hanzi no leitor
+
+- [x] Diagnosticar a diferença de composição entre o modo normal segmentado e o modo Captura.
+- [x] Reestruturar a renderização de pinyin no modo normal para preservar correspondência visual com cada hanzi.
+- [x] Manter clique de dicionário por palavra, captura manual e modos Sempre, Adaptativo e Desligado.
+- [x] Cobrir alinhamento e clique de dicionário com regressões automatizadas.
+- [x] Validar em mobile e desktop, publicar e solicitar teste.
