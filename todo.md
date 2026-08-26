@@ -334,3 +334,13 @@
 - [x] Implementar fallback de IA somente para baixa confiança, com cache persistido do resultado.
 - [x] Testar 上个周末, 听到这个消息, 去了, 这个, 我喜欢学习中文 e 咖啡馆, além das regressões existentes.
 - [x] Validar compatibilidade com alinhamento, tradução por sentença, SRS e publicação.
+
+## Camada editorial própria de português
+
+- [x] Auditar candidatos lexicais sem tradução em português e medir a cobertura atual.
+- [x] Modelar traduções editoriais próprias com sentido, proveniência, status de revisão e prioridade sobre fallback em inglês.
+- [x] Preservar os campos originais HSK 2.0 e CC-CEDICT sem sobrescrita.
+- [x] Gerar traduções próprias somente para lacunas PT-BR com critérios de qualidade e rastreabilidade.
+- [x] Priorizar a tradução editorial no leitor, painel e salvamento no caderno.
+- [x] Cobrir cobertura, fallback em inglês, persistência de sentido e regressões de SRS.
+- [x] Validar e publicar a camada editorial de português.

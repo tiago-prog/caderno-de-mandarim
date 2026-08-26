@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
-import { hskDictionaryEntries, hskLexicalCandidates, lexicalSentenceCaches } from "../drizzle/schema";
+import { hskDictionaryEntries, hskLexicalCandidates, lexicalEditorialTranslations, lexicalSentenceCaches } from "../drizzle/schema";
 import { getDb } from "./db";
 import { invokeLLM } from "./_core/llm";
 
@@ -64,7 +64,27 @@ export function buildHsk2DictionaryIndex(entries: MiniPlecoEntry[], alternatives
 
 export async function loadHsk2DictionaryIndex() {
   if (cachedIndex) return cachedIndex;
-  if (!loadingIndex) loadingIndex = (async () => { const db = await getDb(); if (!db) throw new Error("Banco indisponível"); const [sourceRows, candidateRows] = await Promise.all([db.select().from(hskDictionaryEntries).where(eq(hskDictionaryEntries.hskVersion, HSK_2_VERSION)), db.select().from(hskLexicalCandidates)]); cachedIndex = buildHsk2DictionaryIndex(sourceRows.map(entryFromRow), candidateRows.map(row => ({ id: row.id, hskEntryId: row.hskEntryId, surface: row.surface, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: parse<string[]>(row.meaningsPtBr, []), partOfSpeechPtBr: parse<string[]>(row.partOfSpeechPtBr, []), labels: parse<string[]>(row.labels, []), frequencyRank: row.frequencyRank, hskFirstLevel: row.hskFirstLevel, preferred: row.preferred === 1 }))); return cachedIndex; })().finally(() => { loadingIndex = null; });
+  if (!loadingIndex) loadingIndex = (async () => {
+    const db = await getDb();
+    if (!db) throw new Error("Banco indisponível");
+    const [sourceRows, candidateRows, editorialRows] = await Promise.all([
+      db.select().from(hskDictionaryEntries).where(eq(hskDictionaryEntries.hskVersion, HSK_2_VERSION)),
+      db.select().from(hskLexicalCandidates),
+      db.select().from(lexicalEditorialTranslations).where(eq(lexicalEditorialTranslations.language, "pt-BR")),
+    ]);
+    const editorialByCandidate = new Map(editorialRows.map(row => [row.candidateId, row]));
+    cachedIndex = buildHsk2DictionaryIndex(sourceRows.map(entryFromRow), candidateRows.map(row => {
+      const editorial = editorialByCandidate.get(row.id);
+      const editorialMeanings = editorial ? parse<string[]>(editorial.meanings, []) : [];
+      return {
+        id: row.id, hskEntryId: row.hskEntryId, surface: row.surface, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered,
+        meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: editorialMeanings.length ? editorialMeanings : parse<string[]>(row.meaningsPtBr, []),
+        partOfSpeechPtBr: parse<string[]>(row.partOfSpeechPtBr, []), labels: parse<string[]>(row.labels, []), frequencyRank: row.frequencyRank,
+        hskFirstLevel: row.hskFirstLevel, preferred: row.preferred === 1,
+      };
+    }));
+    return cachedIndex;
+  })().finally(() => { loadingIndex = null; });
   return loadingIndex;
 }
 export const clearHsk2DictionaryCache = () => { cachedIndex = null; };

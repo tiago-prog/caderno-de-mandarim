@@ -140,6 +140,28 @@ export const lexicalSentenceCaches = mysqlTable("lexicalSentenceCaches", {
   uniqueIndex("lexical_cache_user_sentence_uq").on(table.userId, table.hskVersion, table.resolverVersion, table.sentenceHash),
 ]);
 
+/**
+ * Camada editorial própria de tradução. Não altera HSK 2.0 nem CC-CEDICT;
+ * cada glossário permanece rastreável ao sentido lexical que o motivou.
+ */
+export const lexicalEditorialTranslations = mysqlTable("lexicalEditorialTranslations", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  candidateId: varchar("candidateId", { length: 128 }).notNull(),
+  language: varchar("language", { length: 16 }).default("pt-BR").notNull(),
+  meanings: mediumtext("meanings").notNull(),
+  status: mysqlEnum("status", ["draft", "reviewed"]).default("draft").notNull(),
+  sourceName: varchar("sourceName", { length: 64 }).notNull(),
+  sourceDefinitionHash: varchar("sourceDefinitionHash", { length: 64 }).notNull(),
+  model: varchar("model", { length: 64 }),
+  confidence: varchar("confidence", { length: 16 }).notNull(),
+  notes: text("notes").default("").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [
+  uniqueIndex("lexical_editorial_candidate_language_uq").on(table.candidateId, table.language),
+  index("lexical_editorial_status_idx").on(table.status, table.language),
+]);
+
 export const texts = mysqlTable("texts", {
   id: varchar("id", { length: 64 }).primaryKey(),
   userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -190,3 +212,4 @@ export type SocialConnection = typeof socialConnections.$inferSelect;
 export type TextShare = typeof textShares.$inferSelect;
 export type HskDictionaryEntry = typeof hskDictionaryEntries.$inferSelect;
 export type HskLexicalCandidate = typeof hskLexicalCandidates.$inferSelect;
+export type LexicalEditorialTranslation = typeof lexicalEditorialTranslations.$inferSelect;
