@@ -369,3 +369,10 @@
 - [x] Remover com segurança apenas artefatos obsoletos ou desnecessários para instalar e executar o aplicativo.
 - [x] Validar instalação limpa, TypeScript, testes, build e inicialização com npm.
 - [x] Publicar a versão consolidada e entregar somente os elementos importantes.
+
+## Entrega de código consolidado
+
+- [ ] Verificar a autorização disponível para publicar em um repositório privado no GitHub de Tiago D Neves.
+- [x] Preparar arquivo ZIP limpo com o código, documentação, lockfile e arquivos de configuração essenciais.
+- [ ] Criar e preencher o repositório privado caso a conta GitHub esteja autorizada nesta sessão.
+- [ ] Entregar o arquivo e informar claramente o resultado da publicação privada.
