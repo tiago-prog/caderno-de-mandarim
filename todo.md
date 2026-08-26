@@ -359,4 +359,4 @@
 - [x] Manter topbar, pinyin, tradução, informações e modo Capturar disponíveis enquanto o documento rola.
 - [x] Manter o painel lateral persistente e com rolagem própria quando seu conteúdo exceder a viewport.
 - [x] Cobrir o contrato de viewport desktop e preservar o fallback mobile existente.
-- [ ] Validar, publicar e solicitar teste da experiência desktop.
+- [x] Validar, publicar e solicitar teste da experiência desktop.
