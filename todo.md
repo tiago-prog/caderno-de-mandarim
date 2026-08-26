@@ -368,4 +368,4 @@
 - [x] Migrar o lockfile e os comandos de execução, desenvolvimento, teste e build para npm.
 - [x] Remover com segurança apenas artefatos obsoletos ou desnecessários para instalar e executar o aplicativo.
 - [x] Validar instalação limpa, TypeScript, testes, build e inicialização com npm.
-- [ ] Publicar a versão consolidada e entregar somente os elementos importantes.
+- [x] Publicar a versão consolidada e entregar somente os elementos importantes.
