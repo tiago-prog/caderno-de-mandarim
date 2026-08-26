@@ -360,3 +360,12 @@
 - [x] Manter o painel lateral persistente e com rolagem própria quando seu conteúdo exceder a viewport.
 - [x] Cobrir o contrato de viewport desktop e preservar o fallback mobile existente.
 - [x] Validar, publicar e solicitar teste da experiência desktop.
+
+## Consolidação final para entrega npm
+
+- [x] Inventariar scripts, dependências, arquivos de trabalho e referências legadas do projeto.
+- [x] Registrar autoria de Tiago D Neves e o GitHub tiago-prog nos metadados e na documentação essencial.
+- [x] Migrar o lockfile e os comandos de execução, desenvolvimento, teste e build para npm.
+- [x] Remover com segurança apenas artefatos obsoletos ou desnecessários para instalar e executar o aplicativo.
+- [x] Validar instalação limpa, TypeScript, testes, build e inicialização com npm.
+- [ ] Publicar a versão consolidada e entregar somente os elementos importantes.
