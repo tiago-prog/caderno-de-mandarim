@@ -263,11 +263,11 @@
 
 ## Backlog social — implementação futura
 
-- [ ] Implementar perfil próprio acessível pelo avatar.
-- [ ] Implementar pesquisa segura de usuários e visualização de perfis conforme privacidade.
-- [ ] Implementar compartilhamento de textos com autorização explícita e controle de cópia.
-- [ ] Implementar estatísticas e selos após aprovação do modelo social.
-- [ ] Cobrir privacidade, autorização, abuso, bloqueio e regressões de autenticação.
+- [x] Implementar perfil próprio acessível pelo avatar.
+- [x] Implementar pesquisa segura de usuários e visualização de perfis conforme privacidade.
+- [x] Implementar compartilhamento de textos com autorização explícita e controle de cópia.
+- [x] Implementar estatísticas e selos após aprovação do modelo social.
+- [x] Cobrir privacidade, autorização, abuso, bloqueio e regressões de autenticação.
 - [ ] Publicar a primeira etapa social e solicitar validação.
 
 # End Project TODO

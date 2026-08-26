@@ -34,6 +34,26 @@ export const userBadges = mysqlTable("userBadges", {
   achievedAt: timestamp("achievedAt").defaultNow().notNull(),
 }, table => [uniqueIndex("user_badges_user_key_uq").on(table.userId, table.badgeKey), index("user_badges_user_idx").on(table.userId)]);
 
+export const socialConnections = mysqlTable("socialConnections", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  requesterId: int("requesterId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  recipientId: int("recipientId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  status: mysqlEnum("status", ["pending", "accepted", "blocked"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [uniqueIndex("social_connections_pair_uq").on(table.requesterId, table.recipientId), index("social_connections_recipient_idx").on(table.recipientId, table.status), index("social_connections_requester_idx").on(table.requesterId, table.status)]);
+
+export const textShares = mysqlTable("textShares", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  textId: varchar("textId", { length: 64 }).notNull().references(() => texts.id, { onDelete: "cascade" }),
+  ownerId: int("ownerId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  recipientId: int("recipientId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  status: mysqlEnum("status", ["pending", "accepted", "revoked"]).default("pending").notNull(),
+  allowCopy: int("allowCopy").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  acceptedAt: timestamp("acceptedAt"),
+}, table => [uniqueIndex("text_shares_pair_uq").on(table.textId, table.recipientId), index("text_shares_recipient_idx").on(table.recipientId, table.status), index("text_shares_owner_idx").on(table.ownerId, table.status)]);
+
 export const words = mysqlTable("words", {
   id: varchar("id", { length: 64 }).primaryKey(),
   userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -95,3 +115,5 @@ export type Word = typeof words.$inferSelect;
 export type TextRecord = typeof texts.$inferSelect;
 export type PendingCapture = typeof pendingCaptures.$inferSelect;
 export type UserBadge = typeof userBadges.$inferSelect;
+export type SocialConnection = typeof socialConnections.$inferSelect;
+export type TextShare = typeof textShares.$inferSelect;

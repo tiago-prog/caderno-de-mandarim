@@ -1,4 +1,4 @@
-import { BookOpenText, ChevronRight, FileText, Flame, Home, PanelLeft, Sparkles, Tags } from "lucide-react";
+import { BookOpenText, ChevronRight, FileText, Flame, Home, PanelLeft, Search, Sparkles, Tags, UsersRound } from "lucide-react";
 import { AccountPanel } from "@/components/AccountPanel";
 import { ReactNode, useState } from "react";
 import { useLocation } from "wouter";
@@ -10,6 +10,7 @@ const menu = [
   { href: "/words", label: "Palavras", icon: Tags, glyph: "词" },
   { href: "/texts", label: "Textos", icon: FileText, glyph: "文" },
   { href: "/review", label: "Revisão", icon: Sparkles, glyph: "复" },
+  { href: "/social", label: "Pessoas", icon: UsersRound, glyph: "友" },
 ];
 
 export function LearningShell({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
