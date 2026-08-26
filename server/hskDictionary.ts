@@ -1,94 +1,157 @@
-import { eq } from "drizzle-orm";
-import { hskDictionaryEntries } from "../drizzle/schema";
+import { createHash } from "node:crypto";
+import { and, eq } from "drizzle-orm";
+import { nanoid } from "nanoid";
+import { hskDictionaryEntries, hskLexicalCandidates, lexicalSentenceCaches } from "../drizzle/schema";
 import { getDb } from "./db";
+import { invokeLLM } from "./_core/llm";
 
 export const HSK_2_VERSION = "2.0" as const;
+export const LEXICAL_RESOLVER_VERSION = "contextual-hsk20-v1";
 const CJK = /[\u3400-\u9fff]/;
 
-type ParsedLayer = {
-  meanings_pt_br?: string[];
-  part_of_speech_pt_br?: string[];
-  translation?: { status?: string; reviewed_by_human?: boolean; confidence?: string | null; needs_review?: boolean; notes?: string | null };
-};
-
-type SourceData = {
-  source?: unknown;
-  hsk?: { system?: string; version?: string; first_level?: number; cumulative_levels?: number[] };
-};
+type Layer = { meanings_pt_br?: string[]; part_of_speech_pt_br?: string[]; translation?: { status?: string; reviewed_by_human?: boolean; confidence?: string | null; needs_review?: boolean; notes?: string | null } };
+type Source = { source?: unknown; hsk?: { cumulative_levels?: number[] }; frequency_rank?: number };
 
 export type MiniPlecoEntry = {
-  id: string;
-  simplified: string;
-  traditional: string;
-  pinyin: string;
-  pinyinNumbered: string;
-  meaningsEn: string[];
-  meaningsPtBr: string[];
-  partOfSpeechPtBr: string[];
+  id: string; candidateId?: string; simplified: string; traditional: string; pinyin: string; pinyinNumbered: string;
+  meaningsEn: string[]; meaningsPtBr: string[]; partOfSpeechPtBr: string[]; labels?: string[];
   hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] };
-  translation: { status: string; reviewedByHuman: boolean; confidence: string | null; needsReview: boolean; notes: string | null };
-  source: unknown;
+  translation: { status: string; reviewedByHuman: boolean; confidence: string | null; needsReview: boolean; notes: string | null }; source: unknown;
 };
 
-type DictionaryIndex = { byId: Map<string, MiniPlecoEntry>; byForm: Map<string, MiniPlecoEntry[]> };
+export type MiniPlecoToken = {
+  value: string; surface: string; start: number; end: number; dictionaryEntryId: string | null; pinyinDisplay: string; pinyinByCharacter: string[];
+  senseId: string | null; confidence: "high" | "medium" | "low" | "ai"; entry: MiniPlecoEntry | null; candidateIds: string[];
+};
+
+export type ContextualCandidate = { id: string; hskEntryId: string; surface: string; traditional: string; pinyin: string; pinyinNumbered: string; meaningsEn: string[]; meaningsPtBr: string[]; partOfSpeechPtBr: string[]; labels: string[]; frequencyRank: number | null; hskFirstLevel: number; preferred: boolean };
+export type DictionaryIndex = { byId: Map<string, MiniPlecoEntry>; byForm: Map<string, ContextualCandidate[]>; candidatesById: Map<string, ContextualCandidate> };
 let cachedIndex: DictionaryIndex | null = null;
-let cachePromise: Promise<DictionaryIndex> | null = null;
+let loadingIndex: Promise<DictionaryIndex> | null = null;
 
-function parseJson<T>(value: string, fallback: T): T { try { return JSON.parse(value) as T; } catch { return fallback; } }
+const parse = <T,>(value: string, fallback: T): T => { try { return JSON.parse(value) as T; } catch { return fallback; } };
 
-function publicEntry(row: typeof hskDictionaryEntries.$inferSelect): MiniPlecoEntry {
-  const layer = parseJson<ParsedLayer>(row.ptBrLayer, {});
-  const source = parseJson<SourceData>(row.sourceEntry, {});
-  return {
-    id: row.id,
-    simplified: row.simplified,
-    traditional: row.traditional,
-    pinyin: row.pinyin,
-    pinyinNumbered: row.pinyinNumbered,
-    meaningsEn: parseJson<string[]>(row.meaningsEn, []),
-    meaningsPtBr: layer.meanings_pt_br ?? [],
-    partOfSpeechPtBr: layer.part_of_speech_pt_br ?? [],
-    hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: row.hskFirstLevel, cumulativeLevels: source.hsk?.cumulative_levels ?? [row.hskFirstLevel] },
-    translation: { status: layer.translation?.status ?? "unknown", reviewedByHuman: layer.translation?.reviewed_by_human ?? false, confidence: layer.translation?.confidence ?? null, needsReview: layer.translation?.needs_review ?? true, notes: layer.translation?.notes ?? null },
-    source: source.source ?? null,
-  };
+const numberedToTone = (value: string) => value.split(/\s+/).filter(Boolean).map(syllable => {
+  const matched = syllable.match(/^(.*?)([1-5])$/);
+  if (!matched) return syllable;
+  const base = matched[1]!.replace("u:", "ü"); const tone = Number(matched[2]); if (tone === 5) return base;
+  const position = base.includes("a") ? base.indexOf("a") : base.includes("e") ? base.indexOf("e") : base.includes("ou") ? base.indexOf("o") : Math.max(base.lastIndexOf("i"), base.lastIndexOf("o"), base.lastIndexOf("u"), base.lastIndexOf("ü"));
+  const marked: Record<string, string[]> = { a: ["ā", "á", "ǎ", "à"], e: ["ē", "é", "ě", "è"], i: ["ī", "í", "ǐ", "ì"], o: ["ō", "ó", "ǒ", "ò"], u: ["ū", "ú", "ǔ", "ù"], ü: ["ǖ", "ǘ", "ǚ", "ǜ"] };
+  return position < 0 || !marked[base[position]!]?.[tone - 1] ? base : `${base.slice(0, position)}${marked[base[position]!]![tone - 1]}${base.slice(position + 1)}`;
+}).join(" ");
+
+function entryFromRow(row: typeof hskDictionaryEntries.$inferSelect): MiniPlecoEntry {
+  const layer = parse<Layer>(row.ptBrLayer, {}); const source = parse<Source>(row.sourceEntry, {});
+  return { id: row.id, candidateId: `hsk20-source-${row.id}`, simplified: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: layer.meanings_pt_br ?? [], partOfSpeechPtBr: layer.part_of_speech_pt_br ?? [], labels: [], hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: row.hskFirstLevel, cumulativeLevels: source.hsk?.cumulative_levels ?? [row.hskFirstLevel] }, translation: { status: layer.translation?.status ?? "unknown", reviewedByHuman: layer.translation?.reviewed_by_human ?? false, confidence: layer.translation?.confidence ?? null, needsReview: layer.translation?.needs_review ?? true, notes: layer.translation?.notes ?? null }, source: source.source ?? null };
 }
 
-export function buildHsk2DictionaryIndex(entries: MiniPlecoEntry[]): DictionaryIndex {
+function sourceCandidate(entry: MiniPlecoEntry): ContextualCandidate {
+  const restricted = /used in|archaic|arcaic|literary/i.test(`${entry.meaningsEn.join(" ")} ${entry.translation.notes ?? ""}`);
+  return { id: entry.candidateId ?? `hsk20-source-${entry.id}`, hskEntryId: entry.id, surface: entry.simplified, traditional: entry.traditional, pinyin: entry.pinyin, pinyinNumbered: entry.pinyinNumbered, meaningsEn: entry.meaningsEn, meaningsPtBr: entry.meaningsPtBr, partOfSpeechPtBr: entry.partOfSpeechPtBr, labels: restricted ? ["archaic", "restricted"] : ["modern", "common"], frequencyRank: null, hskFirstLevel: entry.hsk.firstLevel, preferred: !restricted };
+}
+
+export function buildHsk2DictionaryIndex(entries: MiniPlecoEntry[], alternatives: ContextualCandidate[] = []): DictionaryIndex {
   const byId = new Map(entries.map(entry => [entry.id, entry]));
-  const byForm = new Map<string, MiniPlecoEntry[]>();
-  entries.forEach(entry => [entry.simplified, entry.traditional].filter(Boolean).forEach(form => byForm.set(form, [...(byForm.get(form) ?? []), entry])));
-  return { byId, byForm };
+  const sourceCandidates = entries.map(entry => {
+    const source = sourceCandidate(entry);
+    const hasEnrichedCandidate = alternatives.some(candidate => candidate.hskEntryId === entry.id && (candidate.surface === entry.simplified || candidate.traditional === entry.traditional));
+    return hasEnrichedCandidate ? { ...source, labels: ["hsk-source"], preferred: false } : source;
+  });
+  const all = [...sourceCandidates, ...alternatives]; const byForm = new Map<string, ContextualCandidate[]>();
+  all.forEach(candidate => [candidate.surface, candidate.traditional].filter(Boolean).forEach(form => byForm.set(form, [...(byForm.get(form) ?? []), candidate])));
+  return { byId, byForm, candidatesById: new Map(all.map(candidate => [candidate.id, candidate])) };
 }
 
 export async function loadHsk2DictionaryIndex() {
   if (cachedIndex) return cachedIndex;
-  if (!cachePromise) cachePromise = (async () => {
-    const db = await getDb();
-    if (!db) throw new Error("Banco indisponível");
-    const rows = await db.select().from(hskDictionaryEntries).where(eq(hskDictionaryEntries.hskVersion, HSK_2_VERSION));
-    cachedIndex = buildHsk2DictionaryIndex(rows.map(publicEntry));
-    return cachedIndex;
-  })().finally(() => { cachePromise = null; });
-  return cachePromise;
+  if (!loadingIndex) loadingIndex = (async () => { const db = await getDb(); if (!db) throw new Error("Banco indisponível"); const [sourceRows, candidateRows] = await Promise.all([db.select().from(hskDictionaryEntries).where(eq(hskDictionaryEntries.hskVersion, HSK_2_VERSION)), db.select().from(hskLexicalCandidates)]); cachedIndex = buildHsk2DictionaryIndex(sourceRows.map(entryFromRow), candidateRows.map(row => ({ id: row.id, hskEntryId: row.hskEntryId, surface: row.surface, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: parse<string[]>(row.meaningsPtBr, []), partOfSpeechPtBr: parse<string[]>(row.partOfSpeechPtBr, []), labels: parse<string[]>(row.labels, []), frequencyRank: row.frequencyRank, hskFirstLevel: row.hskFirstLevel, preferred: row.preferred === 1 }))); return cachedIndex; })().finally(() => { loadingIndex = null; });
+  return loadingIndex;
+}
+export const clearHsk2DictionaryCache = () => { cachedIndex = null; };
+
+function score(candidate: ContextualCandidate, line: string, start: number, end: number) {
+  const labels = new Set(candidate.labels); let result = candidate.preferred ? 60 : 0;
+  if (labels.has("modern")) result += 200; if (labels.has("common")) result += 60; if (labels.has("archaic") || labels.has("restricted") || labels.has("literary")) result -= 900; if (labels.has("rare")) result -= 500; if (labels.has("variant")) result -= 250;
+  result += Math.max(0, 18 - candidate.hskFirstLevel * 2);
+  result += candidate.frequencyRank ? Math.max(0, 20 - candidate.frequencyRank / 1000) : 0;
+  const previous = Array.from(line).slice(Math.max(0, start - 1), start).join(""); const next = Array.from(line).slice(end, end + 2).join(""); const pinyin = candidate.pinyinNumbered.toLowerCase();
+  if (labels.has("classifier") && /[这那哪几每一两]/.test(previous)) result += 300;
+  if (labels.has("particle") && candidate.surface === "了") result += 300;
+  if (candidate.surface === "个" && /[这那哪几每一两]/.test(previous) && pinyin.startsWith("ge4")) result += 1200;
+  if (candidate.surface === "了" && pinyin.startsWith("le5")) result += 1200;
+  if (candidate.surface === "上" && (next.startsWith("个") || /^[周月年次课]/.test(next)) && pinyin.startsWith("shang4")) result += 1200;
+  if (candidate.surface === "听" && /^[到见说写读懂话]/.test(next) && pinyin.startsWith("ting1")) result += 1200;
+  return result;
 }
 
-export function clearHsk2DictionaryCache() { cachedIndex = null; }
+function displayPinyin(candidate: ContextualCandidate, line: string, start: number) {
+  const previous = Array.from(line).slice(Math.max(0, start - 1), start).join(""); const pinyin = candidate.pinyinNumbered.toLowerCase();
+  if (candidate.surface === "个" && /[这那哪几每一两]/.test(previous) && pinyin.startsWith("ge4")) return "ge";
+  if (candidate.surface === "了" && pinyin.startsWith("le5")) return "le";
+  return numberedToTone(candidate.pinyinNumbered);
+}
 
-export function segmentHsk2Line(line: string, index: DictionaryIndex) {
-  const characters = Array.from(line);
-  const tokens: Array<{ value: string; entry: MiniPlecoEntry | null }> = [];
+function candidateEntry(candidate: ContextualCandidate, base: MiniPlecoEntry) { return { ...base, candidateId: candidate.id, simplified: candidate.surface, traditional: candidate.traditional, pinyin: candidate.pinyin, pinyinNumbered: candidate.pinyinNumbered, meaningsEn: candidate.meaningsEn, meaningsPtBr: candidate.meaningsPtBr, partOfSpeechPtBr: candidate.partOfSpeechPtBr, labels: candidate.labels }; }
+
+export function resolveHsk2Sentence(line: string, index: DictionaryIndex): MiniPlecoToken[] {
+  const characters = Array.from(line); const tokens: MiniPlecoToken[] = [];
   for (let cursor = 0; cursor < characters.length;) {
-    if (!CJK.test(characters[cursor] ?? "")) { tokens.push({ value: characters[cursor] ?? "", entry: null }); cursor += 1; continue; }
-    let match: { value: string; entry: MiniPlecoEntry } | null = null;
-    for (let size = Math.min(6, characters.length - cursor); size >= 1; size -= 1) {
-      const value = characters.slice(cursor, cursor + size).join("");
-      if (!Array.from(value).every(character => CJK.test(character))) continue;
-      const entry = index.byForm.get(value)?.[0];
-      if (entry) { match = { value, entry }; break; }
-    }
-    if (match) { tokens.push(match); cursor += Array.from(match.value).length; }
-    else { tokens.push({ value: characters[cursor] ?? "", entry: null }); cursor += 1; }
+    if (!CJK.test(characters[cursor] ?? "")) { const value = characters[cursor] ?? ""; tokens.push({ value, surface: value, start: cursor, end: cursor + 1, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "high", entry: null, candidateIds: [] }); cursor += 1; continue; }
+    let surface = characters[cursor]!; let candidates: ContextualCandidate[] = [];
+    for (let size = Math.min(6, characters.length - cursor); size >= 1; size -= 1) { const candidateSurface = characters.slice(cursor, cursor + size).join(""); const found = index.byForm.get(candidateSurface) ?? []; if (found.length) { surface = candidateSurface; candidates = found; break; } }
+    if (!candidates.length) { tokens.push({ value: surface, surface, start: cursor, end: cursor + 1, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "low", entry: null, candidateIds: [] }); cursor += 1; continue; }
+    const end = cursor + Array.from(surface).length; const ordered = [...candidates].sort((left, right) => score(right, line, cursor, end) - score(left, line, cursor, end) || left.id.localeCompare(right.id)); const selected = ordered[0]!; const display = displayPinyin(selected, line, cursor); const syllables = display.split(/\s+/).filter(Boolean); const base = index.byId.get(selected.hskEntryId)!;
+    const scoreDifference = ordered.length === 1 ? Number.POSITIVE_INFINITY : score(ordered[0]!, line, cursor, end) - score(ordered[1]!, line, cursor, end);
+    const confidence = scoreDifference > 150 ? "high" as const : scoreDifference > 40 ? "medium" as const : "low" as const;
+    tokens.push({ value: surface, surface, start: cursor, end, dictionaryEntryId: selected.hskEntryId, pinyinDisplay: display, pinyinByCharacter: syllables.length === Array.from(surface).length ? syllables : Array.from(surface).map((_, position) => syllables[position] ?? ""), senseId: selected.id, confidence, entry: candidateEntry(selected, base), candidateIds: candidates.map(candidate => candidate.id) }); cursor = end;
   }
   return tokens;
+}
+export const segmentHsk2Line = resolveHsk2Sentence;
+
+async function applyAiFallback(line: string, tokens: MiniPlecoToken[], index: DictionaryIndex) {
+  const uncertain = tokens.map((token, tokenIndex) => ({ token, tokenIndex })).filter(({ token }) => token.confidence === "low" && token.candidateIds.length > 1); if (!uncertain.length) return { tokens, usedAiFallback: false };
+  try {
+    const response = await invokeLLM({
+      model: "gpt-5-mini",
+      maxTokens: 400,
+      messages: [
+        { role: "system", content: "Escolha somente IDs candidatos para a sentença chinesa. Priorize leitura moderna e comum. Responda JSON." },
+        { role: "user", content: JSON.stringify({ sentence: line, uncertain: uncertain.map(({ token, tokenIndex }) => ({ tokenIndex, candidates: token.candidateIds })) }) },
+      ],
+      response_format: {
+        type: "json_schema",
+        json_schema: {
+          name: "choices",
+          strict: true,
+          schema: {
+            type: "object",
+            properties: {
+              choices: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: { tokenIndex: { type: "integer" }, candidateId: { type: "string" } },
+                  required: ["tokenIndex", "candidateId"],
+                  additionalProperties: false,
+                },
+              },
+            },
+            required: ["choices"],
+            additionalProperties: false,
+          },
+        },
+      },
+    });
+    const content = response.choices[0]?.message.content; const choices = typeof content === "string" ? new Map((JSON.parse(content) as { choices: Array<{ tokenIndex: number; candidateId: string }> }).choices.map(choice => [choice.tokenIndex, choice.candidateId])) : new Map<number, string>();
+    return { usedAiFallback: true, tokens: tokens.map((token, tokenIndex) => { const candidate = index.candidatesById.get(choices.get(tokenIndex) ?? ""); if (!candidate || !token.candidateIds.includes(candidate.id)) return token; const display = displayPinyin(candidate, line, token.start); const base = index.byId.get(candidate.hskEntryId)!; return { ...token, dictionaryEntryId: candidate.hskEntryId, senseId: candidate.id, pinyinDisplay: display, pinyinByCharacter: display.split(/\s+/).filter(Boolean), confidence: "ai" as const, entry: candidateEntry(candidate, base) }; }) };
+  } catch { return { tokens, usedAiFallback: false }; }
+}
+
+export async function resolveHsk2SentenceForUser(userId: number, line: string, index: DictionaryIndex) {
+  const db = await getDb(); const sentenceHash = createHash("sha256").update(line).digest("hex");
+  if (db) { const [cached] = await db.select().from(lexicalSentenceCaches).where(and(eq(lexicalSentenceCaches.userId, userId), eq(lexicalSentenceCaches.hskVersion, HSK_2_VERSION), eq(lexicalSentenceCaches.resolverVersion, LEXICAL_RESOLVER_VERSION), eq(lexicalSentenceCaches.sentenceHash, sentenceHash))).limit(1); if (cached) return { tokens: parse<MiniPlecoToken[]>(cached.tokensJson, []), usedAiFallback: cached.usedAiFallback === 1 }; }
+  const result = await applyAiFallback(line, resolveHsk2Sentence(line, index), index);
+  if (db) await db.insert(lexicalSentenceCaches).values({ id: nanoid(), userId, hskVersion: HSK_2_VERSION, resolverVersion: LEXICAL_RESOLVER_VERSION, sentenceHash, tokensJson: JSON.stringify(result.tokens), usedAiFallback: result.usedAiFallback ? 1 : 0 }).onDuplicateKeyUpdate({ set: { tokensJson: JSON.stringify(result.tokens), usedAiFallback: result.usedAiFallback ? 1 : 0 } });
+  return result;
 }

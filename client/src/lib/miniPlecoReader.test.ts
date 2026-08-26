@@ -13,11 +13,14 @@ describe("fluxo de consulta do mini Pleco no leitor", () => {
     expect(reader).toContain("dispatch({ type: \"clear-selection\" })");
   });
 
-  it("adiciona a palavra com o id do dicionário e a frase do texto de origem", () => {
-    expect(reader).toContain("dictionaryEntryId: dictionaryContext.entry.id");
-    expect(reader).toContain("sourceSentence: lines[dictionaryContext.line]");
+  it("adiciona a palavra com o token contextual, o id do dicionário e a frase de origem", () => {
+    expect(reader).toContain("senseId: token.senseId");
+    expect(reader).toContain("pinyinDisplay: token.pinyinDisplay");
+    expect(reader).toContain("confidence: token.confidence");
+    expect(reader).toContain("sourceSentence: lines[context.line]");
     expect(router).toContain("sourceTextId: ownedText.id");
     expect(router).toContain("sourceSentence: input.sourceSentence");
+    expect(router).toContain("dictionarySenseId: input.senseId");
   });
 
   it("expõe português, referência inglesa, HSK 2.0 e a indicação de tradução em revisão", () => {

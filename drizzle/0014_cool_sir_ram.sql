@@ -1,0 +1,1 @@
+ALTER TABLE `hskLexicalCandidates` DROP INDEX `hsk_lexical_source_form_pinyin_uq`;

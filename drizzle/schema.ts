@@ -65,6 +65,9 @@ export const words = mysqlTable("words", {
   dictionaryEntryId: varchar("dictionaryEntryId", { length: 64 }),
   dictionaryHskVersion: varchar("dictionaryHskVersion", { length: 16 }),
   dictionaryHskLevel: int("dictionaryHskLevel"),
+  dictionarySenseId: varchar("dictionarySenseId", { length: 128 }),
+  dictionaryPinyin: varchar("dictionaryPinyin", { length: 512 }),
+  dictionaryConfidence: varchar("dictionaryConfidence", { length: 16 }),
   sourceTextId: varchar("sourceTextId", { length: 64 }),
   sourceTextTitle: varchar("sourceTextTitle", { length: 256 }).default("").notNull(),
   sourceSentence: text("sourceSentence").default("").notNull(),
@@ -95,6 +98,46 @@ export const hskDictionaryEntries = mysqlTable("hskDictionaryEntries", {
   uniqueIndex("hsk_dictionary_simplified_uq").on(table.simplified, table.hskVersion),
   index("hsk_dictionary_traditional_idx").on(table.traditional, table.hskVersion),
   index("hsk_dictionary_level_idx").on(table.hskVersion, table.hskFirstLevel),
+]);
+
+/**
+ * Formas, leituras e sentidos alternativos para uma superfície HSK 2.0.
+ * A entrada original continua imutável em hskDictionaryEntries.
+ */
+export const hskLexicalCandidates = mysqlTable("hskLexicalCandidates", {
+  id: varchar("id", { length: 128 }).primaryKey(),
+  hskEntryId: varchar("hskEntryId", { length: 64 }).notNull(),
+  surface: varchar("surface", { length: 64 }).notNull(),
+  traditional: varchar("traditional", { length: 64 }).notNull(),
+  pinyin: varchar("pinyin", { length: 256 }).notNull(),
+  pinyinNumbered: varchar("pinyinNumbered", { length: 256 }).notNull(),
+  meaningsEn: mediumtext("meaningsEn").notNull(),
+  meaningsPtBr: mediumtext("meaningsPtBr").notNull(),
+  partOfSpeechPtBr: text("partOfSpeechPtBr").notNull(),
+  labels: text("labels").notNull(),
+  sourceName: varchar("sourceName", { length: 64 }).notNull(),
+  frequencyRank: int("frequencyRank"),
+  hskFirstLevel: int("hskFirstLevel").notNull(),
+  preferred: int("preferred").default(0).notNull(),
+  importedAt: timestamp("importedAt").defaultNow().notNull(),
+}, table => [
+  index("hsk_lexical_surface_idx").on(table.surface),
+  index("hsk_lexical_hsk_entry_idx").on(table.hskEntryId),
+]);
+
+/** Cache privado por usuário para evitar repetir fallback de baixa confiança. */
+export const lexicalSentenceCaches = mysqlTable("lexicalSentenceCaches", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  hskVersion: varchar("hskVersion", { length: 16 }).notNull(),
+  resolverVersion: varchar("resolverVersion", { length: 32 }).notNull(),
+  sentenceHash: varchar("sentenceHash", { length: 64 }).notNull(),
+  tokensJson: mediumtext("tokensJson").notNull(),
+  usedAiFallback: int("usedAiFallback").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [
+  uniqueIndex("lexical_cache_user_sentence_uq").on(table.userId, table.hskVersion, table.resolverVersion, table.sentenceHash),
 ]);
 
 export const texts = mysqlTable("texts", {
@@ -146,3 +189,4 @@ export type UserBadge = typeof userBadges.$inferSelect;
 export type SocialConnection = typeof socialConnections.$inferSelect;
 export type TextShare = typeof textShares.$inferSelect;
 export type HskDictionaryEntry = typeof hskDictionaryEntries.$inferSelect;
+export type HskLexicalCandidate = typeof hskLexicalCandidates.$inferSelect;

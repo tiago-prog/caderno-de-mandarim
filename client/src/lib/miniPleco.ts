@@ -1,5 +1,6 @@
 export type MiniPlecoEntry = {
   id: string;
+  candidateId?: string;
   simplified: string;
   traditional: string;
   pinyin: string;
@@ -7,9 +8,22 @@ export type MiniPlecoEntry = {
   meaningsEn: string[];
   meaningsPtBr: string[];
   partOfSpeechPtBr: string[];
+  labels?: string[];
   hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] };
   translation: { status: string; reviewedByHuman: boolean; confidence: string | null; needsReview: boolean; notes: string | null };
   source: unknown;
 };
 
-export type MiniPlecoToken = { value: string; entry: MiniPlecoEntry | null };
+export type MiniPlecoToken = {
+  value: string;
+  surface: string;
+  start: number;
+  end: number;
+  dictionaryEntryId: string | null;
+  pinyinDisplay: string;
+  pinyinByCharacter: string[];
+  senseId: string | null;
+  confidence: "high" | "medium" | "low" | "ai";
+  entry: MiniPlecoEntry | null;
+  candidateIds: string[];
+};

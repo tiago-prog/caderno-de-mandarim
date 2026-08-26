@@ -322,3 +322,15 @@
 - [x] Manter clique de dicionário por palavra, captura manual e modos Sempre, Adaptativo e Desligado.
 - [x] Cobrir alinhamento e clique de dicionário com regressões automatizadas.
 - [x] Validar em mobile e desktop, publicar e solicitar teste.
+
+## Resolução lexical contextual do Mini Pleco
+
+- [x] Auditar as formas, leituras e sentidos preservados na base HSK 2.0 e no índice atual.
+- [x] Criar índice por superfície que retorne todas as candidatas sem reduzir a primeira forma.
+- [x] Definir e persistir tokens contextuais com surface, posições, dictionary_entry_id, pinyin_display, sense_id e confiança.
+- [x] Aplicar segmentação e escolha determinística por contexto, frequência, HSK, classe gramatical e etiquetas moderno/comum versus arcaico/raro.
+- [x] Cobrir regras contextuais para 个 → ge, 了 → le, 上 → shàng e demais leituras aplicáveis.
+- [x] Usar o mesmo token resolvido no modo normal, Captura, painel, áudio e salvamento no caderno.
+- [x] Implementar fallback de IA somente para baixa confiança, com cache persistido do resultado.
+- [x] Testar 上个周末, 听到这个消息, 去了, 这个, 我喜欢学习中文 e 咖啡馆, além das regressões existentes.
+- [x] Validar compatibilidade com alinhamento, tradução por sentença, SRS e publicação.

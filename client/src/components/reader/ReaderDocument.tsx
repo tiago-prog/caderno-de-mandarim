@@ -30,7 +30,7 @@ type ReaderDocumentProps = {
   onCompletionToggle: () => void;
   completionPending: boolean;
   dictionaryLines?: MiniPlecoToken[][];
-  onDictionarySelect?: (entry: MiniPlecoEntry, line: number) => void;
+  onDictionarySelect?: (token: MiniPlecoToken, line: number) => void;
 };
 
 export function ReaderDocument({ text, lines, lineTokens, translations, fullTranslation, charBoxes, capture, anchor, selection, activeLine, pinyinMode, inlineTranslationVisible, adaptivePinyinSupport, hanziSize, pinyinSize, onLineActive, onCharacterSelect, onSpeak, onCompletionToggle, completionPending, dictionaryLines, onDictionarySelect }: ReaderDocumentProps) {
@@ -56,11 +56,14 @@ export function ReaderDocument({ text, lines, lineTokens, translations, fullTran
                 const anchored = anchor?.line === lineIndex && anchor.index === index;
                 const interactive = capture || (charBoxes.get(character) || 0) > 0;
                 if (!isCjk(character)) return <span key={`${character}-${index}`} className="reader-next-punctuation">{character}</span>;
+                const resolved = dictionaryLines?.[lineIndex]?.find(token => index >= token.start && index < token.end);
+                const displayedPinyin = resolved?.pinyinByCharacter[index - resolved.start] || characterPinyin;
                 const pinyinVisible = isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, hoveredCharacter === character ? new Set([character]) : new Set());
-                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? characterPinyin : ""}</rt></ruby>;
+                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? displayedPinyin : ""}</rt></ruby>;
               }) : (() => {
                 let characterOffset = 0;
-                return (dictionaryLines[lineIndex] || []).map(({ value, entry }, index) => {
+                return (dictionaryLines[lineIndex] || []).map((token, index) => {
+                  const { value, entry } = token;
                   const characters = Array.from(value);
                   const fallbackPinyin = characters.map((_, characterIndex) => lineTokens[lineIndex]?.[characterOffset + characterIndex]?.pinyin ?? "");
                   characterOffset += characters.length;
@@ -68,9 +71,8 @@ export function ReaderDocument({ text, lines, lineTokens, translations, fullTran
                     if (!isCjk(value)) return <span key={`${value}-${index}`} className="reader-next-punctuation">{value}</span>;
                     return <React.Fragment key={`${value}-${index}`}>{characters.map((character, characterIndex) => <ruby key={`${character}-${characterIndex}`} className="reader-next-ruby reader-next-ruby--unmatched">{character}<rt>{isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set()) ? fallbackPinyin[characterIndex] : ""}</rt></ruby>)}</React.Fragment>;
                   }
-                  const dictionaryPinyin = entry.pinyin.trim().split(/\s+/).filter(Boolean);
-                  const pinyinByCharacter = dictionaryPinyin.length === characters.length ? dictionaryPinyin : fallbackPinyin;
-                  return <React.Fragment key={`${entry.id}-${index}`}>{characters.map((character, characterIndex) => <ruby key={`${entry.id}-${characterIndex}`} className="reader-next-ruby reader-next-dictionary-ruby" role="button" tabIndex={0} aria-label={`Consultar ${entry.simplified} no dicionário HSK 2.0`} onClick={() => onDictionarySelect(entry, lineIndex)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onDictionarySelect(entry, lineIndex); } }}>{character}<rt>{isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set()) ? pinyinByCharacter[characterIndex] : ""}</rt></ruby>)}</React.Fragment>;
+                  const pinyinByCharacter = token.pinyinByCharacter.length === characters.length ? token.pinyinByCharacter : fallbackPinyin;
+                  return <React.Fragment key={`${token.senseId ?? entry.id}-${index}`}>{characters.map((character, characterIndex) => <ruby key={`${token.senseId ?? entry.id}-${characterIndex}`} className="reader-next-ruby reader-next-dictionary-ruby" role="button" tabIndex={0} aria-label={`Consultar ${token.surface} no dicionário HSK 2.0`} onClick={() => onDictionarySelect(token, lineIndex)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onDictionarySelect(token, lineIndex); } }}>{character}<rt>{isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, new Set()) ? pinyinByCharacter[characterIndex] : ""}</rt></ruby>)}</React.Fragment>;
                 });
               })()}
             </div>

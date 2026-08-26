@@ -1,0 +1,2 @@
+ALTER TABLE `hskLexicalCandidates` DROP INDEX `hsk_lexical_source_pinyin_uq`;--> statement-breakpoint
+ALTER TABLE `hskLexicalCandidates` ADD CONSTRAINT `hsk_lexical_source_form_pinyin_uq` UNIQUE(`hskEntryId`,`sourceName`,`traditional`,`pinyinNumbered`);
