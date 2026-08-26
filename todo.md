@@ -268,7 +268,7 @@
 - [x] Implementar compartilhamento de textos com autorização explícita e controle de cópia.
 - [x] Implementar estatísticas e selos após aprovação do modelo social.
 - [x] Cobrir privacidade, autorização, abuso, bloqueio e regressões de autenticação.
-- [ ] Publicar a primeira etapa social e solicitar validação.
+- [x] Publicar a primeira etapa social e solicitar validação.
 
 # End Project TODO
 
@@ -283,4 +283,4 @@
 - [x] Construir a aba de perfil acessível pelo avatar, com estatísticas reais do caderno.
 - [x] Integrar privacidade e visibilidade dos selos ao perfil.
 - [x] Cobrir perfil, selos, privacidade, autenticação e responsividade em testes.
-- [ ] Publicar a primeira etapa social e solicitar validação do usuário.
+- [x] Publicar a primeira etapa social e solicitar validação do usuário.
