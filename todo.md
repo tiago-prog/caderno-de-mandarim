@@ -372,7 +372,7 @@
 
 ## Entrega de código consolidado
 
-- [ ] Verificar a autorização disponível para publicar em um repositório privado no GitHub de Tiago D Neves.
+- [x] Verificar a autorização disponível para publicar em um repositório privado no GitHub de Tiago D Neves.
 - [x] Preparar arquivo ZIP limpo com o código, documentação, lockfile e arquivos de configuração essenciais.
-- [ ] Criar e preencher o repositório privado caso a conta GitHub esteja autorizada nesta sessão.
-- [ ] Entregar o arquivo e informar claramente o resultado da publicação privada.
+- [x] Criar e preencher o repositório privado caso a conta GitHub esteja autorizada nesta sessão.
+- [x] Entregar o arquivo e informar claramente o resultado da publicação privada.
