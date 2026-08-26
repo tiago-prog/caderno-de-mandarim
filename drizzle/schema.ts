@@ -62,12 +62,40 @@ export const words = mysqlTable("words", {
   meaning: text("meaning").notNull(),
   notes: text("notes").default("").notNull(),
   tags: text("tags").notNull(),
+  dictionaryEntryId: varchar("dictionaryEntryId", { length: 64 }),
+  dictionaryHskVersion: varchar("dictionaryHskVersion", { length: 16 }),
+  dictionaryHskLevel: int("dictionaryHskLevel"),
+  sourceTextId: varchar("sourceTextId", { length: 64 }),
+  sourceTextTitle: varchar("sourceTextTitle", { length: 256 }).default("").notNull(),
+  sourceSentence: text("sourceSentence").default("").notNull(),
   box: int("box").default(1).notNull(),
   nextReviewAt: timestamp("nextReviewAt").defaultNow().notNull(),
   lastReviewedAt: timestamp("lastReviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 }, table => [index("words_user_due_idx").on(table.userId, table.nextReviewAt), uniqueIndex("words_user_hanzi_idx").on(table.userId, table.hanzi)]);
+
+/**
+ * Referência compartilhada e imutável do Mini Pleco.
+ * A entrada original HSK 2.0 fica em sourceEntry; a tradução pt-BR fica isolada em ptBrLayer.
+ */
+export const hskDictionaryEntries = mysqlTable("hskDictionaryEntries", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  simplified: varchar("simplified", { length: 64 }).notNull(),
+  traditional: varchar("traditional", { length: 64 }).notNull(),
+  pinyin: varchar("pinyin", { length: 256 }).notNull(),
+  pinyinNumbered: varchar("pinyinNumbered", { length: 256 }).notNull(),
+  meaningsEn: mediumtext("meaningsEn").notNull(),
+  hskVersion: varchar("hskVersion", { length: 16 }).notNull(),
+  hskFirstLevel: int("hskFirstLevel").notNull(),
+  sourceEntry: mediumtext("sourceEntry").notNull(),
+  ptBrLayer: mediumtext("ptBrLayer").notNull(),
+  importedAt: timestamp("importedAt").defaultNow().notNull(),
+}, table => [
+  uniqueIndex("hsk_dictionary_simplified_uq").on(table.simplified, table.hskVersion),
+  index("hsk_dictionary_traditional_idx").on(table.traditional, table.hskVersion),
+  index("hsk_dictionary_level_idx").on(table.hskVersion, table.hskFirstLevel),
+]);
 
 export const texts = mysqlTable("texts", {
   id: varchar("id", { length: 64 }).primaryKey(),
@@ -117,3 +145,4 @@ export type PendingCapture = typeof pendingCaptures.$inferSelect;
 export type UserBadge = typeof userBadges.$inferSelect;
 export type SocialConnection = typeof socialConnections.$inferSelect;
 export type TextShare = typeof textShares.$inferSelect;
+export type HskDictionaryEntry = typeof hskDictionaryEntries.$inferSelect;

@@ -1,0 +1,29 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const reader = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Reader.tsx"), "utf8");
+const router = fs.readFileSync(path.resolve(import.meta.dirname, "..", "..", "..", "server", "routers", "dictionary.ts"), "utf8");
+const card = fs.readFileSync(path.resolve(import.meta.dirname, "..", "components", "reader", "MiniPlecoCard.tsx"), "utf8");
+
+describe("fluxo de consulta do mini Pleco no leitor", () => {
+  it("mantém a consulta HSK 2.0 separada da captura manual", () => {
+    expect(reader).toContain("trpc.dictionary.segment.useQuery");
+    expect(reader).toContain("lookupSelectionInDictionary");
+    expect(reader).toContain("dispatch({ type: \"clear-selection\" })");
+  });
+
+  it("adiciona a palavra com o id do dicionário e a frase do texto de origem", () => {
+    expect(reader).toContain("dictionaryEntryId: dictionaryContext.entry.id");
+    expect(reader).toContain("sourceSentence: lines[dictionaryContext.line]");
+    expect(router).toContain("sourceTextId: ownedText.id");
+    expect(router).toContain("sourceSentence: input.sourceSentence");
+  });
+
+  it("expõe português, referência inglesa, HSK 2.0 e a indicação de tradução em revisão", () => {
+    expect(card).toContain("PORTUGUÊS");
+    expect(card).toContain("Referência original em inglês");
+    expect(card).toContain("Tradução automática em revisão editorial.");
+    expect(card).toContain("HSK {entry.hsk.version}");
+  });
+});

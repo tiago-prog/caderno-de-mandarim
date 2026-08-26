@@ -304,3 +304,13 @@
 - [x] Melhorar os estados de carregamento, privacidade, erro e retorno da página de perfil público.
 - [x] Cobrir navegação, privacidade e ações de conexão com regressões automatizadas.
 - [x] Validar em desktop e mobile, publicar e solicitar novo teste.
+
+## Mini Pleco HSK 2.0 no leitor
+
+- [x] Ler PROMPT-PARA-OUTRA-MANUS.md, README.md e os JSONs exatamente nessa ordem.
+- [x] Mapear os JSONs HSK 2.0, preservar seus campos originais e tratar português como camada adicional.
+- [x] Definir o contrato de busca e importação sem misturar HSK 2.0 e HSK 3.0.
+- [x] Implementar a consulta contextual de palavra no leitor com hanzi, tradicional, pinyin, tradução, HSK e áudio.
+- [x] Registrar a palavra com frase e texto de origem sem romper captura, SRS, tradução ou pinyin existentes.
+- [x] Cobrir dados, busca, adição ao caderno e regressões do leitor com testes automatizados.
+- [x] Validar o MVP em desktop e mobile, publicar e solicitar teste.

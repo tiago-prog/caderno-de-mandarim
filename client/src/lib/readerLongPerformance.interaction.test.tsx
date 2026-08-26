@@ -25,6 +25,7 @@ vi.mock("@/lib/trpc", () => ({
       word: { create: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
       preferences: { useMutation: () => ({ mutate: mocks.mutate }) },
     },
+    dictionary: { segment: { useQuery: () => ({ data: undefined, isFetching: false }) }, lookup: { useQuery: () => ({ refetch: vi.fn(), isFetching: false }) }, addToNotebook: { useMutation: () => ({ mutate: mocks.mutate, isPending: false }) } },
   },
 }));
 vi.mock("wouter", () => ({ useRoute: () => [true, { id: "long-text" }], useLocation: () => ["/reader/long-text", vi.fn()] }));

@@ -1,4 +1,4 @@
-export type ReaderTab = "translation" | "progress" | "settings";
+export type ReaderTab = "translation" | "dictionary" | "progress" | "settings";
 
 export type SelectionRange = {
   line: number;

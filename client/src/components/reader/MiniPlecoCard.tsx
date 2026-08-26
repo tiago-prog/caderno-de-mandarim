@@ -1,0 +1,26 @@
+import { BookPlus, Volume2 } from "lucide-react";
+import * as React from "react";
+import { MiniPlecoEntry } from "@/lib/miniPleco";
+
+type MiniPlecoCardProps = {
+  entry: MiniPlecoEntry | null;
+  sourceSentence?: string;
+  sourceTextTitle?: string;
+  onSpeak: (value: string) => void;
+  onAdd: () => void;
+  adding: boolean;
+};
+
+export function MiniPlecoCard({ entry, sourceSentence, sourceTextTitle, onSpeak, onAdd, adding }: MiniPlecoCardProps) {
+  if (!entry) return <div className="mini-pleco-empty"><span className="card-kicker">DICIONÁRIO · HSK 2.0</span><h2>Consulte sem sair da leitura</h2><p>Toque em uma palavra destacada para ver hanzi, pinyin, tradução e nível HSK. Use Capturar para selecionar manualmente um trecho que não estiver reconhecido.</p></div>;
+  const portuguese = entry.meaningsPtBr.length ? entry.meaningsPtBr : entry.meaningsEn;
+  return <article className="mini-pleco-card" aria-label={`Consulta de ${entry.simplified}`}>
+    <header><span className="card-kicker">DICIONÁRIO · HSK {entry.hsk.version}</span><span className="mini-pleco-level">HSK {entry.hsk.firstLevel}</span></header>
+    <div className="mini-pleco-word"><strong>{entry.simplified}</strong>{entry.traditional !== entry.simplified && <span>繁 {entry.traditional}</span>}</div>
+    <p className="mini-pleco-pinyin">{entry.pinyin}</p>
+    <div className="mini-pleco-meanings"><span>PORTUGUÊS</span><ul>{portuguese.map((meaning, index) => <li key={`${entry.id}-pt-${index}`}>{meaning}</li>)}</ul>{entry.translation.needsReview && <small>Tradução automática em revisão editorial.</small>}</div>
+    <details className="mini-pleco-original"><summary>Referência original em inglês</summary><ul>{entry.meaningsEn.map((meaning, index) => <li key={`${entry.id}-en-${index}`}>{meaning}</li>)}</ul></details>
+    {sourceSentence && <div className="mini-pleco-source"><span>ORIGEM</span><strong>{sourceTextTitle || "Texto atual"}</strong><p>{sourceSentence}</p></div>}
+    <footer><button type="button" className="button-quiet" onClick={() => onSpeak(entry.simplified)}><Volume2 size={15} />Ouvir</button><button type="button" className="button-seal" disabled={adding} onClick={onAdd}><BookPlus size={15} />{adding ? "Adicionando…" : "Adicionar ao caderno"}</button></footer>
+  </article>;
+}
