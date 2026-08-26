@@ -99,7 +99,8 @@ describe("mutações de aprendizagem", () => {
     const updateWhere = vi.fn().mockResolvedValue(undefined);
     const reviewValues = vi.fn().mockResolvedValue(undefined);
     const transaction = vi.fn(async callback => callback({ update: vi.fn(() => ({ set: vi.fn(() => ({ where: updateWhere })) })), insert: vi.fn(() => ({ values: reviewValues })) }));
-    mockedGetDb.mockResolvedValue({ select: vi.fn().mockReturnValueOnce(chainWithLimit([dueWord])).mockReturnValueOnce(chainWithLimit([account])), transaction } as any);
+    const badgeValues = vi.fn().mockResolvedValue(undefined);
+    mockedGetDb.mockResolvedValue({ select: vi.fn().mockReturnValueOnce(chainWithLimit([dueWord])).mockReturnValueOnce(chainWithLimit([account])).mockReturnValueOnce({ from: vi.fn(() => ({ where: vi.fn().mockResolvedValue([]) })) }), insert: vi.fn(() => ({ values: badgeValues })), transaction } as any);
     const result = await learningRouter.createCaller(context).review.rate({ wordId: "word-1", rating: "easy" });
     expect(result).toMatchObject({ wordId: "word-1", box: 4, totalReviews: 5, reviewsToday: 1, reviewsThisWeek: 1, streakCount: 1 });
     expect(reviewValues).toHaveBeenCalledWith(expect.objectContaining({ wordId: "word-1", previousBox: 3, nextBox: 4, rating: "easy" }));

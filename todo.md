@@ -251,3 +251,36 @@
 - [x] Informar no cadastro quando a tradução tiver sido segmentada automaticamente.
 - [x] Cobrir criação, edição e divergência de sentenças em regressões automatizadas.
 - [x] Publicar a segmentação automática e solicitar validação do fluxo de texto e leitor.
+
+## Roadmap social — análise
+
+- [x] Delimitar perfil próprio, perfil público/privado, pesquisa de usuários e compartilhamento de textos.
+- [x] Mapear autenticação, dados do usuário e métricas existentes para evitar duplicação ou exposição indevida.
+- [x] Comparar compartilhamento por link, envio direto e cópia do texto para a biblioteca do destinatário.
+- [x] Definir estatísticas públicas, estatísticas privadas e regras de visibilidade do perfil.
+- [x] Projetar selos chineses por faixas de sequência sem fabricar avaliações ou conteúdo de terceiros.
+- [x] Entregar diagnóstico e roadmap incremental antes de implementar qualquer recurso social.
+
+## Backlog social — implementação futura
+
+- [ ] Implementar perfil próprio acessível pelo avatar.
+- [ ] Implementar pesquisa segura de usuários e visualização de perfis conforme privacidade.
+- [ ] Implementar compartilhamento de textos com autorização explícita e controle de cópia.
+- [ ] Implementar estatísticas e selos após aprovação do modelo social.
+- [ ] Cobrir privacidade, autorização, abuso, bloqueio e regressões de autenticação.
+- [ ] Publicar a primeira etapa social e solicitar validação.
+
+# End Project TODO
+
+- [x] Modelar selos como conquistas cumulativas em sequência, exibindo marcos alcançados e próximo marco no perfil.
+- [x] Atualizar o diagnóstico social com estados conquistado, em progresso e bloqueado, sem implementar ainda.
+
+## Perfil social e selos — implementação aprovada
+
+- [x] Adicionar identidade pública do perfil e preferência de visibilidade sem expor e-mail ou openId.
+- [x] Criar router social protegido para consultar e atualizar o próprio perfil.
+- [x] Definir marcos cumulativos de sequência real, sem apagar conquistas históricas.
+- [x] Construir a aba de perfil acessível pelo avatar, com estatísticas reais do caderno.
+- [x] Integrar privacidade e visibilidade dos selos ao perfil.
+- [x] Cobrir perfil, selos, privacidade, autenticação e responsividade em testes.
+- [ ] Publicar a primeira etapa social e solicitar validação do usuário.

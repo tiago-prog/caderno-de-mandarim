@@ -4,6 +4,9 @@ export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
+  profileHandle: varchar("profileHandle", { length: 32 }).unique(),
+  profileVisibility: mysqlEnum("profileVisibility", ["private", "searchable", "friends"]).default("private").notNull(),
+  profileStatsVisible: int("profileStatsVisible").default(0).notNull(),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
@@ -22,6 +25,14 @@ export const users = mysqlTable("users", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
 });
+
+export const userBadges = mysqlTable("userBadges", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  badgeKey: varchar("badgeKey", { length: 32 }).notNull(),
+  threshold: int("threshold").notNull(),
+  achievedAt: timestamp("achievedAt").defaultNow().notNull(),
+}, table => [uniqueIndex("user_badges_user_key_uq").on(table.userId, table.badgeKey), index("user_badges_user_idx").on(table.userId)]);
 
 export const words = mysqlTable("words", {
   id: varchar("id", { length: 64 }).primaryKey(),
@@ -83,3 +94,4 @@ export type InsertUser = typeof users.$inferInsert;
 export type Word = typeof words.$inferSelect;
 export type TextRecord = typeof texts.$inferSelect;
 export type PendingCapture = typeof pendingCaptures.$inferSelect;
+export type UserBadge = typeof userBadges.$inferSelect;
