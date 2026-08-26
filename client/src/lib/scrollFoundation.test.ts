@@ -6,6 +6,7 @@ const foundation = fs.readFileSync(path.resolve(import.meta.dirname, "..", "scro
 const words = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Words.tsx"), "utf8");
 const texts = fs.readFileSync(path.resolve(import.meta.dirname, "..", "pages", "Texts.tsx"), "utf8");
 const accountStyles = fs.readFileSync(path.resolve(import.meta.dirname, "..", "index.css"), "utf8");
+const readerDesktopViewport = fs.readFileSync(path.resolve(import.meta.dirname, "..", "components", "reader", "readerDesktopViewport.css"), "utf8");
 
 describe("fundação de camadas e scroll", () => {
   it("define uma escala semântica única acima da navegação para as superfícies modais", () => {
@@ -32,5 +33,15 @@ describe("fundação de camadas e scroll", () => {
     expect(words).toContain("word-form-dialog-scroll");
     expect(texts).toContain("<Dialog open={showForm}");
     expect(texts).toContain("text-form-dialog-scroll");
+  });
+
+  it("mantém o chrome e o painel do leitor no viewport desktop enquanto somente as superfícies internas rolam", () => {
+    expect(readerDesktopViewport).toContain("@media (min-width: 768px)");
+    expect(readerDesktopViewport).toContain(".reader-next-shell");
+    expect(readerDesktopViewport).toContain("height: 100dvh");
+    expect(readerDesktopViewport).toContain("overflow: hidden");
+    expect(readerDesktopViewport).toContain(".reader-next-document-scroll,");
+    expect(readerDesktopViewport).toContain(".reader-next-context-scroll");
+    expect(readerDesktopViewport).toContain("height: 100%");
   });
 });

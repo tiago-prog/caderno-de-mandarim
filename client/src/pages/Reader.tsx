@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { ReaderContextPanel } from "@/components/reader/ReaderContextPanel";
 import { ReaderDocument } from "@/components/reader/ReaderDocument";
 import { ReaderViewportLayers } from "@/components/reader/ReaderViewportLayers";
+import "@/components/reader/readerDesktopViewport.css";
 import { AccountPanel } from "@/components/AccountPanel";
 import * as React from "react";
 import { initialReaderMachineState, isSelectionSurface, readerMachineReducer, ReaderTab, SelectionRange } from "@/components/reader/readerMachine";

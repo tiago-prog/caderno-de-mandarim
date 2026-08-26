@@ -349,6 +349,14 @@
 
 - [x] Auditar as áreas roláveis do documento, painel e controles do leitor em desktop.
 - [x] Reproduzir e isolar conflitos de altura, overflow e rolagem concorrente no desktop.
-- [ ] Corrigir apenas os conflitos confirmados, preservando o comportamento mobile aprovado.
-- [ ] Cobrir a rolagem desktop e os estados de captura e painel em regressões.
+- [x] Corrigir apenas os conflitos confirmados, preservando o comportamento mobile aprovado.
+- [x] Cobrir a rolagem desktop e os estados de captura e painel em regressões.
 - [x] Validar o diagnóstico em desktop sem alterar o comportamento mobile aprovado.
+
+## Viewport persistente do leitor em desktop
+
+- [x] Fixar a viewport desktop do leitor à altura disponível, sem rolagem concorrente no body.
+- [x] Manter topbar, pinyin, tradução, informações e modo Capturar disponíveis enquanto o documento rola.
+- [x] Manter o painel lateral persistente e com rolagem própria quando seu conteúdo exceder a viewport.
+- [x] Cobrir o contrato de viewport desktop e preservar o fallback mobile existente.
+- [ ] Validar, publicar e solicitar teste da experiência desktop.

@@ -1,0 +1,32 @@
+/* Desktop: a moldura de leitura ocupa a viewport; somente documento e painel rolam. */
+@media (min-width: 768px) {
+  .reader-next-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .reader-next-topbar,
+  .reader-next-subbar,
+  .reader-next-vocab-strip,
+  .reader-next-capture-hint {
+    flex: none;
+  }
+
+  .reader-next-workspace {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .reader-next-document-scroll,
+  .reader-next-desktop-panel,
+  .reader-next-context,
+  .reader-next-context-scroll {
+    min-height: 0;
+  }
+
+  .reader-next-document-scroll,
+  .reader-next-context-scroll {
+    height: 100%;
+  }
+}
