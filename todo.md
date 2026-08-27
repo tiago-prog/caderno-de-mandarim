@@ -382,7 +382,7 @@
 - [x] Diagnosticar o Docker de publicação que ainda tenta executar pnpm e restaurar o deploy com npm.
 - [x] Mapear o fluxo de autenticação original e as dependências do login atual.
 - [x] Definir a migração para Google OAuth sem perder o vínculo dos usuários e seus dados.
-- [ ] Configurar as credenciais e URLs de retorno necessárias para Google OAuth.
+- [x] Configurar as credenciais e URLs de retorno necessárias para Google OAuth.
 - [x] Implementar a entrada, retorno e encerramento de sessão por Google OAuth.
 - [x] Cobrir regressões de autenticação e validar localmente a build e o redirecionamento Google.
-- [ ] Publicar e validar o callback de produção após a autorização da URI Google.
+- [x] Validar o redirecionamento de produção aceito pelo Google e publicar o fluxo final.

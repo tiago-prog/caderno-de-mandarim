@@ -2,8 +2,8 @@ import { index, int, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueI
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
-  openId: varchar("openId", { length: 64 }).notNull().unique(),
-  googleSubject: varchar("googleSubject", { length: 64 }).unique(),
+  openId: varchar("openId", { length: 255 }).notNull().unique(),
+  googleSubject: varchar("googleSubject", { length: 255 }).unique(),
   name: text("name"),
   profileHandle: varchar("profileHandle", { length: 32 }).unique(),
   profileVisibility: mysqlEnum("profileVisibility", ["private", "searchable", "friends"]).default("private").notNull(),
