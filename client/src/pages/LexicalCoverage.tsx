@@ -1,138 +1,89 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
 import { trpc } from "@/lib/trpc";
-import { Check, CircleAlert, Loader2, RefreshCw, ShieldCheck, X } from "lucide-react";
+import { BookMarked, Check, CircleAlert, Clock3, FilePlus2, Loader2, RefreshCw, Search, ShieldCheck, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import "@/lexical-coverage.css";
 
-type QueueItem = {
-  id: string;
-  surface: string;
-  category: "suffix" | "particle" | "proper-noun" | "compound" | "measure-word" | "other";
-  contextHint: string;
-  occurrenceCount: number;
-  observationCount: number;
-  priority: number;
-  suggestion: {
-    category: "suffix" | "particle" | "proper-noun" | "compound" | "measure-word" | "other";
-    contextHint: string;
-    pinyin?: string;
-    pinyinNumbered?: string;
-    meaningsPtBr?: string[];
-    meaningsEn?: string[];
-    partOfSpeechPtBr?: string[];
-  };
-};
+type Category = "suffix" | "particle" | "proper-noun" | "compound" | "measure-word" | "other";
+type QueueItem = { id: string; surface: string; category: Category; contextHint: string; occurrenceCount: number; observationCount: number; priority: number; suggestion: { category: Category; contextHint: string; pinyin?: string; pinyinNumbered?: string; meaningsPtBr?: string[]; meaningsEn?: string[]; partOfSpeechPtBr?: string[] } };
+type EditorForm = { meaningsPtBr: string; status: "draft" | "reviewed"; confidence: "low" | "medium" | "high"; sourceName: string; notes: string };
+type SupplementForm = { simplified: string; traditional: string; pinyin: string; pinyinNumbered: string; meaningsPtBr: string; meaningsEn: string; partOfSpeechPtBr: string; labels: string; category: Category; sourceName: string; sourceReference: string };
 
-const categoryLabel = {
-  suffix: "Sufixo",
-  particle: "Partícula",
-  "proper-noun": "Nome próprio",
-  compound: "Composto",
-  "measure-word": "Classificador",
-  other: "A verificar",
-} as const;
-
+const categoryLabel: Record<Category, string> = { suffix: "Sufixo", particle: "Partícula", "proper-noun": "Nome próprio", compound: "Composto", "measure-word": "Classificador", other: "A verificar" };
 const splitValues = (value: string) => value.split(";").map(item => item.trim()).filter(Boolean);
+const parseValues = (value?: string | null) => { try { const parsed = JSON.parse(value ?? "[]"); return Array.isArray(parsed) ? parsed.join("; ") : ""; } catch { return ""; } };
+const emptyEditor = (): EditorForm => ({ meaningsPtBr: "", status: "draft", confidence: "medium", sourceName: "revisão editorial manual", notes: "" });
+const emptySupplement = (): SupplementForm => ({ simplified: "", traditional: "", pinyin: "", pinyinNumbered: "", meaningsPtBr: "", meaningsEn: "", partOfSpeechPtBr: "", labels: "supplementary", category: "other", sourceName: "revisão editorial manual", sourceReference: "" });
+
+function FormField({ label, children }: { label: string; children: React.ReactNode }) { return <label><span>{label}</span>{children}</label>; }
 
 export default function LexicalCoverage() {
   const utils = trpc.useUtils();
-  const { data, isLoading, isError, error, refetch } = trpc.lexicalCoverage.list.useQuery({ status: "detected", limit: 100 });
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = useMemo(() => (data?.items ?? []).find(item => item.id === selectedId) as QueueItem | undefined, [data?.items, selectedId]);
-  const [form, setForm] = useState({ traditional: "", pinyin: "", pinyinNumbered: "", meaningsPtBr: "", meaningsEn: "", partOfSpeechPtBr: "", labels: "supplementary", category: "other" as QueueItem["category"], sourceName: "revisão editorial manual", sourceReference: "" });
+  const [section, setSection] = useState<"queue" | "dictionary" | "create">("queue");
+  const queue = trpc.lexicalCoverage.list.useQuery({ status: "detected", limit: 100 });
+  const [selectedQueueId, setSelectedQueueId] = useState<string | null>(null);
+  const selectedQueue = useMemo(() => (queue.data?.items ?? []).find(item => item.id === selectedQueueId) as QueueItem | undefined, [queue.data?.items, selectedQueueId]);
+  const [queueForm, setQueueForm] = useState<SupplementForm>(emptySupplement);
+  const [searchDraft, setSearchDraft] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const search = trpc.lexicalCoverage.search.useQuery({ query: searchQuery || "—", limit: 24 }, { enabled: Boolean(searchQuery) });
+  const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(null);
+  const detail = trpc.lexicalCoverage.editorialDetail.useQuery({ candidateId: selectedCandidateId || "pending" }, { enabled: Boolean(selectedCandidateId) });
+  const [editorForm, setEditorForm] = useState<EditorForm>(emptyEditor);
+  const [manualSupplement, setManualSupplement] = useState<SupplementForm>(emptySupplement);
 
+  useEffect(() => { if (!selectedQueueId && queue.data?.items[0]) setSelectedQueueId(queue.data.items[0].id); }, [queue.data?.items, selectedQueueId]);
   useEffect(() => {
-    const first = data?.items?.[0] as QueueItem | undefined;
-    if (!selectedId && first) setSelectedId(first.id);
-  }, [data?.items, selectedId]);
-
+    if (!selectedQueue) return;
+    const suggestion = selectedQueue.suggestion;
+    setQueueForm({ simplified: selectedQueue.surface, traditional: selectedQueue.surface, pinyin: suggestion.pinyin ?? "", pinyinNumbered: suggestion.pinyinNumbered ?? "", meaningsPtBr: (suggestion.meaningsPtBr ?? []).join("; "), meaningsEn: (suggestion.meaningsEn ?? []).join("; "), partOfSpeechPtBr: (suggestion.partOfSpeechPtBr ?? []).join("; "), labels: "supplementary", category: suggestion.category, sourceName: "revisão editorial manual", sourceReference: "" });
+  }, [selectedQueue?.id]);
   useEffect(() => {
-    if (!selected) return;
-    const suggestion = selected.suggestion;
-    setForm({
-      traditional: selected.surface,
-      pinyin: suggestion.pinyin ?? "",
-      pinyinNumbered: suggestion.pinyinNumbered ?? "",
-      meaningsPtBr: (suggestion.meaningsPtBr ?? []).join("; "),
-      meaningsEn: (suggestion.meaningsEn ?? []).join("; "),
-      partOfSpeechPtBr: (suggestion.partOfSpeechPtBr ?? []).join("; "),
-      labels: "supplementary",
-      category: suggestion.category,
-      sourceName: "revisão editorial manual",
-      sourceReference: "",
-    });
-  }, [selected?.id]);
+    if (!detail.data) return;
+    const editorial = detail.data.editorial;
+    setEditorForm({ meaningsPtBr: parseValues(editorial?.meanings) || parseValues(detail.data.candidate.meaningsPtBr), status: editorial?.status ?? "draft", confidence: (editorial?.confidence as EditorForm["confidence"] | undefined) ?? "medium", sourceName: editorial?.sourceName ?? "revisão editorial manual", notes: editorial?.notes ?? "" });
+  }, [detail.data?.candidate.id, detail.data?.editorial?.id]);
 
-  const approve = trpc.lexicalCoverage.approve.useMutation({
-    onSuccess: async () => {
-      toast.success("Complemento aprovado e incluído no índice lexical.");
-      setSelectedId(null);
-      await utils.lexicalCoverage.list.invalidate();
-    },
-    onError: issue => toast.error(issue.message || "Não foi possível aprovar a sugestão."),
-  });
-  const dismiss = trpc.lexicalCoverage.dismiss.useMutation({
-    onSuccess: async () => {
-      toast.info("Sugestão dispensada. Nenhuma entrada do dicionário foi alterada.");
-      setSelectedId(null);
-      await utils.lexicalCoverage.list.invalidate();
-    },
-    onError: issue => toast.error(issue.message || "Não foi possível dispensar a sugestão."),
-  });
+  const refreshEditorial = async () => { await Promise.all([utils.lexicalCoverage.search.invalidate(), utils.lexicalCoverage.editorialDetail.invalidate(), utils.lexicalCoverage.list.invalidate()]); };
+  const approve = trpc.lexicalCoverage.approve.useMutation({ onSuccess: async () => { toast.success("Complemento aprovado e incluído no índice lexical."); setSelectedQueueId(null); await refreshEditorial(); }, onError: issue => toast.error(issue.message || "Não foi possível aprovar a sugestão.") });
+  const dismiss = trpc.lexicalCoverage.dismiss.useMutation({ onSuccess: async () => { toast.info("Sugestão dispensada. Nenhuma entrada do dicionário foi alterada."); setSelectedQueueId(null); await utils.lexicalCoverage.list.invalidate(); }, onError: issue => toast.error(issue.message || "Não foi possível dispensar a sugestão.") });
+  const saveEditorial = trpc.lexicalCoverage.saveEditorial.useMutation({ onSuccess: async result => { toast.success(result.status === "created" ? "Tradução editorial criada com histórico." : "Tradução editorial atualizada com histórico."); await refreshEditorial(); }, onError: issue => toast.error(issue.message || "Não foi possível salvar a tradução editorial.") });
+  const createSupplement = trpc.lexicalCoverage.createSupplement.useMutation({ onSuccess: async () => { toast.success("Complemento criado, rastreado e carregado no Mini Pleco."); setManualSupplement(emptySupplement()); await refreshEditorial(); }, onError: issue => toast.error(issue.message || "Não foi possível criar o complemento.") });
 
-  const submit = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!selected) return;
-    const meaningsPtBr = splitValues(form.meaningsPtBr);
-    const meaningsEn = splitValues(form.meaningsEn);
-    const partOfSpeechPtBr = splitValues(form.partOfSpeechPtBr);
-    if (!meaningsPtBr.length || !meaningsEn.length || !partOfSpeechPtBr.length) {
-      toast.error("Informe ao menos uma glossa em português, uma referência em inglês e a classe gramatical.");
-      return;
-    }
-    approve.mutate({
-      queueId: selected.id,
-      traditional: form.traditional.trim(),
-      pinyin: form.pinyin.trim(),
-      pinyinNumbered: form.pinyinNumbered.trim(),
-      meaningsPtBr,
-      meaningsEn,
-      partOfSpeechPtBr,
-      labels: splitValues(form.labels),
-      category: form.category,
-      sourceName: form.sourceName.trim(),
-      sourceReference: form.sourceReference.trim(),
-    });
-  };
+  const submitQueue = (event: React.FormEvent) => { event.preventDefault(); if (!selectedQueue) return; const meaningsPtBr = splitValues(queueForm.meaningsPtBr); const meaningsEn = splitValues(queueForm.meaningsEn); const partOfSpeechPtBr = splitValues(queueForm.partOfSpeechPtBr); if (!meaningsPtBr.length || !meaningsEn.length || !partOfSpeechPtBr.length) return toast.error("Informe português, referência em inglês e classe gramatical."); approve.mutate({ queueId: selectedQueue.id, simplified: selectedQueue.surface, traditional: queueForm.traditional.trim(), pinyin: queueForm.pinyin.trim(), pinyinNumbered: queueForm.pinyinNumbered.trim(), meaningsPtBr, meaningsEn, partOfSpeechPtBr, labels: splitValues(queueForm.labels), category: queueForm.category, sourceName: queueForm.sourceName.trim(), sourceReference: queueForm.sourceReference.trim() }); };
+  const submitEditorial = (event: React.FormEvent) => { event.preventDefault(); if (!selectedCandidateId) return; const meaningsPtBr = splitValues(editorForm.meaningsPtBr); if (!meaningsPtBr.length) return toast.error("Informe ao menos uma glossa em português."); saveEditorial.mutate({ candidateId: selectedCandidateId, meaningsPtBr, status: editorForm.status, confidence: editorForm.confidence, sourceName: editorForm.sourceName.trim(), notes: editorForm.notes.trim() }); };
+  const submitSupplement = (event: React.FormEvent) => { event.preventDefault(); const meaningsPtBr = splitValues(manualSupplement.meaningsPtBr); const meaningsEn = splitValues(manualSupplement.meaningsEn); const partOfSpeechPtBr = splitValues(manualSupplement.partOfSpeechPtBr); if (!meaningsPtBr.length || !meaningsEn.length || !partOfSpeechPtBr.length) return toast.error("Informe português, referência em inglês e classe gramatical."); createSupplement.mutate({ simplified: manualSupplement.simplified.trim(), traditional: manualSupplement.traditional.trim(), pinyin: manualSupplement.pinyin.trim(), pinyinNumbered: manualSupplement.pinyinNumbered.trim(), meaningsPtBr, meaningsEn, partOfSpeechPtBr, labels: splitValues(manualSupplement.labels), category: manualSupplement.category, sourceName: manualSupplement.sourceName.trim(), sourceReference: manualSupplement.sourceReference.trim() }); };
 
-  if (isLoading) return <LearningShell><div className="page-loading"><Loader2 className="animate-spin" /><p>Preparando a fila lexical…</p></div></LearningShell>;
-  if (isError) return <LearningShell><div className="page-loading"><ShieldCheck /><p>{error.message || "Acesso restrito à cobertura lexical."}</p><button className="button-quiet" onClick={() => refetch()}>Tentar novamente</button></div></LearningShell>;
+  if (queue.isLoading) return <LearningShell><div className="page-loading"><Loader2 className="animate-spin" /><p>Preparando a central editorial…</p></div></LearningShell>;
+  if (queue.isError) return <LearningShell><div className="page-loading"><ShieldCheck /><p>{queue.error.message || "Acesso restrito à central editorial."}</p><button className="button-quiet" onClick={() => queue.refetch()}>Tentar novamente</button></div></LearningShell>;
 
-  const items = (data?.items ?? []) as QueueItem[];
+  const queueItems = (queue.data?.items ?? []) as QueueItem[];
   return <LearningShell><div className="page-wrap lexical-coverage-page">
-    <PageHeader eyebrow="Gestão editorial · 词汇覆盖" title="Cobertura lexical" description="Palavras ausentes detectadas nas leituras reais. A aprovação cria um complemento rastreável, sem alterar a fonte HSK 2.0." action={<button className="button-quiet" onClick={() => refetch()}><RefreshCw size={15} />Atualizar</button>} />
-    <section className="lexical-coverage-notice"><CircleAlert size={18} /><p>Esta fila não salva frases nem adiciona nada automaticamente. Revise cada sugestão e informe uma fonte antes de aprovar.</p></section>
-    {!items.length ? <section className="lexical-coverage-empty"><Check size={18} /><h2>Não há lacunas aguardando revisão.</h2><p>Quando uma leitura tiver um token chinês sem entrada, ele aparecerá aqui de forma agregada.</p></section> : <div className="lexical-coverage-grid">
-      <section className="lexical-coverage-list" aria-label="Sugestões detectadas">
-        <div className="lexical-coverage-list-heading"><span className="card-kicker">DETECTADOS</span><strong>{items.length}</strong></div>
-        {items.map(item => <button key={item.id} type="button" className={`lexical-coverage-row ${selected?.id === item.id ? "selected" : ""}`} onClick={() => setSelectedId(item.id)}><span className="lexical-coverage-hanzi">{item.surface}</span><span><strong>{categoryLabel[item.category]}</strong><small>{item.contextHint}</small></span><span className="lexical-coverage-count">{item.occurrenceCount}×</span></button>)}
-      </section>
-      {selected && <form className="lexical-coverage-editor" onSubmit={submit}>
-        <header><div><span className="card-kicker">REVISÃO MANUAL</span><h2>{selected.surface}</h2><p>{selected.contextHint}</p></div><span className="lexical-coverage-priority">Prioridade {selected.priority}</span></header>
-        <div className="lexical-coverage-meta"><span>{selected.occurrenceCount} ocorrências</span><span>{selected.observationCount} contextos únicos</span><span>{categoryLabel[selected.category]}</span></div>
-        <div className="lexical-coverage-form-grid">
-          <label><span>Tradicional</span><input required value={form.traditional} onChange={event => setForm({ ...form, traditional: event.target.value })} /></label>
-          <label><span>Categoria</span><select value={form.category} onChange={event => setForm({ ...form, category: event.target.value as QueueItem["category"] })}>{Object.entries(categoryLabel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label><span>Pinyin com tons</span><input required placeholder="men" value={form.pinyin} onChange={event => setForm({ ...form, pinyin: event.target.value })} /></label>
-          <label><span>Pinyin numerado</span><input required placeholder="men5" value={form.pinyinNumbered} onChange={event => setForm({ ...form, pinyinNumbered: event.target.value })} /></label>
-          <label><span>Português do Brasil</span><input required placeholder="separe sentidos com ;" value={form.meaningsPtBr} onChange={event => setForm({ ...form, meaningsPtBr: event.target.value })} /></label>
-          <label><span>Referência em inglês</span><input required placeholder="separe sentidos com ;" value={form.meaningsEn} onChange={event => setForm({ ...form, meaningsEn: event.target.value })} /></label>
-          <label><span>Classe gramatical</span><input required placeholder="sufixo" value={form.partOfSpeechPtBr} onChange={event => setForm({ ...form, partOfSpeechPtBr: event.target.value })} /></label>
-          <label><span>Etiquetas</span><input value={form.labels} onChange={event => setForm({ ...form, labels: event.target.value })} /></label>
-        </div>
-        <label className="lexical-coverage-source"><span>Fonte ou procedência</span><input required value={form.sourceName} onChange={event => setForm({ ...form, sourceName: event.target.value })} /><textarea value={form.sourceReference} onChange={event => setForm({ ...form, sourceReference: event.target.value })} placeholder="URL, edição, nota de revisão ou referência bibliográfica." rows={3} /></label>
-        <footer><button className="button-quiet danger" type="button" disabled={dismiss.isPending} onClick={() => { if (window.confirm(`Dispensar ${selected.surface}? A sugestão continuará registrada, mas não será adicionada ao dicionário.`)) dismiss.mutate({ queueId: selected.id }); }}><X size={15} />Dispensar</button><button className="button-seal" type="submit" disabled={approve.isPending}>{approve.isPending ? <Loader2 className="animate-spin" size={15} /> : <Check size={15} />}{approve.isPending ? "Aprovando…" : "Aprovar complemento"}</button></footer>
-      </form>}
-    </div>}
+    <PageHeader eyebrow="Gestão editorial · 词汇覆盖" title="Central editorial do dicionário" description="Pesquise, corrija e acrescente vocabulário sem alterar a fonte HSK 2.0. Cada mudança fica rastreável." action={<button className="button-quiet" onClick={() => refreshEditorial()}><RefreshCw size={15} />Atualizar</button>} />
+    <section className="lexical-coverage-notice"><CircleAlert size={18} /><p>As sugestões de compostos e palavras ausentes são apenas sinais de cobertura. Nenhuma palavra ou tradução é adicionada automaticamente; o HSK 2.0 é somente leitura.</p></section>
+    <nav className="lexical-editorial-tabs" aria-label="Seções da central editorial"><button className={section === "queue" ? "active" : ""} onClick={() => setSection("queue")}><BookMarked size={15} />Fila de cobertura <small>{queueItems.length}</small></button><button className={section === "dictionary" ? "active" : ""} onClick={() => setSection("dictionary")}><Search size={15} />Buscar e editar</button><button className={section === "create" ? "active" : ""} onClick={() => setSection("create")}><FilePlus2 size={15} />Novo complemento</button></nav>
+
+    {section === "queue" && (queueItems.length ? <div className="lexical-coverage-grid"><section className="lexical-coverage-list" aria-label="Sugestões detectadas"><div className="lexical-coverage-list-heading"><span className="card-kicker">DETECTADOS</span><strong>{queueItems.length}</strong></div>{queueItems.map(item => <button key={item.id} type="button" className={`lexical-coverage-row ${selectedQueue?.id === item.id ? "selected" : ""}`} onClick={() => setSelectedQueueId(item.id)}><span className="lexical-coverage-hanzi">{item.surface}</span><span><strong>{categoryLabel[item.category]}</strong><small>{item.contextHint}</small></span><span className="lexical-coverage-count">{item.occurrenceCount}×</span></button>)}</section>
+      {selectedQueue && <form className="lexical-coverage-editor" onSubmit={submitQueue}><header><div><span className="card-kicker">APROVAÇÃO MANUAL</span><h2>{selectedQueue.surface}</h2><p>{selectedQueue.contextHint}</p></div><span className="lexical-coverage-priority">Prioridade {selectedQueue.priority}</span></header><div className="lexical-coverage-meta"><span>{selectedQueue.occurrenceCount} ocorrências</span><span>{selectedQueue.observationCount} contextos únicos</span><span>{categoryLabel[selectedQueue.category]}</span></div><SupplementFields form={queueForm} setForm={setQueueForm} lockedSimplified /><footer><button className="button-quiet danger" type="button" disabled={dismiss.isPending} onClick={() => { if (window.confirm(`Dispensar ${selectedQueue.surface}? A sugestão continuará registrada, mas não será adicionada ao dicionário.`)) dismiss.mutate({ queueId: selectedQueue.id }); }}><X size={15} />Dispensar</button><button className="button-seal" type="submit" disabled={approve.isPending}>{approve.isPending ? <Loader2 className="animate-spin" size={15} /> : <Check size={15} />}{approve.isPending ? "Aprovando…" : "Aprovar complemento"}</button></footer></form>}</div> : <section className="lexical-coverage-empty"><Check size={18} /><h2>Não há lacunas aguardando revisão.</h2><p>A leitura criará sugestões agregadas quando encontrar token sem entrada ou possível composto ausente.</p></section>)}
+
+    {section === "dictionary" && <section className="lexical-editorial-workspace"><form className="lexical-search-form" onSubmit={event => { event.preventDefault(); setSelectedCandidateId(null); setSearchQuery(searchDraft.trim()); }}><Search size={18} /><input value={searchDraft} onChange={event => setSearchDraft(event.target.value)} placeholder="Busque hanzi, tradicional ou pinyin…" aria-label="Buscar no dicionário" /><button className="button-seal" type="submit" disabled={!searchDraft.trim()}>Buscar</button></form><p className="lexical-search-help">A busca consulta candidatos HSK 2.0 e complementos. A fonte e os sentidos ingleses são somente leitura; edite apenas a camada PT-BR.</p>
+      {search.isFetching && <div className="lexical-search-state"><Loader2 className="animate-spin" size={17} />Buscando entradas…</div>}
+      {search.data && <div className="lexical-search-grid"><section className="lexical-search-results" aria-label="Resultados de dicionário">{search.data.items.length ? search.data.items.map(item => item.kind === "candidate" ? <button key={`candidate-${item.id}`} className={`lexical-coverage-row ${selectedCandidateId === item.id ? "selected" : ""}`} onClick={() => setSelectedCandidateId(item.id)}><span className="lexical-coverage-hanzi">{item.surface}</span><span><strong>{item.pinyin}</strong><small>HSK 2.0 · nível {item.hskFirstLevel} · {parseValues(item.editorialMeanings) || "PT-BR pendente"}</small></span></button> : <article key={`supplement-${item.id}`} className="lexical-supplement-result"><span className="lexical-coverage-hanzi">{item.surface}</span><div><strong>{item.pinyin}</strong><small>Complemento · {parseValues(item.meaningsPtBr)}</small></div></article>) : <div className="empty-note">Nenhuma entrada encontrada.</div>}</section>
+        {selectedCandidateId && <EditorialEditor detail={detail.data} isLoading={detail.isLoading} form={editorForm} setForm={setEditorForm} onSubmit={submitEditorial} pending={saveEditorial.isPending} />}</div>}</section>}
+
+    {section === "create" && <section className="lexical-manual-create"><form className="lexical-coverage-editor" onSubmit={submitSupplement}><header><div><span className="card-kicker">COMPLEMENTO MANUAL</span><h2>Nova entrada complementar</h2><p>Use apenas para forma ausente da base HSK. Ela receberá HSK nulo e será registrada com sua fonte.</p></div></header><SupplementFields form={manualSupplement} setForm={setManualSupplement} /><footer><span className="lexical-form-note">Campos separados por ponto e vírgula preservam acepções distintas.</span><button className="button-seal" type="submit" disabled={createSupplement.isPending}>{createSupplement.isPending ? <Loader2 className="animate-spin" size={15} /> : <FilePlus2 size={15} />}{createSupplement.isPending ? "Criando…" : "Criar complemento"}</button></footer></form></section>}
   </div></LearningShell>;
+}
+
+function SupplementFields({ form, setForm, lockedSimplified = false }: { form: SupplementForm; setForm: (form: SupplementForm) => void; lockedSimplified?: boolean }) {
+  const update = <K extends keyof SupplementForm>(key: K, value: SupplementForm[K]) => setForm({ ...form, [key]: value });
+  return <><div className="lexical-coverage-form-grid"><FormField label="Simplificado"><input required disabled={lockedSimplified} value={form.simplified} onChange={event => update("simplified", event.target.value)} /></FormField><FormField label="Tradicional"><input required value={form.traditional} onChange={event => update("traditional", event.target.value)} /></FormField><FormField label="Categoria"><select value={form.category} onChange={event => update("category", event.target.value as Category)}>{Object.entries(categoryLabel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></FormField><FormField label="Etiquetas"><input value={form.labels} onChange={event => update("labels", event.target.value)} /></FormField><FormField label="Pinyin com tons"><input required placeholder="men" value={form.pinyin} onChange={event => update("pinyin", event.target.value)} /></FormField><FormField label="Pinyin numerado"><input required placeholder="men5" value={form.pinyinNumbered} onChange={event => update("pinyinNumbered", event.target.value)} /></FormField><FormField label="Português do Brasil"><input required placeholder="separe sentidos com ;" value={form.meaningsPtBr} onChange={event => update("meaningsPtBr", event.target.value)} /></FormField><FormField label="Referência em inglês"><input required placeholder="separe sentidos com ;" value={form.meaningsEn} onChange={event => update("meaningsEn", event.target.value)} /></FormField><FormField label="Classe gramatical"><input required placeholder="sufixo" value={form.partOfSpeechPtBr} onChange={event => update("partOfSpeechPtBr", event.target.value)} /></FormField><FormField label="Fonte ou procedência"><input required value={form.sourceName} onChange={event => update("sourceName", event.target.value)} /></FormField></div><FormField label="Referência de fonte"><textarea value={form.sourceReference} onChange={event => update("sourceReference", event.target.value)} placeholder="URL, edição, nota de revisão ou referência bibliográfica." rows={3} /></FormField></>;
+}
+
+function EditorialEditor({ detail, isLoading, form, setForm, onSubmit, pending }: { detail: any; isLoading: boolean; form: EditorForm; setForm: (form: EditorForm) => void; onSubmit: (event: React.FormEvent) => void; pending: boolean }) {
+  if (isLoading || !detail) return <section className="lexical-coverage-editor lexical-editor-loading"><Loader2 className="animate-spin" />Carregando entrada editorial…</section>;
+  const candidate = detail.candidate;
+  const update = <K extends keyof EditorForm>(key: K, value: EditorForm[K]) => setForm({ ...form, [key]: value });
+  return <form className="lexical-coverage-editor lexical-editorial-editor" onSubmit={onSubmit}><header><div><span className="card-kicker">CAMADA EDITORIAL PT-BR</span><h2>{candidate.surface}</h2><p>{candidate.traditional} · {candidate.pinyin} · HSK 2.0 nível {candidate.hskFirstLevel}</p></div><span className="lexical-coverage-priority">{detail.revisions.length} revisões</span></header><section className="lexical-source-readonly"><strong>Fonte lexical imutável</strong><p><b>Inglês:</b> {parseValues(candidate.meaningsEn) || "—"}</p><p><b>Classe:</b> {parseValues(candidate.partOfSpeechPtBr) || "—"}</p></section><div className="lexical-editorial-form"><FormField label="Glossas em português do Brasil"><textarea required rows={4} placeholder="separe sentidos com ;" value={form.meaningsPtBr} onChange={event => update("meaningsPtBr", event.target.value)} /></FormField><div className="lexical-coverage-form-grid"><FormField label="Estado editorial"><select value={form.status} onChange={event => update("status", event.target.value as EditorForm["status"])}><option value="draft">Rascunho revisável</option><option value="reviewed">Revisado pelo administrador</option></select></FormField><FormField label="Confiança"><select value={form.confidence} onChange={event => update("confidence", event.target.value as EditorForm["confidence"])}><option value="high">Alta</option><option value="medium">Média</option><option value="low">Baixa</option></select></FormField><FormField label="Proveniência"><input required value={form.sourceName} onChange={event => update("sourceName", event.target.value)} /></FormField><FormField label="Notas de revisão"><input value={form.notes} onChange={event => update("notes", event.target.value)} placeholder="Fonte, decisão editorial ou ressalva" /></FormField></div></div><section className="lexical-revision-history"><div><span className="card-kicker">HISTÓRICO IMUTÁVEL</span><Clock3 size={15} /></div>{detail.revisions.length ? <ol>{detail.revisions.map((revision: any) => <li key={revision.id}><strong>{revision.action === "created" ? "Criação" : "Edição"}</strong><span>{new Date(revision.createdAt).toLocaleString("pt-BR")}</span><small>{parseValues(revision.previousMeanings) || "Sem glossa anterior"} → {parseValues(revision.nextMeanings)}</small></li>)}</ol> : <p>Esta será a primeira alteração registrada para a entrada.</p>}</section><footer><span className="lexical-form-note">Salvar altera somente a glossa PT-BR e registra valores anteriores e novos.</span><button className="button-seal" type="submit" disabled={pending}>{pending ? <Loader2 className="animate-spin" size={15} /> : <Check size={15} />}{pending ? "Salvando…" : "Salvar revisão"}</button></footer></form>;
 }

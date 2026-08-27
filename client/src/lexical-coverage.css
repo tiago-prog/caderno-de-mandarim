@@ -2,6 +2,10 @@
 .lexical-coverage-notice { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border: 1px solid rgba(30, 99, 89, .2); border-radius: 16px; background: rgba(232, 245, 239, .65); color: var(--ink-soft); }
 .lexical-coverage-notice p { margin: 0; line-height: 1.55; }
 .lexical-coverage-grid { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.65fr); gap: 18px; align-items: start; }
+.lexical-editorial-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.lexical-editorial-tabs button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 12px; border: 1px solid rgba(42, 48, 44, .13); border-radius: 999px; background: rgba(255, 253, 247, .74); color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.lexical-editorial-tabs button.active { border-color: rgba(30, 99, 89, .5); background: var(--jade, #1e6359); color: #fff; }
+.lexical-editorial-tabs small { display: grid; min-width: 19px; height: 19px; place-items: center; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 11px; }
 .lexical-coverage-list, .lexical-coverage-editor, .lexical-coverage-empty { border: 1px solid rgba(42, 48, 44, .12); border-radius: 18px; background: rgba(255, 253, 247, .86); box-shadow: 0 12px 35px rgba(54, 46, 34, .06); }
 .lexical-coverage-list { overflow: hidden; }
 .lexical-coverage-list-heading { display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(42, 48, 44, .1); }
@@ -13,6 +17,29 @@
 .lexical-coverage-row small { margin-top: 3px; color: var(--ink-soft); font-size: 12px; line-height: 1.35; }
 .lexical-coverage-count, .lexical-coverage-priority { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 12px; }
 .lexical-coverage-editor { padding: 20px; }
+.lexical-editorial-workspace, .lexical-manual-create { display: grid; gap: 14px; }
+.lexical-search-form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(42,48,44,.13); border-radius: 16px; background: rgba(255,253,247,.86); }
+.lexical-search-form svg { color: var(--jade, #1e6359); }
+.lexical-search-form input { min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+.lexical-search-help { margin: -4px 4px 2px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.lexical-search-state, .lexical-editor-loading { display: flex; align-items: center; gap: 9px; min-height: 100px; color: var(--ink-soft); }
+.lexical-search-grid { display: grid; grid-template-columns: minmax(270px, .72fr) minmax(0, 1.7fr); gap: 18px; align-items: start; }
+.lexical-search-results { overflow: hidden; border: 1px solid rgba(42,48,44,.12); border-radius: 18px; background: rgba(255,253,247,.86); }
+.lexical-search-results .lexical-coverage-row { grid-template-columns: 42px minmax(0, 1fr); }
+.lexical-supplement-result { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 10px; align-items: center; padding: 13px 15px; border-bottom: 1px solid rgba(42,48,44,.08); }
+.lexical-supplement-result strong, .lexical-supplement-result small { display: block; }
+.lexical-supplement-result small { margin-top: 3px; color: var(--ink-soft); font-size: 12px; line-height: 1.35; }
+.lexical-source-readonly { margin: 14px 0; padding: 12px 13px; border-left: 3px solid var(--jade, #1e6359); border-radius: 0 10px 10px 0; background: rgba(30,99,89,.065); color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.lexical-source-readonly strong { color: var(--jade, #1e6359); }
+.lexical-source-readonly p { margin: 5px 0 0; }
+.lexical-editorial-form { display: grid; gap: 12px; }
+.lexical-revision-history { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(42,48,44,.1); }
+.lexical-revision-history > div { display: flex; align-items: center; justify-content: space-between; color: var(--ink-soft); }
+.lexical-revision-history ol { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.lexical-revision-history li { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; padding: 9px 10px; border-radius: 10px; background: rgba(42,48,44,.045); font-size: 12px; }
+.lexical-revision-history li span { color: var(--ink-soft); text-align: right; }
+.lexical-revision-history li small { grid-column: 1 / -1; color: var(--ink-soft); line-height: 1.4; }
+.lexical-revision-history p, .lexical-form-note { margin: 8px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
 .lexical-coverage-editor header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 15px; border-bottom: 1px solid rgba(42, 48, 44, .1); }
 .lexical-coverage-editor h2 { margin: 3px 0 4px; font-size: 32px; }
 .lexical-coverage-editor header p { margin: 0; color: var(--ink-soft); }
@@ -27,4 +54,4 @@
 .lexical-coverage-editor .danger { color: #a63c2e; }
 .lexical-coverage-empty { display: grid; place-items: center; gap: 7px; min-height: 230px; padding: 30px; text-align: center; color: var(--ink-soft); }
 .lexical-coverage-empty h2, .lexical-coverage-empty p { margin: 0; }
-@media (max-width: 760px) { .lexical-coverage-grid { grid-template-columns: 1fr; } .lexical-coverage-editor { padding: 16px; } .lexical-coverage-form-grid { grid-template-columns: 1fr; } .lexical-coverage-editor header { align-items: flex-start; } }
+@media (max-width: 760px) { .lexical-coverage-grid, .lexical-search-grid { grid-template-columns: 1fr; } .lexical-coverage-editor { padding: 16px; } .lexical-coverage-form-grid { grid-template-columns: 1fr; } .lexical-coverage-editor header { align-items: flex-start; } .lexical-search-form { grid-template-columns: auto minmax(0, 1fr); } .lexical-search-form button { grid-column: 1 / -1; } .lexical-revision-history li { grid-template-columns: 1fr; } .lexical-revision-history li span { text-align: left; } }

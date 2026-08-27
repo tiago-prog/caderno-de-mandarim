@@ -409,3 +409,7 @@
 - [x] Pesquisar sentidos e reescrever as traduções PT-BR prioritárias na camada editorial, preservando dados HSK 2.0.
 - [x] Validar as novas glossas, manter proveniência de revisão e publicar a melhoria editorial.
 - [x] Revisar com curadoria as 160 glossas PT-BR ainda marcadas com baixa confiança antes de promovê-las para reviewed.
+- [x] Auditar o rastreador lexical para confirmar e ampliar a identificação segura de palavras compostas sem entrada própria.
+- [x] Transformar Cobertura lexical em central editorial com busca de hanzi, consulta de traduções existentes e histórico rastreável.
+- [x] Permitir edição de glossas PT-BR e criação manual de complementos apenas para administradores, sem alterar HSK 2.0.
+- [x] Cobrir os novos fluxos administrativos e de compostos com testes, verificação de rota e publicação.

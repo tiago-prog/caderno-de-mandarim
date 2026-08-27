@@ -1,0 +1,21 @@
+CREATE TABLE `lexicalEditorialRevisionLogs` (
+  `id` varchar(64) NOT NULL,
+  `candidateId` varchar(128) NOT NULL,
+  `language` varchar(16) NOT NULL DEFAULT 'pt-BR',
+  `action` enum('created','updated') NOT NULL,
+  `previousMeanings` mediumtext NOT NULL,
+  `nextMeanings` mediumtext NOT NULL,
+  `previousStatus` varchar(16) NOT NULL,
+  `nextStatus` varchar(16) NOT NULL,
+  `previousConfidence` varchar(16) NOT NULL,
+  `nextConfidence` varchar(16) NOT NULL,
+  `previousSourceName` varchar(96) NOT NULL,
+  `nextSourceName` varchar(96) NOT NULL,
+  `previousNotes` text NOT NULL,
+  `nextNotes` text NOT NULL,
+  `changedByUserId` int NOT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `lexical_editorial_revision_candidate_idx` (`candidateId`,`language`,`createdAt`),
+  KEY `lexical_editorial_revision_user_idx` (`changedByUserId`,`createdAt`)
+);

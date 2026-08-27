@@ -163,6 +163,29 @@ export const lexicalEditorialTranslations = mysqlTable("lexicalEditorialTranslat
   index("lexical_editorial_status_idx").on(table.status, table.language),
 ]);
 
+/** Histórico imutável das alterações manuais na camada editorial PT-BR. */
+export const lexicalEditorialRevisionLogs = mysqlTable("lexicalEditorialRevisionLogs", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  candidateId: varchar("candidateId", { length: 128 }).notNull(),
+  language: varchar("language", { length: 16 }).default("pt-BR").notNull(),
+  action: mysqlEnum("action", ["created", "updated"]).notNull(),
+  previousMeanings: mediumtext("previousMeanings").default("").notNull(),
+  nextMeanings: mediumtext("nextMeanings").notNull(),
+  previousStatus: varchar("previousStatus", { length: 16 }).default("").notNull(),
+  nextStatus: varchar("nextStatus", { length: 16 }).notNull(),
+  previousConfidence: varchar("previousConfidence", { length: 16 }).default("").notNull(),
+  nextConfidence: varchar("nextConfidence", { length: 16 }).notNull(),
+  previousSourceName: varchar("previousSourceName", { length: 96 }).default("").notNull(),
+  nextSourceName: varchar("nextSourceName", { length: 96 }).notNull(),
+  previousNotes: text("previousNotes").default("").notNull(),
+  nextNotes: text("nextNotes").default("").notNull(),
+  changedByUserId: int("changedByUserId").notNull().references(() => users.id, { onDelete: "restrict" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => [
+  index("lexical_editorial_revision_candidate_idx").on(table.candidateId, table.language, table.createdAt),
+  index("lexical_editorial_revision_user_idx").on(table.changedByUserId, table.createdAt),
+]);
+
 /**
  * Entrada complementar aprovada após revisão editorial. Ela nunca altera nem
  * recebe um nível da fonte HSK 2.0; serve exclusivamente para cobrir lacunas

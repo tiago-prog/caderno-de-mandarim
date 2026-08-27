@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverageSuggestion, isCoverageCandidate } from "./lexicalCoverage";
+import { collectCompoundCoverageCandidates, coverageSuggestion, isCoverageCandidate } from "./lexicalCoverage";
 
 describe("fila de cobertura lexical", () => {
   it("classifica o sufixo 们 e sugere uma glossa segura sem atribuir HSK", () => {
@@ -21,5 +21,25 @@ describe("fila de cobertura lexical", () => {
     expect(isCoverageCandidate({ surface: "们", entry: null })).toBe(true);
     expect(isCoverageCandidate({ surface: "学习", entry: { id: "hsk20-1-学习" } })).toBe(false);
     expect(isCoverageCandidate({ surface: "。", entry: null })).toBe(false);
+  });
+
+  it("propõe composto quando a frase foi resolvida somente por caracteres isolados", () => {
+    expect(collectCompoundCoverageCandidates([
+      { surface: "早", entry: { id: "hsk20-早" } },
+      { surface: "饭", entry: { id: "hsk20-饭" } },
+    ])).toEqual(["早饭"]);
+  });
+
+  it("inclui sufixo lexical no composto e evita construir sugestão através de pronome ou partícula", () => {
+    expect(collectCompoundCoverageCandidates([
+      { surface: "有", entry: { id: "hsk20-有" } },
+      { surface: "点", entry: { id: "hsk20-点" } },
+      { surface: "儿", entry: null },
+    ])).toEqual(["有点儿"]);
+    expect(collectCompoundCoverageCandidates([
+      { surface: "你", entry: { id: "hsk20-你" } },
+      { surface: "好", entry: { id: "hsk20-好" } },
+      { surface: "吗", entry: null },
+    ])).toEqual([]);
   });
 });
