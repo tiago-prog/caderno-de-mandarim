@@ -386,3 +386,12 @@
 - [x] Implementar a entrada, retorno e encerramento de sessão por Google OAuth.
 - [x] Cobrir regressões de autenticação e validar localmente a build e o redirecionamento Google.
 - [x] Validar o redirecionamento de produção aceito pelo Google e publicar o fluxo final.
+
+## Cobertura editorial PT-BR e hanzi sem definição
+
+- [x] Medir as lacunas atuais de PT-BR entre entradas e candidatas lexicais HSK 2.0.
+- [x] Inventariar os hanzi e compostos presentes nas leituras que não encontram uma entrada no índice.
+- [x] Classificar as lacunas por ausência de entrada, variante gráfica, composto, segmentação ou glossário.
+- [x] Preparar e executar uma tradução editorial PT-BR em lote, identificada como rascunho quando não revisada.
+- [x] Preparar candidatos lexicais complementares rastreáveis para as lacunas de reconhecimento confirmadas.
+- [x] Validar o leitor, as regressões e publicar o relatório de cobertura e pendências.
