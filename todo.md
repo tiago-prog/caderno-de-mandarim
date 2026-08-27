@@ -423,4 +423,5 @@
 - [x] Autorizar caderno_app@localhost no MariaDB da VPS e validar o acesso da aplicação.
 - [x] Aplicar o schema no banco MariaDB vazio após a conexão local ser confirmada.
 - [x] Criar e confirmar a existência do banco caderno_mandarim na instância MariaDB da VPS.
-- [ ] Avaliar e planejar a migração futura do Mini Pleco para arquivos lexicais versionados, preservando o banco para dados mutáveis dos usuários.
+- [x] Avaliar e planejar a migração futura do Mini Pleco para arquivos lexicais versionados, preservando o banco para dados mutáveis dos usuários.
+- [x] Especificar a alteração do resolvedor Mini Pleco para carregar JSONs versionados, aplicar complementos do MariaDB e preservar caches e rastreabilidade editorial.
