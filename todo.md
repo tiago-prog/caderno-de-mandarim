@@ -408,4 +408,4 @@
 - [x] Auditar qualidade e completude das traduções inglês–português antes de qualquer promoção editorial.
 - [x] Pesquisar sentidos e reescrever as traduções PT-BR prioritárias na camada editorial, preservando dados HSK 2.0.
 - [x] Validar as novas glossas, manter proveniência de revisão e publicar a melhoria editorial.
-- [ ] Revisar com curadoria as 160 glossas PT-BR ainda marcadas com baixa confiança antes de promovê-las para reviewed.
+- [x] Revisar com curadoria as 160 glossas PT-BR ainda marcadas com baixa confiança antes de promovê-las para reviewed.
