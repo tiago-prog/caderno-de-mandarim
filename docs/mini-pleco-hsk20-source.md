@@ -6,7 +6,7 @@ O MVP usa exclusivamente o pacote fornecido em `mini-pleco-hsk-2.0-pt-br(1).zip`
 
 ## Preservação de dados
 
-O banco mantém a entrada de referência em `hskDictionaryEntries.sourceEntry`, preservando `id`, `simplified`, `traditional`, `pinyin`, `pinyin_numbered`, `meanings_en`, classificação HSK e a proveniência original. A camada adicional em português fica separada em `hskDictionaryEntries.ptBrLayer`, contendo `meanings_pt_br`, classe gramatical em português e metadados de tradução.
+O pacote privado do servidor mantém a entrada de referência em `server/dictionary-data/hsk-2.0-source.json`, preservando `id`, `simplified`, `traditional`, `pinyin`, `pinyin_numbered`, `meanings_en`, classificação HSK e a proveniência original. A camada adicional em português continua separada em `ptBrLayer`, contendo `meanings_pt_br`, classe gramatical em português e metadados de tradução, sem alterar a fonte HSK 2.0.
 
 ## Aviso editorial e atribuição
 

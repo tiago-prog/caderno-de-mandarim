@@ -7,16 +7,17 @@ const resolver = fs.readFileSync(path.resolve(import.meta.dirname, "hskDictionar
 
 describe("camada editorial própria de português", () => {
   it("mantém traduções próprias em tabela separada e rastreável", () => {
-    expect(schema).toContain('mysqlTable("lexicalEditorialTranslations"');
+    expect(schema).toContain('mysqlTable("lexicalEditorialOverrides"');
     expect(schema).toContain('sourceDefinitionHash');
     expect(schema).toContain('sourceName');
     expect(schema).toContain('status: mysqlEnum("status", ["draft", "reviewed"])');
   });
 
-  it("prioriza PT-BR editorial no carregamento sem substituir a definição original", () => {
-    expect(resolver).toContain("db.select().from(lexicalEditorialTranslations)");
-    expect(resolver).toContain("const editorialMeanings = editorial ? parse<string[]>(editorial.meanings, []) : []");
-    expect(resolver).toContain("meaningsEn: parse<string[]>(row.meaningsEn, [])");
-    expect(resolver).toContain("meaningsPtBr: editorialMeanings.length ? editorialMeanings : parse<string[]>(row.meaningsPtBr, [])");
+  it("prioriza PT-BR editorial do pacote JSON e aplica somente sobreposições locais sem substituir a definição original", () => {
+    expect(resolver).toContain("db.select().from(lexicalEditorialOverrides)");
+    expect(resolver).toContain("loadLexicalDataPackage");
+    expect(resolver).toContain("const editorialOverrides = new Map(editorialRows.map");
+    expect(resolver).toContain("meaningsEn: candidate.meaningsEn");
+    expect(resolver).toContain("meaningsPtBr: editorialMeanings.length ? editorialMeanings : candidate.meaningsPtBr");
   });
 });

@@ -425,3 +425,7 @@
 - [x] Criar e confirmar a existência do banco caderno_mandarim na instância MariaDB da VPS.
 - [x] Avaliar e planejar a migração futura do Mini Pleco para arquivos lexicais versionados, preservando o banco para dados mutáveis dos usuários.
 - [x] Especificar a alteração do resolvedor Mini Pleco para carregar JSONs versionados, aplicar complementos do MariaDB e preservar caches e rastreabilidade editorial.
+- [x] Exportar as camadas lexicais atuais para JSONs versionados e validar contagens, hashes e IDs estáveis.
+- [x] Carregar o pacote lexical JSON no servidor e preservar somente complementos e sobreposições dinâmicas no MariaDB.
+- [x] Migrar a central editorial para buscar a base estática no índice JSON e registrar alterações como sobreposições auditáveis.
+- [x] Cobrir equivalência do pacote, resolvedor, central editorial e regressões contextuais; validar, publicar e sincronizar com GitHub.

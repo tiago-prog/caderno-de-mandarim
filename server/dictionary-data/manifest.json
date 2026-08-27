@@ -1,0 +1,31 @@
+{
+  "format": "caderno-mandarim.lexical-manifest.v1",
+  "packageVersion": "2026-08-27",
+  "hskVersion": "2.0",
+  "resolverCompatibility": "contextual-hsk20-v1",
+  "expected": {
+    "hskEntries": 4991,
+    "candidates": 5596,
+    "editorialTranslations": 5583
+  },
+  "files": [
+    {
+      "filename": "hsk-2.0-source.json",
+      "records": 4991,
+      "bytes": 11022686,
+      "sha256": "e4e234f0523322c8eb481e739b6c06e5ef209641f6f16d0241457b979356f2f4"
+    },
+    {
+      "filename": "lexical-candidates.json",
+      "records": 5596,
+      "bytes": 3126810,
+      "sha256": "46b5a3066b02dcb5d7ba9df904431782be9cd46d148b44b77a28ad90dfc5e51d"
+    },
+    {
+      "filename": "editorial-pt-br.json",
+      "records": 5583,
+      "bytes": 3609221,
+      "sha256": "1fc5aa0f597083b0c96935818a44e55599b84f7d5644400dffc177a5f5edcd9f"
+    }
+  ]
+}

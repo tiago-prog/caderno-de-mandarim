@@ -79,53 +79,6 @@ export const words = mysqlTable("words", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 }, table => [index("words_user_due_idx").on(table.userId, table.nextReviewAt), uniqueIndex("words_user_hanzi_idx").on(table.userId, table.hanzi)]);
 
-/**
- * Referência compartilhada e imutável do Mini Pleco.
- * A entrada original HSK 2.0 fica em sourceEntry; a tradução pt-BR fica isolada em ptBrLayer.
- */
-export const hskDictionaryEntries = mysqlTable("hskDictionaryEntries", {
-  id: varchar("id", { length: 64 }).primaryKey(),
-  simplified: varchar("simplified", { length: 64 }).notNull(),
-  traditional: varchar("traditional", { length: 64 }).notNull(),
-  pinyin: varchar("pinyin", { length: 256 }).notNull(),
-  pinyinNumbered: varchar("pinyinNumbered", { length: 256 }).notNull(),
-  meaningsEn: mediumtext("meaningsEn").notNull(),
-  hskVersion: varchar("hskVersion", { length: 16 }).notNull(),
-  hskFirstLevel: int("hskFirstLevel").notNull(),
-  sourceEntry: mediumtext("sourceEntry").notNull(),
-  ptBrLayer: mediumtext("ptBrLayer").notNull(),
-  importedAt: timestamp("importedAt").defaultNow().notNull(),
-}, table => [
-  uniqueIndex("hsk_dictionary_simplified_uq").on(table.simplified, table.hskVersion),
-  index("hsk_dictionary_traditional_idx").on(table.traditional, table.hskVersion),
-  index("hsk_dictionary_level_idx").on(table.hskVersion, table.hskFirstLevel),
-]);
-
-/**
- * Formas, leituras e sentidos alternativos para uma superfície HSK 2.0.
- * A entrada original continua imutável em hskDictionaryEntries.
- */
-export const hskLexicalCandidates = mysqlTable("hskLexicalCandidates", {
-  id: varchar("id", { length: 128 }).primaryKey(),
-  hskEntryId: varchar("hskEntryId", { length: 64 }).notNull(),
-  surface: varchar("surface", { length: 64 }).notNull(),
-  traditional: varchar("traditional", { length: 64 }).notNull(),
-  pinyin: varchar("pinyin", { length: 256 }).notNull(),
-  pinyinNumbered: varchar("pinyinNumbered", { length: 256 }).notNull(),
-  meaningsEn: mediumtext("meaningsEn").notNull(),
-  meaningsPtBr: mediumtext("meaningsPtBr").notNull(),
-  partOfSpeechPtBr: text("partOfSpeechPtBr").notNull(),
-  labels: text("labels").notNull(),
-  sourceName: varchar("sourceName", { length: 64 }).notNull(),
-  frequencyRank: int("frequencyRank"),
-  hskFirstLevel: int("hskFirstLevel").notNull(),
-  preferred: int("preferred").default(0).notNull(),
-  importedAt: timestamp("importedAt").defaultNow().notNull(),
-}, table => [
-  index("hsk_lexical_surface_idx").on(table.surface),
-  index("hsk_lexical_hsk_entry_idx").on(table.hskEntryId),
-]);
-
 /** Cache privado por usuário para evitar repetir fallback de baixa confiança. */
 export const lexicalSentenceCaches = mysqlTable("lexicalSentenceCaches", {
   id: varchar("id", { length: 64 }).primaryKey(),
@@ -142,10 +95,10 @@ export const lexicalSentenceCaches = mysqlTable("lexicalSentenceCaches", {
 ]);
 
 /**
- * Camada editorial própria de tradução. Não altera HSK 2.0 nem CC-CEDICT;
- * cada glossário permanece rastreável ao sentido lexical que o motivou.
+ * Alterações locais sobre a camada editorial distribuída em JSON. Esta tabela
+ * contém somente divergências criadas por administradores da instalação.
  */
-export const lexicalEditorialTranslations = mysqlTable("lexicalEditorialTranslations", {
+export const lexicalEditorialOverrides = mysqlTable("lexicalEditorialOverrides", {
   id: varchar("id", { length: 64 }).primaryKey(),
   candidateId: varchar("candidateId", { length: 128 }).notNull(),
   language: varchar("language", { length: 16 }).default("pt-BR").notNull(),
@@ -159,8 +112,8 @@ export const lexicalEditorialTranslations = mysqlTable("lexicalEditorialTranslat
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 }, table => [
-  uniqueIndex("lexical_editorial_candidate_language_uq").on(table.candidateId, table.language),
-  index("lexical_editorial_status_idx").on(table.status, table.language),
+  uniqueIndex("lexical_editorial_override_candidate_language_uq").on(table.candidateId, table.language),
+  index("lexical_editorial_override_status_idx").on(table.status, table.language),
 ]);
 
 /** Histórico imutável das alterações manuais na camada editorial PT-BR. */
@@ -295,6 +248,4 @@ export type PendingCapture = typeof pendingCaptures.$inferSelect;
 export type UserBadge = typeof userBadges.$inferSelect;
 export type SocialConnection = typeof socialConnections.$inferSelect;
 export type TextShare = typeof textShares.$inferSelect;
-export type HskDictionaryEntry = typeof hskDictionaryEntries.$inferSelect;
-export type HskLexicalCandidate = typeof hskLexicalCandidates.$inferSelect;
-export type LexicalEditorialTranslation = typeof lexicalEditorialTranslations.$inferSelect;
+export type LexicalEditorialOverride = typeof lexicalEditorialOverrides.$inferSelect;

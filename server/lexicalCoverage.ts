@@ -3,15 +3,15 @@ import { and, desc, eq, like, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import {
-  hskLexicalCandidates,
   lexicalCoverageObservations,
   lexicalCoverageQueue,
   lexicalEditorialRevisionLogs,
-  lexicalEditorialTranslations,
+  lexicalEditorialOverrides,
   lexicalSupplementEntries,
 } from "../drizzle/schema";
 import { getDb } from "./db";
 import { invalidateHsk2ResolutionCaches } from "./hskDictionary";
+import { loadLexicalDataPackage, type StaticLexicalCandidate } from "./lexicalData";
 import { adminProcedure, router } from "./_core/trpc";
 
 export const coverageCategories = ["suffix", "particle", "proper-noun", "compound", "measure-word", "other"] as const;
@@ -149,8 +149,31 @@ const baseSupplementSchema = z.object({
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 const editorialHash = (meaningsEn: string) => createHash("sha256").update(meaningsEn).digest("hex");
 
+export function toEditorialCandidate(candidate: StaticLexicalCandidate) {
+  return {
+    id: candidate.id,
+    hskEntryId: candidate.hskEntryId,
+    surface: candidate.surface,
+    traditional: candidate.traditional,
+    pinyin: candidate.pinyin,
+    pinyinNumbered: candidate.pinyinNumbered,
+    meaningsEn: JSON.stringify(candidate.meaningsEn),
+    meaningsPtBr: JSON.stringify(candidate.meaningsPtBr),
+    partOfSpeechPtBr: JSON.stringify(candidate.partOfSpeechPtBr),
+    labels: JSON.stringify(candidate.labels),
+    sourceName: candidate.sourceName,
+    frequencyRank: candidate.frequencyRank,
+    hskFirstLevel: candidate.hskFirstLevel,
+    preferred: candidate.preferred ? 1 : 0,
+  };
+}
+
+export function matchesCandidate(candidate: StaticLexicalCandidate, query: string) {
+  return [candidate.surface, candidate.traditional, candidate.pinyin, candidate.pinyinNumbered].some(value => value.toLocaleLowerCase().includes(query));
+}
+
 async function writeEditorialRevisionLog(args: {
-  candidateId: string; action: "created" | "updated"; previous?: typeof lexicalEditorialTranslations.$inferSelect; nextMeanings: string; nextStatus: "draft" | "reviewed"; nextConfidence: "low" | "medium" | "high"; nextSourceName: string; nextNotes: string; changedByUserId: number;
+  candidateId: string; action: "created" | "updated"; previous?: typeof lexicalEditorialOverrides.$inferSelect; nextMeanings: string; nextStatus: "draft" | "reviewed"; nextConfidence: "low" | "medium" | "high"; nextSourceName: string; nextNotes: string; changedByUserId: number;
 }) {
   const db = await getDb();
   if (!db) throw new Error("Banco indisponível");
@@ -176,36 +199,58 @@ export const lexicalCoverageRouter = router({
     const db = await getDb();
     if (!db) throw new Error("Banco indisponível");
     const pattern = `%${escapeLike(input.query)}%`;
-    const candidateRows = await db.select({ id: hskLexicalCandidates.id, surface: hskLexicalCandidates.surface, traditional: hskLexicalCandidates.traditional, pinyin: hskLexicalCandidates.pinyin, pinyinNumbered: hskLexicalCandidates.pinyinNumbered, meaningsEn: hskLexicalCandidates.meaningsEn, hskFirstLevel: hskLexicalCandidates.hskFirstLevel, editorialMeanings: lexicalEditorialTranslations.meanings, editorialStatus: lexicalEditorialTranslations.status, editorialConfidence: lexicalEditorialTranslations.confidence, editorialSourceName: lexicalEditorialTranslations.sourceName, editorialNotes: lexicalEditorialTranslations.notes }).from(hskLexicalCandidates).leftJoin(lexicalEditorialTranslations, and(eq(lexicalEditorialTranslations.candidateId, hskLexicalCandidates.id), eq(lexicalEditorialTranslations.language, "pt-BR"))).where(or(like(hskLexicalCandidates.surface, pattern), like(hskLexicalCandidates.traditional, pattern), like(hskLexicalCandidates.pinyin, pattern), like(hskLexicalCandidates.pinyinNumbered, pattern))).limit(input.limit);
-    const supplementRows = await db.select().from(lexicalSupplementEntries).where(or(like(lexicalSupplementEntries.simplified, pattern), like(lexicalSupplementEntries.traditional, pattern), like(lexicalSupplementEntries.pinyin, pattern), like(lexicalSupplementEntries.pinyinNumbered, pattern))).limit(input.limit);
-    return { items: [...candidateRows.map(row => ({ kind: "candidate" as const, ...row })), ...supplementRows.map(row => ({ kind: "supplement" as const, id: row.id, surface: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: row.meaningsEn, meaningsPtBr: row.meaningsPtBr, category: row.category, sourceName: row.sourceName, sourceReference: row.sourceReference }))].slice(0, input.limit) };
+    const [editorialRows, supplementRows] = await Promise.all([
+      db.select().from(lexicalEditorialOverrides).where(eq(lexicalEditorialOverrides.language, "pt-BR")),
+      db.select().from(lexicalSupplementEntries).where(or(like(lexicalSupplementEntries.simplified, pattern), like(lexicalSupplementEntries.traditional, pattern), like(lexicalSupplementEntries.pinyin, pattern), like(lexicalSupplementEntries.pinyinNumbered, pattern))).limit(input.limit),
+    ]);
+    const lexical = await loadLexicalDataPackage();
+    const staticEditorial = lexical.editorialByCandidateId;
+    const editorialByCandidate = new Map(editorialRows.map(row => [row.candidateId, row]));
+    const candidateRows = lexical.candidates.filter(candidate => matchesCandidate(candidate, input.query.toLocaleLowerCase())).slice(0, input.limit).map(candidate => {
+      const editorial = editorialByCandidate.get(candidate.id) ?? staticEditorial.get(candidate.id);
+      return {
+        kind: "candidate" as const,
+        ...toEditorialCandidate(candidate),
+        editorialMeanings: JSON.stringify(editorial?.meanings ?? candidate.meaningsPtBr),
+        editorialStatus: editorial?.status ?? "draft",
+        editorialConfidence: editorial?.confidence ?? "medium",
+        editorialSourceName: editorial?.sourceName ?? "",
+        editorialNotes: editorial?.notes ?? "",
+      };
+    });
+    return { items: [...candidateRows, ...supplementRows.map(row => ({ kind: "supplement" as const, id: row.id, surface: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: row.meaningsEn, meaningsPtBr: row.meaningsPtBr, category: row.category, sourceName: row.sourceName, sourceReference: row.sourceReference }))].slice(0, input.limit) };
   }),
   editorialDetail: adminProcedure.input(z.object({ candidateId: z.string().trim().min(1).max(128) })).query(async ({ input }) => {
     const db = await getDb();
     if (!db) throw new Error("Banco indisponível");
-    const [candidate] = await db.select().from(hskLexicalCandidates).where(eq(hskLexicalCandidates.id, input.candidateId)).limit(1);
+    const lexical = await loadLexicalDataPackage();
+    const staticCandidate = lexical.candidates.find(candidate => candidate.id === input.candidateId);
+    const candidate = staticCandidate ? toEditorialCandidate(staticCandidate) : null;
     if (!candidate) throw new Error("Candidata lexical indisponível.");
     const [[editorial], revisions] = await Promise.all([
-      db.select().from(lexicalEditorialTranslations).where(and(eq(lexicalEditorialTranslations.candidateId, input.candidateId), eq(lexicalEditorialTranslations.language, "pt-BR"))).limit(1),
+      db.select().from(lexicalEditorialOverrides).where(and(eq(lexicalEditorialOverrides.candidateId, input.candidateId), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1),
       db.select().from(lexicalEditorialRevisionLogs).where(and(eq(lexicalEditorialRevisionLogs.candidateId, input.candidateId), eq(lexicalEditorialRevisionLogs.language, "pt-BR"))).orderBy(desc(lexicalEditorialRevisionLogs.createdAt)).limit(20),
     ]);
-    return { candidate, editorial: editorial ?? null, revisions };
+    return { candidate, editorial: editorial ?? lexical.editorialByCandidateId.get(input.candidateId) ?? null, revisions };
   }),
   saveEditorial: adminProcedure.input(z.object({ candidateId: z.string().trim().min(1).max(128), meaningsPtBr: meaningsSchema, status: translationStatusSchema.default("draft"), confidence: confidenceSchema.default("medium"), sourceName: z.string().trim().min(2).max(64), notes: z.string().trim().max(4000).default("") })).mutation(async ({ ctx, input }) => {
     const db = await getDb();
     if (!db) throw new Error("Banco indisponível");
-    const [candidate] = await db.select().from(hskLexicalCandidates).where(eq(hskLexicalCandidates.id, input.candidateId)).limit(1);
+    const lexical = await loadLexicalDataPackage();
+    const candidate = lexical.candidates.find(item => item.id === input.candidateId);
     if (!candidate) throw new Error("Candidata lexical indisponível.");
-    const [existing] = await db.select().from(lexicalEditorialTranslations).where(and(eq(lexicalEditorialTranslations.candidateId, input.candidateId), eq(lexicalEditorialTranslations.language, "pt-BR"))).limit(1);
+    const staticEditorial = lexical.editorialByCandidateId.get(input.candidateId);
+    const [existing] = await db.select().from(lexicalEditorialOverrides).where(and(eq(lexicalEditorialOverrides.candidateId, input.candidateId), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1);
+    const previous = existing ?? staticEditorial;
     const meanings = JSON.stringify(input.meaningsPtBr);
     const next = { meanings, status: input.status, confidence: input.confidence, sourceName: input.sourceName, notes: input.notes };
     await db.transaction(async tx => {
       if (existing) {
-        await tx.update(lexicalEditorialTranslations).set(next).where(eq(lexicalEditorialTranslations.id, existing.id));
+        await tx.update(lexicalEditorialOverrides).set(next).where(eq(lexicalEditorialOverrides.id, existing.id));
       } else {
-        await tx.insert(lexicalEditorialTranslations).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", sourceDefinitionHash: editorialHash(candidate.meaningsEn), model: null, ...next });
+        await tx.insert(lexicalEditorialOverrides).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", sourceDefinitionHash: staticEditorial?.sourceDefinitionHash ?? editorialHash(JSON.stringify(candidate.meaningsEn)), model: null, ...next });
       }
-      await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", action: existing ? "updated" : "created", previousMeanings: existing?.meanings ?? "", nextMeanings: meanings, previousStatus: existing?.status ?? "", nextStatus: input.status, previousConfidence: existing?.confidence ?? "", nextConfidence: input.confidence, previousSourceName: existing?.sourceName ?? "", nextSourceName: input.sourceName, previousNotes: existing?.notes ?? "", nextNotes: input.notes, changedByUserId: ctx.user.id });
+      await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", action: previous ? "updated" : "created", previousMeanings: previous ? JSON.stringify(previous.meanings) : "", nextMeanings: meanings, previousStatus: previous?.status ?? "", nextStatus: input.status, previousConfidence: previous?.confidence ?? "", nextConfidence: input.confidence, previousSourceName: previous?.sourceName ?? "", nextSourceName: input.sourceName, previousNotes: previous?.notes ?? "", nextNotes: input.notes, changedByUserId: ctx.user.id });
     });
     await invalidateHsk2ResolutionCaches();
     return { status: existing ? "updated" as const : "created" as const };

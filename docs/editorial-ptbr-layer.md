@@ -1,6 +1,6 @@
 # Camada editorial própria de português
 
-As traduções em português do Mini Pleco são tratadas como uma camada independente por sentido lexical. A tabela `lexicalEditorialTranslations` guarda as glossas em PT-BR, seu status editorial, a proveniência e o hash da definição de origem. Ela não altera os campos HSK 2.0, as definições inglesas nem os dados complementares de CC-CEDICT.
+As traduções em português do Mini Pleco são tratadas como uma camada independente por sentido lexical. A versão distribuída fica em `server/dictionary-data/editorial-pt-br.json`, com status editorial, proveniência e hash da definição de origem. Ela não altera os campos HSK 2.0, as definições inglesas nem os dados complementares de CC-CEDICT. A tabela `lexicalEditorialOverrides` armazena apenas correções locais feitas por administradores após a implantação.
 
 | Prioridade | Origem exibida | Uso |
 |---|---|---|
@@ -14,7 +14,7 @@ O gerador em `scripts/generate-editorial-translations.mjs` aceita apenas candida
 
 ## Central editorial administrativa
 
-A rota administrativa `/dictionary-coverage` reúne três fluxos protegidos por papel `admin`: a fila de cobertura, a busca de hanzi e a criação de complementos. A busca localiza candidatas HSK 2.0 e complementos pelo simplificado, tradicional ou pinyin. As definições inglesas, níveis HSK e dados-fonte aparecem apenas para consulta; o formulário altera exclusivamente a glossa PT-BR em `lexicalEditorialTranslations`.
+A rota administrativa `/dictionary-coverage` reúne três fluxos protegidos por papel `admin`: a fila de cobertura, a busca de hanzi e a criação de complementos. A busca localiza candidatas HSK 2.0 e complementos pelo simplificado, tradicional ou pinyin. As definições inglesas, níveis HSK e dados-fonte aparecem apenas para consulta; o formulário altera exclusivamente uma sobreposição PT-BR em `lexicalEditorialOverrides` e registra o antes/depois em `lexicalEditorialRevisionLogs`.
 
 Cada criação ou edição gera uma linha imutável em `lexicalEditorialRevisionLogs`, com valores anteriores e posteriores, estado, confiança, proveniência, notas, responsável e data. Uma alteração manual pode promover um item de `draft` para `reviewed`, mas nenhuma rotina automatizada promove esse estado. Complementos criados pela fila ou manualmente continuam em `lexicalSupplementEntries`, sem nível HSK e com fonte/referência obrigatórias.
 

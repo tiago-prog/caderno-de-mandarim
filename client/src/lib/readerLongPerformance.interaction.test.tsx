@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from "react";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const characters = ["你", "好", "学", "习", "中", "文"];
 const longLines = Array.from({ length: 180 }, (_, index) => characters[index % characters.length].repeat(6));
@@ -33,6 +33,11 @@ vi.mock("pinyin-pro", () => ({ pinyin: (value: string) => `py:${value}` }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
 describe("linha de base longa no Reader completo", () => {
+  beforeEach(() => {
+    delete (window as typeof window & { __readerDiagnostics?: unknown }).__readerDiagnostics;
+    delete (window as typeof window & { __readerDocumentDiagnostics?: unknown }).__readerDocumentDiagnostics;
+  });
+
   afterEach(() => {
     cleanup();
     delete (window as typeof window & { __readerDiagnostics?: unknown }).__readerDiagnostics;

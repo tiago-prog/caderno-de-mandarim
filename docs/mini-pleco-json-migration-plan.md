@@ -21,7 +21,7 @@ O manifesto deve exigir as contagens de referência: **4.991 entradas HSK 2.0**,
 
 ## Alteração principal no carregador do dicionário
 
-Hoje, `server/hskDictionary.ts` monta o índice por meio de quatro consultas: `hskDictionaryEntries`, `hskLexicalCandidates`, `lexicalEditorialTranslations` e `lexicalSupplementEntries`. A função `loadHsk2DictionaryIndex()` será dividida em duas fontes:
+Na implementação anterior, `server/hskDictionary.ts` montava o índice por meio de quatro consultas: `hskDictionaryEntries`, `hskLexicalCandidates`, `lexicalEditorialTranslations` e `lexicalSupplementEntries`. A migração implementada dividiu o carregamento entre o pacote JSON privado e as tabelas dinâmicas.
 
 1. Um novo módulo, por exemplo `server/lexicalData.ts`, carregará e validará os três JSONs estáticos e o manifesto somente uma vez por processo.
 2. `loadHsk2DictionaryIndex()` receberá os itens estáticos normalizados desse módulo e consultará no MariaDB somente os complementos aprovados e, quando necessário, as sobreposições editoriais locais.
@@ -38,8 +38,8 @@ Em termos práticos, apenas a origem das linhas muda. Em vez de converter result
 | `lexicalCoverageQueue`, `lexicalCoverageObservations` | Rastreamento de lacunas detectadas | Preservar integralmente |
 | `lexicalSupplementEntries` | Complementos aprovados localmente | Preservar; mesclar ao índice em memória após o pacote JSON |
 | `lexicalEditorialRevisionLogs` | Auditoria imutável de revisões | Preservar integralmente, com `candidateId` estável do JSON |
-| `lexicalEditorialTranslations` | Sobreposições locais em tempo real, se a central editorial continuar editável no app | Deixar de conter a cópia integral do pacote; guardar somente diferenças locais |
-| `hskDictionaryEntries`, `hskLexicalCandidates` | Cópias estáticas substituídas pelos JSONs | Manter temporariamente na compatibilidade; remover somente após validação e backup |
+| `lexicalEditorialOverrides` | Sobreposições locais em tempo real da central editorial | Guardar somente diferenças locais sobre a versão distribuída |
+| `lexicalEditorialTranslations`, `hskDictionaryEntries`, `hskLexicalCandidates` | Tabelas legadas da exportação inicial | Não usadas pelo aplicativo; remover somente após backup confirmado em cada instalação |
 
 As edições pela central editorial não devem escrever em um JSON no sistema de arquivos de uma aplicação em produção. O comportamento recomendado é salvar uma **sobreposição local** no MariaDB, criar o respectivo registro em `lexicalEditorialRevisionLogs` e atualizar o índice. Em uma manutenção editorial posterior, as sobreposições aprovadas podem ser exportadas, revisadas e incorporadas a uma nova versão de `editorial-pt-br.json`. Assim, o pacote permanece auditável no Git, enquanto a aplicação mantém edições administrativas imediatas e rastreáveis.
 
@@ -69,7 +69,7 @@ Todos os `candidateId` existentes precisam ser exportados sem alteração. Regis
 5. Adaptar a central editorial para buscar no índice e registrar alterações como sobreposições, mantendo o histórico imutável.
 6. Executar `npm run check`, `npm test` e `npm run build`, com regressões de segmentação para `上个周末`, `听到这个消息`, `去了`, `这个`, `我喜欢学习中文` e `咖啡馆`.
 7. Fazer backup do banco e validar a aplicação em produção. Durante uma versão de transição, manter as tabelas estáticas somente para conferência e rollback.
-8. Em uma versão posterior, remover `hskDictionaryEntries` e `hskLexicalCandidates` do MariaDB. A tabela de traduções só deve ser removida se a central editorial também deixar de ter sobreposições dinâmicas.
+8. Em uma versão posterior, remover as tabelas legadas `hskDictionaryEntries`, `hskLexicalCandidates` e `lexicalEditorialTranslations` do MariaDB, após backup confirmado. A central editorial continuará usando `lexicalEditorialOverrides`.
 
 ## Resultado esperado na VPS
 
