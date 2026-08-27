@@ -395,3 +395,12 @@
 - [x] Preparar e executar uma tradução editorial PT-BR em lote, identificada como rascunho quando não revisada.
 - [x] Preparar candidatos lexicais complementares rastreáveis para as lacunas de reconhecimento confirmadas.
 - [x] Validar o leitor, as regressões e publicar o relatório de cobertura e pendências.
+
+## Fila segura de cobertura lexical
+
+- [x] Modelar uma fila privada de tokens não reconhecidos, com contexto, frequência, classificação e estado de revisão.
+- [x] Registrar automaticamente somente tokens chineses sem entrada durante a resolução das leituras.
+- [x] Agregar ocorrências, priorizar tokens frequentes e sugerir categorias determinísticas como sufixo, partícula, nome ou composto.
+- [x] Criar uma área administrativa protegida para revisar, aprovar ou dispensar sugestões.
+- [x] Inserir candidatos complementares somente após aprovação explícita, sem alterar entradas HSK 2.0.
+- [x] Cobrir detecção, política de aprovação e regressões do leitor; validar e publicar.

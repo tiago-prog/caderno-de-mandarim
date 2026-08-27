@@ -9,7 +9,8 @@ export type MiniPlecoEntry = {
   meaningsPtBr: string[];
   partOfSpeechPtBr: string[];
   labels?: string[];
-  hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] };
+  hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] } | null;
+  dictionaryKind: "hsk2" | "supplementary";
   translation: { status: string; reviewedByHuman: boolean; confidence: string | null; needsReview: boolean; notes: string | null };
   source: unknown;
 };

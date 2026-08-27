@@ -163,6 +163,67 @@ export const lexicalEditorialTranslations = mysqlTable("lexicalEditorialTranslat
   index("lexical_editorial_status_idx").on(table.status, table.language),
 ]);
 
+/**
+ * Entrada complementar aprovada após revisão editorial. Ela nunca altera nem
+ * recebe um nível da fonte HSK 2.0; serve exclusivamente para cobrir lacunas
+ * de formas, partículas, sufixos e nomes encontrados nas leituras.
+ */
+export const lexicalSupplementEntries = mysqlTable("lexicalSupplementEntries", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  simplified: varchar("simplified", { length: 64 }).notNull(),
+  traditional: varchar("traditional", { length: 64 }).notNull(),
+  pinyin: varchar("pinyin", { length: 256 }).notNull(),
+  pinyinNumbered: varchar("pinyinNumbered", { length: 256 }).notNull(),
+  meaningsEn: mediumtext("meaningsEn").notNull(),
+  meaningsPtBr: mediumtext("meaningsPtBr").notNull(),
+  partOfSpeechPtBr: text("partOfSpeechPtBr").notNull(),
+  labels: text("labels").notNull(),
+  category: mysqlEnum("category", ["suffix", "particle", "proper-noun", "compound", "measure-word", "other"]).notNull(),
+  sourceName: varchar("sourceName", { length: 96 }).notNull(),
+  sourceReference: text("sourceReference").default("").notNull(),
+  createdByUserId: int("createdByUserId").notNull().references(() => users.id, { onDelete: "restrict" }),
+  approvedAt: timestamp("approvedAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [
+  uniqueIndex("lexical_supplement_simplified_uq").on(table.simplified),
+  index("lexical_supplement_category_idx").on(table.category),
+]);
+
+/** Fila agregada e sem frase armazenada para lacunas observadas nas leituras. */
+export const lexicalCoverageQueue = mysqlTable("lexicalCoverageQueue", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  surface: varchar("surface", { length: 64 }).notNull(),
+  status: mysqlEnum("status", ["detected", "approved", "dismissed"]).default("detected").notNull(),
+  category: mysqlEnum("category", ["suffix", "particle", "proper-noun", "compound", "measure-word", "other"]).default("other").notNull(),
+  contextHint: varchar("contextHint", { length: 128 }).default("").notNull(),
+  occurrenceCount: int("occurrenceCount").default(0).notNull(),
+  observationCount: int("observationCount").default(0).notNull(),
+  approvedSupplementId: varchar("approvedSupplementId", { length: 64 }),
+  firstSeenAt: timestamp("firstSeenAt").defaultNow().notNull(),
+  lastSeenAt: timestamp("lastSeenAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [
+  uniqueIndex("lexical_coverage_surface_uq").on(table.surface),
+  index("lexical_coverage_status_priority_idx").on(table.status, table.occurrenceCount),
+]);
+
+/** Deduplicação da detecção por usuário, texto e hash de sentença, sem texto bruto. */
+export const lexicalCoverageObservations = mysqlTable("lexicalCoverageObservations", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  queueId: varchar("queueId", { length: 64 }).notNull().references(() => lexicalCoverageQueue.id, { onDelete: "cascade" }),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  textId: varchar("textId", { length: 64 }).notNull().references(() => texts.id, { onDelete: "cascade" }),
+  sentenceHash: varchar("sentenceHash", { length: 64 }).notNull(),
+  occurrences: int("occurrences").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => [
+  uniqueIndex("lexical_coverage_observation_uq").on(table.queueId, table.userId, table.textId, table.sentenceHash),
+  index("lexical_coverage_observation_queue_idx").on(table.queueId),
+]);
+
 export const texts = mysqlTable("texts", {
   id: varchar("id", { length: 64 }).primaryKey(),
   userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),

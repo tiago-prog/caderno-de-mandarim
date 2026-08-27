@@ -5,7 +5,7 @@ import type { ContextualCandidate, MiniPlecoEntry } from "./hskDictionary";
 function entry(id: string, simplified: string, traditional: string, level: number): MiniPlecoEntry {
   return {
     id, simplified, traditional, pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: ["to study"], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"],
-    hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: level, cumulativeLevels: [level] },
+    hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: level, cumulativeLevels: [level] }, dictionaryKind: "hsk2",
     translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null,
   };
 }

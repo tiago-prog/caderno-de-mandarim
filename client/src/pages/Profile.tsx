@@ -1,8 +1,10 @@
 import { LearningShell, PageHeader } from "@/components/LearningShell";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Check, EyeOff, LockKeyhole, Save, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useLocation } from "wouter";
 
 const visibilityOptions = [
   { value: "private" as const, label: "Privado", description: "Somente você acessa este perfil.", icon: LockKeyhole },
@@ -11,6 +13,8 @@ const visibilityOptions = [
 ];
 
 export default function Profile() {
+  const { user } = useAuth();
+  const [, navigate] = useLocation();
   const { data, isLoading, isError, refetch } = trpc.social.profile.me.useQuery();
   const updateProfile = trpc.social.profile.update.useMutation({
     onSuccess: async () => {
@@ -49,7 +53,7 @@ export default function Profile() {
   };
 
   return <LearningShell><div className="page-wrap profile-page">
-    <PageHeader eyebrow="Minha presença · 我的资料" title="Perfil de estudo" description="Um espaço para guardar seus marcos, sua constância e as escolhas de visibilidade do caderno." />
+    <PageHeader eyebrow="Minha presença · 我的资料" title="Perfil de estudo" description="Um espaço para guardar seus marcos, sua constância e as escolhas de visibilidade do caderno." action={user?.role === "admin" ? <button className="button-quiet" onClick={() => navigate("/dictionary-coverage")}><ShieldCheck size={15} />Cobertura lexical</button> : undefined} />
 
     <section className="profile-hero" aria-labelledby="profile-name">
       <div className="profile-medallion" aria-hidden="true">{initial}</div>

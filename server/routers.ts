@@ -5,6 +5,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { learningRouter } from "./routers/learning";
 import { socialRouter } from "./routers/social";
 import { dictionaryRouter } from "./routers/dictionary";
+import { lexicalCoverageRouter } from "./lexicalCoverage";
 
 export const appRouter = router({
   system: systemRouter,
@@ -14,6 +15,7 @@ export const appRouter = router({
   }),
   learning: learningRouter,
   dictionary: dictionaryRouter,
+  lexicalCoverage: lexicalCoverageRouter,
   social: socialRouter,
 });
 

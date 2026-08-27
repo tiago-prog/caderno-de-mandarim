@@ -60,7 +60,7 @@ export default function Reader() {
   const textOriginal = text?.original ?? "";
   const lines = useMemo(() => textOriginal ? sentenceSplit(textOriginal) : [], [textOriginal]);
   const lineTokens = useMemo(() => tokenizeReaderLines(lines), [lines]);
-  const dictionarySegmentInput = useMemo(() => ({ lines }), [lines]);
+  const dictionarySegmentInput = useMemo(() => ({ lines, sourceTextId: text?.id }), [lines, text?.id]);
   const dictionarySegments = trpc.dictionary.segment.useQuery(dictionarySegmentInput, { enabled: lines.length > 0, staleTime: Infinity });
   const dictionaryLines = dictionarySegments.data?.lines as MiniPlecoToken[][] | undefined;
   const translations = useMemo(() => text && text.translationSegments.length === lines.length && text.translationSegments.every(segment => segment.trim()) ? text.translationSegments : [], [text, lines.length]);

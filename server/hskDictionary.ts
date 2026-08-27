@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
-import { hskDictionaryEntries, hskLexicalCandidates, lexicalEditorialTranslations, lexicalSentenceCaches } from "../drizzle/schema";
+import { hskDictionaryEntries, hskLexicalCandidates, lexicalEditorialTranslations, lexicalSentenceCaches, lexicalSupplementEntries } from "../drizzle/schema";
 import { getDb } from "./db";
 import { invokeLLM } from "./_core/llm";
 
@@ -15,7 +15,8 @@ type Source = { source?: unknown; hsk?: { cumulative_levels?: number[] }; freque
 export type MiniPlecoEntry = {
   id: string; candidateId?: string; simplified: string; traditional: string; pinyin: string; pinyinNumbered: string;
   meaningsEn: string[]; meaningsPtBr: string[]; partOfSpeechPtBr: string[]; labels?: string[];
-  hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] };
+  hsk: { system: "HSK"; version: "2.0"; firstLevel: number; cumulativeLevels: number[] } | null;
+  dictionaryKind: "hsk2" | "supplementary";
   translation: { status: string; reviewedByHuman: boolean; confidence: string | null; needsReview: boolean; notes: string | null }; source: unknown;
 };
 
@@ -42,17 +43,21 @@ const numberedToTone = (value: string) => value.split(/\s+/).filter(Boolean).map
 
 function entryFromRow(row: typeof hskDictionaryEntries.$inferSelect): MiniPlecoEntry {
   const layer = parse<Layer>(row.ptBrLayer, {}); const source = parse<Source>(row.sourceEntry, {});
-  return { id: row.id, candidateId: `hsk20-source-${row.id}`, simplified: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: layer.meanings_pt_br ?? [], partOfSpeechPtBr: layer.part_of_speech_pt_br ?? [], labels: [], hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: row.hskFirstLevel, cumulativeLevels: source.hsk?.cumulative_levels ?? [row.hskFirstLevel] }, translation: { status: layer.translation?.status ?? "unknown", reviewedByHuman: layer.translation?.reviewed_by_human ?? false, confidence: layer.translation?.confidence ?? null, needsReview: layer.translation?.needs_review ?? true, notes: layer.translation?.notes ?? null }, source: source.source ?? null };
+  return { id: row.id, candidateId: `hsk20-source-${row.id}`, simplified: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: layer.meanings_pt_br ?? [], partOfSpeechPtBr: layer.part_of_speech_pt_br ?? [], labels: [], hsk: { system: "HSK", version: HSK_2_VERSION, firstLevel: row.hskFirstLevel, cumulativeLevels: source.hsk?.cumulative_levels ?? [row.hskFirstLevel] }, dictionaryKind: "hsk2", translation: { status: layer.translation?.status ?? "unknown", reviewedByHuman: layer.translation?.reviewed_by_human ?? false, confidence: layer.translation?.confidence ?? null, needsReview: layer.translation?.needs_review ?? true, notes: layer.translation?.notes ?? null }, source: source.source ?? null };
+}
+
+function entryFromSupplement(row: typeof lexicalSupplementEntries.$inferSelect): MiniPlecoEntry {
+  return { id: row.id, candidateId: `supplement-${row.id}`, simplified: row.simplified, traditional: row.traditional, pinyin: row.pinyin, pinyinNumbered: row.pinyinNumbered, meaningsEn: parse<string[]>(row.meaningsEn, []), meaningsPtBr: parse<string[]>(row.meaningsPtBr, []), partOfSpeechPtBr: parse<string[]>(row.partOfSpeechPtBr, []), labels: parse<string[]>(row.labels, []), hsk: null, dictionaryKind: "supplementary", translation: { status: "reviewed", reviewedByHuman: true, confidence: "high", needsReview: false, notes: `Complemento aprovado · ${row.sourceName}` }, source: { name: row.sourceName, reference: row.sourceReference, category: row.category } };
 }
 
 function sourceCandidate(entry: MiniPlecoEntry): ContextualCandidate {
   const restricted = /used in|archaic|arcaic|literary/i.test(`${entry.meaningsEn.join(" ")} ${entry.translation.notes ?? ""}`);
-  return { id: entry.candidateId ?? `hsk20-source-${entry.id}`, hskEntryId: entry.id, surface: entry.simplified, traditional: entry.traditional, pinyin: entry.pinyin, pinyinNumbered: entry.pinyinNumbered, meaningsEn: entry.meaningsEn, meaningsPtBr: entry.meaningsPtBr, partOfSpeechPtBr: entry.partOfSpeechPtBr, labels: restricted ? ["archaic", "restricted"] : ["modern", "common"], frequencyRank: null, hskFirstLevel: entry.hsk.firstLevel, preferred: !restricted };
+  return { id: entry.candidateId ?? `hsk20-source-${entry.id}`, hskEntryId: entry.id, surface: entry.simplified, traditional: entry.traditional, pinyin: entry.pinyin, pinyinNumbered: entry.pinyinNumbered, meaningsEn: entry.meaningsEn, meaningsPtBr: entry.meaningsPtBr, partOfSpeechPtBr: entry.partOfSpeechPtBr, labels: restricted ? ["archaic", "restricted"] : ["modern", "common"], frequencyRank: null, hskFirstLevel: entry.hsk?.firstLevel ?? 99, preferred: !restricted };
 }
 
 export function buildHsk2DictionaryIndex(entries: MiniPlecoEntry[], alternatives: ContextualCandidate[] = []): DictionaryIndex {
   const byId = new Map(entries.map(entry => [entry.id, entry]));
-  const sourceCandidates = entries.map(entry => {
+  const sourceCandidates = entries.filter(entry => entry.hsk).map(entry => {
     const source = sourceCandidate(entry);
     const hasEnrichedCandidate = alternatives.some(candidate => candidate.hskEntryId === entry.id && (candidate.surface === entry.simplified || candidate.traditional === entry.traditional));
     return hasEnrichedCandidate ? { ...source, labels: ["hsk-source"], preferred: false } : source;
@@ -67,10 +72,11 @@ export async function loadHsk2DictionaryIndex() {
   if (!loadingIndex) loadingIndex = (async () => {
     const db = await getDb();
     if (!db) throw new Error("Banco indisponível");
-    const [sourceRows, candidateRows, editorialRows] = await Promise.all([
+    const [sourceRows, candidateRows, editorialRows, supplementRows] = await Promise.all([
       db.select().from(hskDictionaryEntries).where(eq(hskDictionaryEntries.hskVersion, HSK_2_VERSION)),
       db.select().from(hskLexicalCandidates),
       db.select().from(lexicalEditorialTranslations).where(eq(lexicalEditorialTranslations.language, "pt-BR")),
+      db.select().from(lexicalSupplementEntries),
     ]);
     const editorialByCandidate = new Map(editorialRows.map(row => [row.candidateId, row]));
     cachedIndex = buildHsk2DictionaryIndex(sourceRows.map(entryFromRow), candidateRows.map(row => {
@@ -83,11 +89,23 @@ export async function loadHsk2DictionaryIndex() {
         hskFirstLevel: row.hskFirstLevel, preferred: row.preferred === 1,
       };
     }));
+    supplementRows.map(entryFromSupplement).forEach(entry => {
+      const candidate: ContextualCandidate = { id: entry.candidateId!, hskEntryId: entry.id, surface: entry.simplified, traditional: entry.traditional, pinyin: entry.pinyin, pinyinNumbered: entry.pinyinNumbered, meaningsEn: entry.meaningsEn, meaningsPtBr: entry.meaningsPtBr, partOfSpeechPtBr: entry.partOfSpeechPtBr, labels: entry.labels ?? ["supplementary"], frequencyRank: null, hskFirstLevel: 99, preferred: true };
+      cachedIndex!.byId.set(entry.id, entry);
+      cachedIndex!.candidatesById.set(candidate.id, candidate);
+      [candidate.surface, candidate.traditional].filter(Boolean).forEach(form => cachedIndex!.byForm.set(form, [...(cachedIndex!.byForm.get(form) ?? []), candidate]));
+    });
     return cachedIndex;
   })().finally(() => { loadingIndex = null; });
   return loadingIndex;
 }
 export const clearHsk2DictionaryCache = () => { cachedIndex = null; };
+
+export async function invalidateHsk2ResolutionCaches() {
+  clearHsk2DictionaryCache();
+  const db = await getDb();
+  if (db) await db.delete(lexicalSentenceCaches).where(eq(lexicalSentenceCaches.hskVersion, HSK_2_VERSION));
+}
 
 function score(candidate: ContextualCandidate, line: string, start: number, end: number) {
   const labels = new Set(candidate.labels); let result = candidate.preferred ? 60 : 0;

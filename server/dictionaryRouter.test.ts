@@ -3,7 +3,7 @@ import { getDb } from "./db";
 
 const entry = {
   id: "hsk20-1-喜欢", simplified: "喜欢", traditional: "喜歡", pinyin: "xǐ huan", pinyinNumbered: "xi3 huan", meaningsEn: ["to like"], meaningsPtBr: ["gostar"], partOfSpeechPtBr: ["verbo"],
-  hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] },
+  hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] }, dictionaryKind: "hsk2" as const,
   translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null,
 };
 const candidate = {

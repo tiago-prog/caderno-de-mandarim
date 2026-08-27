@@ -23,10 +23,11 @@ describe("fluxo de consulta do mini Pleco no leitor", () => {
     expect(router).toContain("dictionarySenseId: input.senseId");
   });
 
-  it("expõe português, referência inglesa, HSK 2.0 e a indicação de tradução em revisão", () => {
+  it("expõe português, referência inglesa, HSK 2.0 condicional e a indicação de tradução em revisão", () => {
     expect(card).toContain("PORTUGUÊS");
     expect(card).toContain("Referência original em inglês");
     expect(card).toContain("Tradução editorial em revisão.");
-    expect(card).toContain("HSK {entry.hsk.version}");
+    expect(card).toContain("DICIONÁRIO · HSK ${entry.hsk!.version}");
+    expect(card).toContain("DICIONÁRIO · COMPLEMENTO");
   });
 });

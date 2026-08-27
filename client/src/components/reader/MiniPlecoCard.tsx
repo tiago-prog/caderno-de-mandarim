@@ -17,8 +17,9 @@ export function MiniPlecoCard({ token = null, entry: legacyEntry = null, sourceS
   if (!entry) return <div className="mini-pleco-empty"><span className="card-kicker">DICIONÁRIO · HSK 2.0</span><h2>Consulte sem sair da leitura</h2><p>Toque em uma palavra destacada para ver hanzi, pinyin, tradução e nível HSK. Use Capturar para selecionar manualmente um trecho que não estiver reconhecido.</p></div>;
   const hasPortuguese = entry.meaningsPtBr.length > 0;
   const portuguese = hasPortuguese ? entry.meaningsPtBr : entry.meaningsEn;
+  const isHsk = Boolean(entry.hsk);
   return <article className="mini-pleco-card" aria-label={`Consulta de ${token?.surface ?? entry.simplified}`}>
-    <header><span className="card-kicker">DICIONÁRIO · HSK {entry.hsk.version}</span><span className="mini-pleco-level">HSK {entry.hsk.firstLevel}</span></header>
+    <header><span className="card-kicker">{isHsk ? `DICIONÁRIO · HSK ${entry.hsk!.version}` : "DICIONÁRIO · COMPLEMENTO"}</span>{isHsk && <span className="mini-pleco-level">HSK {entry.hsk!.firstLevel}</span>}</header>
     <div className="mini-pleco-word"><strong>{token?.surface ?? entry.simplified}</strong>{entry.traditional !== (token?.surface ?? entry.simplified) && <span>繁 {entry.traditional}</span>}</div>
     <p className="mini-pleco-pinyin">{token?.pinyinDisplay || entry.pinyin}</p>
     <div className="mini-pleco-meanings"><span>{hasPortuguese ? "PORTUGUÊS" : "REFERÊNCIA EM INGLÊS"}</span><ul>{portuguese.map((meaning, index) => <li key={`${entry.id}-pt-${index}`}>{meaning}</li>)}</ul>{hasPortuguese && entry.translation.needsReview && <small>Tradução editorial em revisão.</small>}</div>
