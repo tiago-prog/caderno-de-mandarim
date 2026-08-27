@@ -405,3 +405,7 @@
 - [x] Inserir candidatos complementares somente após aprovação explícita, sem alterar entradas HSK 2.0.
 - [x] Cobrir detecção, política de aprovação e regressões do leitor; validar e publicar.
 - [x] Auditar e documentar o status completo das traduções da camada editorial PT-BR.
+- [x] Auditar qualidade e completude das traduções inglês–português antes de qualquer promoção editorial.
+- [x] Pesquisar sentidos e reescrever as traduções PT-BR prioritárias na camada editorial, preservando dados HSK 2.0.
+- [x] Validar as novas glossas, manter proveniência de revisão e publicar a melhoria editorial.
+- [ ] Revisar com curadoria as 160 glossas PT-BR ainda marcadas com baixa confiança antes de promovê-las para reviewed.
