@@ -414,3 +414,4 @@
 - [x] Permitir edição de glossas PT-BR e criação manual de complementos apenas para administradores, sem alterar HSK 2.0.
 - [x] Cobrir os novos fluxos administrativos e de compostos com testes, verificação de rota e publicação.
 - [x] Promover a conta tiagocorreaneves3@gmail.com para administrador e validar a permissão.
+- [x] Confirmar que a versão atual está comprometida e sincronizada com o repositório GitHub privado.
