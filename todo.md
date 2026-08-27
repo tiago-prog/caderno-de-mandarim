@@ -413,3 +413,4 @@
 - [x] Transformar Cobertura lexical em central editorial com busca de hanzi, consulta de traduções existentes e histórico rastreável.
 - [x] Permitir edição de glossas PT-BR e criação manual de complementos apenas para administradores, sem alterar HSK 2.0.
 - [x] Cobrir os novos fluxos administrativos e de compostos com testes, verificação de rota e publicação.
+- [x] Promover a conta tiagocorreaneves3@gmail.com para administrador e validar a permissão.
