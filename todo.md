@@ -404,3 +404,4 @@
 - [x] Criar uma área administrativa protegida para revisar, aprovar ou dispensar sugestões.
 - [x] Inserir candidatos complementares somente após aprovação explícita, sem alterar entradas HSK 2.0.
 - [x] Cobrir detecção, política de aprovação e regressões do leitor; validar e publicar.
+- [x] Auditar e documentar o status completo das traduções da camada editorial PT-BR.
