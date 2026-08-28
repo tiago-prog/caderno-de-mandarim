@@ -438,3 +438,5 @@
 - [x] Definir adaptador de compatibilidade para IDs, pinyin, níveis, sentidos PT-BR, exemplos e sobreposições editoriais da nova base.
 - [x] Substituir a base HSK 2.0 pela base pedagógica curada como fonte ativa do Mini Pleco, mantendo o pacote anterior somente como rollback temporário.
 - [x] Documentar a Base Curada ativa, o mapeamento legado e o rollback seguro antes da publicação.
+- [x] Substituir a consulta lexical em desktop por popover ancorado à palavra, mantendo o bottom sheet no mobile.
+- [x] Cobrir por regressões a abertura, o fechamento, a acessibilidade e as ações da consulta lexical responsiva.

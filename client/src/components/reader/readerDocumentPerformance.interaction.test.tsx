@@ -90,7 +90,7 @@ describe("instrumentação do documento do leitor", () => {
     const dictionaryToken = { value: "学习", surface: "学习", start: 1, end: 3, dictionaryEntryId: entry.id, pinyinDisplay: "xué xí", pinyinByCharacter: ["xué", "xí"], senseId: "cedict-学习-xue2-xi2", confidence: "high" as const, entry, candidateIds: ["cedict-学习-xue2-xi2"] };
     render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} dictionaryLines={[[{ value: "我", surface: "我", start: 0, end: 1, dictionaryEntryId: null, pinyinDisplay: "wǒ", pinyinByCharacter: ["wǒ"], senseId: null, confidence: "low", entry: null, candidateIds: [] }, dictionaryToken, { value: "中文", surface: "中文", start: 3, end: 5, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "low", entry: null, candidateIds: [] }, { value: "。", surface: "。", start: 5, end: 6, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "high", entry: null, candidateIds: [] }]]} onDictionarySelect={onDictionarySelect} />);
     fireEvent.click(screen.getAllByRole("button", { name: "Consultar 学习 no dicionário Caderno de Mandarim — Base Curada" })[0]!);
-    expect(onDictionarySelect).toHaveBeenCalledWith(dictionaryToken, 0);
+    expect(onDictionarySelect).toHaveBeenCalledWith(dictionaryToken, 0, expect.any(HTMLElement));
   });
 
   it("reutiliza o pinyin do token contextual no modo Captura sem abrir o dicionário", () => {

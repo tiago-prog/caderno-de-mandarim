@@ -22,6 +22,15 @@ describe("contratos de contexto e acessibilidade do leitor", () => {
     expect(viewportLayersSource).toContain("onSelectionOpenChange(false)");
   });
 
+  it("usa popover ancorado para consulta lexical no desktop e mantém o diálogo apenas no mobile", () => {
+    expect(readerSource).toContain('import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover"');
+    expect(readerSource).toContain("const [dictionaryPopoverOpen, setDictionaryPopoverOpen]");
+    expect(readerSource).toContain("anchor?.getBoundingClientRect()");
+    expect(readerSource).toContain("{mobile && <Dialog open={dictionaryDialogOpen}");
+    expect(readerSource).toContain("{!mobile && <Popover open={dictionaryPopoverOpen}");
+    expect(readerSource).toContain('className="reader-next-dictionary-popover"');
+  });
+
   it("mantém uma única saída visual na faixa de captura", () => {
     expect(readerSource).toContain('className="reader-next-capture-hint" role="status"');
     expect(readerSource).not.toContain('aria-label="Cancelar captura"');
