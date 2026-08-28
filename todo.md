@@ -440,3 +440,5 @@
 - [x] Documentar a Base Curada ativa, o mapeamento legado e o rollback seguro antes da publicação.
 - [x] Substituir a consulta lexical em desktop por popover ancorado à palavra, mantendo o bottom sheet no mobile.
 - [x] Cobrir por regressões a abertura, o fechamento, a acessibilidade e as ações da consulta lexical responsiva.
+- [x] Substituir o bottom sheet de ações da seleção no modo Capturar em desktop por tooltip contextual ancorado, preservando o bottom sheet no mobile.
+- [x] Cobrir o tooltip de ações de seleção em desktop e a preservação de gestos e fluxo mobile em regressões automatizadas.

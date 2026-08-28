@@ -31,6 +31,13 @@ describe("contratos de contexto e acessibilidade do leitor", () => {
     expect(readerSource).toContain('className="reader-next-dictionary-popover"');
   });
 
+  it("substitui o sheet de ações da captura por popover ancorado somente no desktop", () => {
+    expect(readerSource).toContain('selectionOpen={mobile && machine.surface.kind === "selection"}');
+    expect(readerSource).toContain('className="reader-next-selection-popover"');
+    expect(readerSource).toContain('const [selectionAnchor, setSelectionAnchor]');
+    expect(readerSource).toContain('machine.capture && anchor) setSelectionAnchor(anchor.getBoundingClientRect())');
+  });
+
   it("mantém uma única saída visual na faixa de captura", () => {
     expect(readerSource).toContain('className="reader-next-capture-hint" role="status"');
     expect(readerSource).not.toContain('aria-label="Cancelar captura"');

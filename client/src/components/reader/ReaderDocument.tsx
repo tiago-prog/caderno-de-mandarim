@@ -25,7 +25,7 @@ type ReaderDocumentProps = {
   hanziSize: number;
   pinyinSize: number;
   onLineActive: (line: number) => void;
-  onCharacterSelect: (line: number, index: number, character: string) => void;
+  onCharacterSelect: (line: number, index: number, character: string, anchor: HTMLElement) => void;
   onSpeak: (value: string) => void;
   onCompletionToggle: () => void;
   completionPending: boolean;
@@ -59,7 +59,7 @@ export function ReaderDocument({ text, lines, lineTokens, translations, fullTran
                 const resolved = dictionaryLines?.[lineIndex]?.find(token => index >= token.start && index < token.end);
                 const displayedPinyin = resolved?.pinyinByCharacter[index - resolved.start] || characterPinyin;
                 const pinyinVisible = isPinyinVisible(pinyinMode, character, adaptivePinyinSupport, hoveredCharacter === character ? new Set([character]) : new Set());
-                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={() => onCharacterSelect(lineIndex, index, character)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character); } }}>{character}<rt>{pinyinVisible ? displayedPinyin : ""}</rt></ruby>;
+                return <ruby key={`${character}-${index}`} className={`reader-next-ruby ${(charBoxes.get(character) || 0) > 0 ? "known" : ""} ${selected ? "selected" : ""} ${anchored ? "anchored" : ""}`} role={interactive ? "button" : undefined} tabIndex={interactive ? 0 : undefined} aria-label={interactive ? `${capture ? "Selecionar" : "Consultar"} ${character}` : undefined} onMouseEnter={() => !capture && setHoveredCharacter(character)} onMouseLeave={() => setHoveredCharacter(null)} onFocus={() => !capture && setHoveredCharacter(character)} onBlur={() => setHoveredCharacter(null)} onClick={event => onCharacterSelect(lineIndex, index, character, event.currentTarget)} onKeyDown={event => { if (interactive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onCharacterSelect(lineIndex, index, character, event.currentTarget); } }}>{character}<rt>{pinyinVisible ? displayedPinyin : ""}</rt></ruby>;
               }) : (() => {
                 let characterOffset = 0;
                 return (dictionaryLines[lineIndex] || []).map((token, index) => {

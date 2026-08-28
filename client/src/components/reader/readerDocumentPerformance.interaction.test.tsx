@@ -54,8 +54,8 @@ describe("instrumentação do documento do leitor", () => {
     const character = screen.getByRole("button", { name: "Selecionar 你" });
     fireEvent.keyDown(character, { key: "Enter" });
     fireEvent.keyDown(character, { key: " " });
-    expect(onCharacterSelect).toHaveBeenNthCalledWith(1, 0, 0, "你");
-    expect(onCharacterSelect).toHaveBeenNthCalledWith(2, 0, 0, "你");
+    expect(onCharacterSelect).toHaveBeenNthCalledWith(1, 0, 0, "你", expect.any(HTMLElement));
+    expect(onCharacterSelect).toHaveBeenNthCalledWith(2, 0, 0, "你", expect.any(HTMLElement));
   });
 
   it("oculta somente a tradução inline sem afetar os caracteres interativos", () => {
@@ -65,7 +65,7 @@ describe("instrumentação do documento do leitor", () => {
     expect(screen.queryByText("Olá.")).toBeNull();
     const character = screen.getByRole("button", { name: "Selecionar 你" });
     fireEvent.keyDown(character, { key: "Enter" });
-    expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "你");
+    expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "你", expect.any(HTMLElement));
   });
 
   it("mostra a tradução integral uma única vez quando não há segmentos alinhados", () => {
@@ -102,7 +102,7 @@ describe("instrumentação do documento do leitor", () => {
     expect(screen.getByText("zhè")).toBeTruthy();
     expect(screen.getByText("ge")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Selecionar 这" }));
-    expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "这");
+    expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "这", expect.any(HTMLElement));
   });
 
   it("mantém um ruby por hanzi ao exibir uma palavra curada de vários caracteres", () => {

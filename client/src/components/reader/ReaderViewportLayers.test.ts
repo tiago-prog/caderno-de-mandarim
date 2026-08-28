@@ -15,9 +15,9 @@ describe("ReaderViewportLayers", () => {
 
   it("mantém a superfície de seleção fora da árvore rolável do documento", () => {
     expect(readerSource).toContain("<ReaderViewportLayers");
-    expect(readerSource).toContain('selectionOpen={machine.surface.kind === "selection"}');
+    expect(readerSource).toContain('selectionOpen={mobile && machine.surface.kind === "selection"}');
+    expect(readerSource).toContain('className="reader-next-selection-popover"');
     expect(readerSource).not.toContain("selection-popup");
-    expect(readerSource).not.toContain("selection-sheet");
   });
 
   it("preserva o gesto de arrastar no frame portalizado", () => {
