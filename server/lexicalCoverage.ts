@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, desc, eq, like, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, like, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import {
@@ -11,7 +11,7 @@ import {
 } from "../drizzle/schema";
 import { getDb } from "./db";
 import { invalidateHsk2ResolutionCaches } from "./hskDictionary";
-import { loadLexicalDataPackage, type StaticLexicalCandidate } from "./lexicalData";
+import { candidateIdLineage, loadLexicalDataPackage, type StaticLexicalCandidate } from "./lexicalData";
 import { adminProcedure, router } from "./_core/trpc";
 
 export const coverageCategories = ["suffix", "particle", "proper-noun", "compound", "measure-word", "other"] as const;
@@ -207,7 +207,7 @@ export const lexicalCoverageRouter = router({
     const staticEditorial = lexical.editorialByCandidateId;
     const editorialByCandidate = new Map(editorialRows.map(row => [row.candidateId, row]));
     const candidateRows = lexical.candidates.filter(candidate => matchesCandidate(candidate, input.query.toLocaleLowerCase())).slice(0, input.limit).map(candidate => {
-      const editorial = editorialByCandidate.get(candidate.id) ?? staticEditorial.get(candidate.id);
+      const editorial = candidateIdLineage(lexical, candidate.id).map(candidateId => editorialByCandidate.get(candidateId)).find(Boolean) ?? staticEditorial.get(candidate.id);
       return {
         kind: "candidate" as const,
         ...toEditorialCandidate(candidate),
@@ -227,11 +227,12 @@ export const lexicalCoverageRouter = router({
     const staticCandidate = lexical.candidates.find(candidate => candidate.id === input.candidateId);
     const candidate = staticCandidate ? toEditorialCandidate(staticCandidate) : null;
     if (!candidate) throw new Error("Candidata lexical indisponível.");
-    const [[editorial], revisions] = await Promise.all([
-      db.select().from(lexicalEditorialOverrides).where(and(eq(lexicalEditorialOverrides.candidateId, input.candidateId), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1),
-      db.select().from(lexicalEditorialRevisionLogs).where(and(eq(lexicalEditorialRevisionLogs.candidateId, input.candidateId), eq(lexicalEditorialRevisionLogs.language, "pt-BR"))).orderBy(desc(lexicalEditorialRevisionLogs.createdAt)).limit(20),
+    const lineage = candidateIdLineage(lexical, input.candidateId);
+    const [editorialRows, revisions] = await Promise.all([
+      db.select().from(lexicalEditorialOverrides).where(and(inArray(lexicalEditorialOverrides.candidateId, lineage), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1),
+      db.select().from(lexicalEditorialRevisionLogs).where(and(inArray(lexicalEditorialRevisionLogs.candidateId, lineage), eq(lexicalEditorialRevisionLogs.language, "pt-BR"))).orderBy(desc(lexicalEditorialRevisionLogs.createdAt)).limit(20),
     ]);
-    return { candidate, editorial: editorial ?? lexical.editorialByCandidateId.get(input.candidateId) ?? null, revisions };
+    return { candidate, editorial: editorialRows[0] ?? lexical.editorialByCandidateId.get(input.candidateId) ?? null, revisions };
   }),
   saveEditorial: adminProcedure.input(z.object({ candidateId: z.string().trim().min(1).max(128), meaningsPtBr: meaningsSchema, status: translationStatusSchema.default("draft"), confidence: confidenceSchema.default("medium"), sourceName: z.string().trim().min(2).max(64), notes: z.string().trim().max(4000).default("") })).mutation(async ({ ctx, input }) => {
     const db = await getDb();
@@ -240,7 +241,8 @@ export const lexicalCoverageRouter = router({
     const candidate = lexical.candidates.find(item => item.id === input.candidateId);
     if (!candidate) throw new Error("Candidata lexical indisponível.");
     const staticEditorial = lexical.editorialByCandidateId.get(input.candidateId);
-    const [existing] = await db.select().from(lexicalEditorialOverrides).where(and(eq(lexicalEditorialOverrides.candidateId, input.candidateId), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1);
+    const lineage = candidateIdLineage(lexical, input.candidateId);
+    const [existing] = await db.select().from(lexicalEditorialOverrides).where(and(inArray(lexicalEditorialOverrides.candidateId, lineage), eq(lexicalEditorialOverrides.language, "pt-BR"))).limit(1);
     const previous = existing ?? staticEditorial;
     const meanings = JSON.stringify(input.meaningsPtBr);
     const next = { meanings, status: input.status, confidence: input.confidence, sourceName: input.sourceName, notes: input.notes };
@@ -250,7 +252,7 @@ export const lexicalCoverageRouter = router({
       } else {
         await tx.insert(lexicalEditorialOverrides).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", sourceDefinitionHash: staticEditorial?.sourceDefinitionHash ?? editorialHash(JSON.stringify(candidate.meaningsEn)), model: null, ...next });
       }
-      await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: input.candidateId, language: "pt-BR", action: previous ? "updated" : "created", previousMeanings: previous ? JSON.stringify(previous.meanings) : "", nextMeanings: meanings, previousStatus: previous?.status ?? "", nextStatus: input.status, previousConfidence: previous?.confidence ?? "", nextConfidence: input.confidence, previousSourceName: previous?.sourceName ?? "", nextSourceName: input.sourceName, previousNotes: previous?.notes ?? "", nextNotes: input.notes, changedByUserId: ctx.user.id });
+      await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: existing?.candidateId ?? input.candidateId, language: "pt-BR", action: previous ? "updated" : "created", previousMeanings: previous ? JSON.stringify(previous.meanings) : "", nextMeanings: meanings, previousStatus: previous?.status ?? "", nextStatus: input.status, previousConfidence: previous?.confidence ?? "", nextConfidence: input.confidence, previousSourceName: previous?.sourceName ?? "", nextSourceName: input.sourceName, previousNotes: previous?.notes ?? "", nextNotes: input.notes, changedByUserId: ctx.user.id });
     });
     await invalidateHsk2ResolutionCaches();
     return { status: existing ? "updated" as const : "created" as const };

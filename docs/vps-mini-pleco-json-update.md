@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Esta atualização move a base lexical distribuída do Mini Pleco para arquivos privados do servidor. O aplicativo passa a carregar, validar e indexar `server/dictionary-data/hsk-2.0-source.json`, `lexical-candidates.json` e `editorial-pt-br.json` sob demanda. O MariaDB continua responsável pelos dados mutáveis de usuários, palavras, textos, SRS, perfis, fila lexical, complementos, cache, logs e sobreposições editoriais locais.
+Esta atualização move a base lexical distribuída do Mini Pleco para arquivos privados do servidor. O aplicativo passa a carregar, validar e indexar sob demanda a **Base Curada do Caderno de Mandarim**, em `server/dictionary-data/curated-v1/`. O MariaDB continua responsável pelos dados mutáveis de usuários, palavras, textos, SRS, perfis, fila lexical, complementos, cache, logs e sobreposições editoriais locais.
 
-> A base HSK é estritamente **HSK 2.0**. Os JSONs não são arquivos públicos do navegador e não devem ser movidos para `client/public`.
+> A Base Curada cobre os níveis pedagógicos 1 a 5, partículas, classificadores, compostos e exemplos. Ela substitui o pacote HSK 2.0 como fonte ativa; os JSONs não são arquivos públicos do navegador e não devem ser movidos para `client/public`.
 
 ## Atualização segura
 
@@ -13,7 +13,6 @@ Na raiz do projeto na VPS, após a versão ser enviada ao repositório, execute 
 ```bash
 git pull github main
 npm ci
-mysql -u caderno_app -p -h localhost caderno_mandarim < drizzle/0020_lexical_editorial_overrides.sql
 npm run build
 ```
 
@@ -26,19 +25,20 @@ NODE_ENV=production node --env-file=.env dist/index.js
 Para conferir a presença e a integridade do pacote, sem expor dados de autenticação:
 
 ```bash
-ls -lh server/dictionary-data/
-sha256sum server/dictionary-data/hsk-2.0-source.json \
-  server/dictionary-data/lexical-candidates.json \
-  server/dictionary-data/editorial-pt-br.json
+ls -lh server/dictionary-data/curated-v1/
+sha256sum server/dictionary-data/curated-v1/curated-source.json \
+  server/dictionary-data/curated-v1/curated-candidates.json \
+  server/dictionary-data/curated-v1/curated-editorial-pt-br.json \
+  server/dictionary-data/curated-v1/legacy-candidate-aliases.json
 mysql -u caderno_app -p -h localhost caderno_mandarim \
   -e 'SHOW TABLES LIKE "lexicalEditorialOverrides";'
 ```
 
 ## Comportamento depois da atualização
 
-O leitor e a central editorial deixam de consultar `hskDictionaryEntries`, `hskLexicalCandidates` e `lexicalEditorialTranslations`. Elas podem continuar existindo temporariamente no banco: são tabelas legadas e **não impedem** o novo funcionamento. As revisões feitas pela central criam registros somente em `lexicalEditorialOverrides`, preservando o valor anterior no histórico `lexicalEditorialRevisionLogs`.
+O leitor e a central editorial usam a Base Curada privada do servidor e deixam de consultar `hskDictionaryEntries`, `hskLexicalCandidates` e `lexicalEditorialTranslations`. Essas tabelas podem continuar existindo temporariamente no banco: são legadas e **não impedem** o novo funcionamento. As revisões feitas pela central criam registros somente em `lexicalEditorialOverrides`, preservando o valor anterior no histórico `lexicalEditorialRevisionLogs` e usando o mapa de IDs legados quando necessário.
 
-Não use `npm run db:push` nesta atualização. O comando pode tentar reconciliar o histórico antigo de migrações e não é necessário para o pacote JSON. A única alteração de banco desta versão é a criação aditiva da tabela `lexicalEditorialOverrides` pelo arquivo `0020`.
+Não use `npm run db:push` nesta atualização. O comando pode tentar reconciliar o histórico antigo de migrações e não é necessário para o pacote JSON. Esta versão não exige nova alteração de schema; confirme apenas que a tabela `lexicalEditorialOverrides`, introduzida anteriormente pelo arquivo `0020`, já existe.
 
 ## Limpeza posterior, nunca durante a atualização
 

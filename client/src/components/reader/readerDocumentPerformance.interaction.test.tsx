@@ -83,13 +83,13 @@ describe("instrumentação do documento do leitor", () => {
     expect(screen.queryByText("py:学")).toBeNull();
   });
 
-  it("abre a consulta ao tocar em uma unidade HSK segmentada fora do modo de captura", () => {
+  it("abre a consulta ao tocar em uma unidade da Base Curada segmentada fora do modo de captura", () => {
     const lines = ["我学习中文。"];
     const onDictionarySelect = vi.fn();
-    const entry = { id: "hsk20-1-学习", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: ["to study"], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] }, dictionaryKind: "hsk2" as const, translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null };
+    const entry = { id: "curated-hsk1-137", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: [], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "Caderno de Mandarim — Base Curada", version: "curated-v1.1.0", firstLevel: 1, cumulativeLevels: [1] }, dictionaryKind: "curated" as const, translation: { status: "draft", reviewedByHuman: false, confidence: "medium", needsReview: true, notes: null }, source: null };
     const dictionaryToken = { value: "学习", surface: "学习", start: 1, end: 3, dictionaryEntryId: entry.id, pinyinDisplay: "xué xí", pinyinByCharacter: ["xué", "xí"], senseId: "cedict-学习-xue2-xi2", confidence: "high" as const, entry, candidateIds: ["cedict-学习-xue2-xi2"] };
     render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} dictionaryLines={[[{ value: "我", surface: "我", start: 0, end: 1, dictionaryEntryId: null, pinyinDisplay: "wǒ", pinyinByCharacter: ["wǒ"], senseId: null, confidence: "low", entry: null, candidateIds: [] }, dictionaryToken, { value: "中文", surface: "中文", start: 3, end: 5, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "low", entry: null, candidateIds: [] }, { value: "。", surface: "。", start: 5, end: 6, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "high", entry: null, candidateIds: [] }]]} onDictionarySelect={onDictionarySelect} />);
-    fireEvent.click(screen.getAllByRole("button", { name: "Consultar 学习 no dicionário HSK 2.0" })[0]!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Consultar 学习 no dicionário Caderno de Mandarim — Base Curada" })[0]!);
     expect(onDictionarySelect).toHaveBeenCalledWith(dictionaryToken, 0);
   });
 
@@ -105,12 +105,12 @@ describe("instrumentação do documento do leitor", () => {
     expect(onCharacterSelect).toHaveBeenCalledWith(0, 0, "这");
   });
 
-  it("mantém um ruby por hanzi ao exibir uma palavra HSK de vários caracteres", () => {
+  it("mantém um ruby por hanzi ao exibir uma palavra curada de vários caracteres", () => {
     const lines = ["我学习。"];
-    const entry = { id: "hsk20-1-学习", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: ["to study"], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "HSK" as const, version: "2.0" as const, firstLevel: 1, cumulativeLevels: [1] }, dictionaryKind: "hsk2" as const, translation: { status: "machine_translated", reviewedByHuman: false, confidence: "high", needsReview: false, notes: null }, source: null };
+    const entry = { id: "curated-hsk1-137", simplified: "学习", traditional: "學習", pinyin: "xué xí", pinyinNumbered: "xue2 xi2", meaningsEn: [], meaningsPtBr: ["estudar"], partOfSpeechPtBr: ["verbo"], hsk: { system: "Caderno de Mandarim — Base Curada", version: "curated-v1.1.0", firstLevel: 1, cumulativeLevels: [1] }, dictionaryKind: "curated" as const, translation: { status: "draft", reviewedByHuman: false, confidence: "medium", needsReview: true, notes: null }, source: null };
     const dictionaryToken = { value: "学习", surface: "学习", start: 1, end: 3, dictionaryEntryId: entry.id, pinyinDisplay: "xué xí", pinyinByCharacter: ["xué", "xí"], senseId: "cedict-学习-xue2-xi2", confidence: "high" as const, entry, candidateIds: ["cedict-学习-xue2-xi2"] };
     render(<ReaderDocument {...defaults} lines={lines} lineTokens={tokenizeReaderLines(lines)} dictionaryLines={[[{ value: "我", surface: "我", start: 0, end: 1, dictionaryEntryId: null, pinyinDisplay: "wǒ", pinyinByCharacter: ["wǒ"], senseId: null, confidence: "low", entry: null, candidateIds: [] }, dictionaryToken, { value: "。", surface: "。", start: 3, end: 4, dictionaryEntryId: null, pinyinDisplay: "", pinyinByCharacter: [], senseId: null, confidence: "high", entry: null, candidateIds: [] }]]} onDictionarySelect={vi.fn()} />);
-    const dictionaryRubies = screen.getAllByRole("button", { name: "Consultar 学习 no dicionário HSK 2.0" });
+    const dictionaryRubies = screen.getAllByRole("button", { name: "Consultar 学习 no dicionário Caderno de Mandarim — Base Curada" });
     expect(dictionaryRubies).toHaveLength(2);
     expect(dictionaryRubies.map(ruby => ruby.firstChild?.textContent)).toEqual(["学", "习"]);
     expect(dictionaryRubies[0]?.textContent).toContain("xué");

@@ -1,0 +1,50 @@
+{
+  "format": "caderno-mandarim.curated-lexicon-manifest.v1",
+  "packageVersion": "curated-v1.1.0",
+  "dictionarySystem": "Caderno de Mandarim — Base Curada",
+  "curriculumLevels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "sourceProvenance": {
+    "kind": "user-curated",
+    "name": "Base Curada do Caderno de Mandarim",
+    "license": "Internal educational use – Caderno de Mandarim",
+    "sourceCitationStatus": "package-manifest"
+  },
+  "expected": {
+    "entries": 1011,
+    "candidates": 1011,
+    "editorialTranslations": 1011,
+    "aliases": 938
+  },
+  "files": [
+    {
+      "filename": "curated-source.json",
+      "records": 1011,
+      "bytes": 1464498,
+      "sha256": "1801c2d1bae9fc47759d0950747dcf60db57d15ecdf1a4102959248df1792366"
+    },
+    {
+      "filename": "curated-candidates.json",
+      "records": 1011,
+      "bytes": 604614,
+      "sha256": "569973fb46456f12b368707f25084b6ea9567095fab460ad741f654003782d04"
+    },
+    {
+      "filename": "curated-editorial-pt-br.json",
+      "records": 1011,
+      "bytes": 601733,
+      "sha256": "fee0084159ea0f1e4bc6e51cc598599249c78b47819d6f2e9a52fc79e1b8a859"
+    },
+    {
+      "filename": "legacy-candidate-aliases.json",
+      "records": 938,
+      "bytes": 81492,
+      "sha256": "94a8adccbe608f7382fd181b6700cfc00e19926fd7f0414f518ba8aa8ea6d4bd"
+    }
+  ]
+}

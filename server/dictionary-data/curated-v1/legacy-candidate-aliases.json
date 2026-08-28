@@ -1,0 +1,2959 @@
+{
+  "format": "caderno-mandarim.curated-legacy-aliases.v1",
+  "fromPackage": "contextual-hsk20-v1",
+  "toPackage": "curated-v1.1.0",
+  "aliases": {
+    "curated-candidate-hsk2-143": [
+      "cc20-00b6827104a3cde0e334c7db",
+      "cc20-0fd37fb72194465f3c80fda1",
+      "cc20-e09c2f22061498f1fdef728d"
+    ],
+    "curated-candidate-hsk2-033": [
+      "cc20-00fb91c1f5ca43a9a01fcd5a"
+    ],
+    "curated-candidate-hsk2-150": [
+      "cc20-01178356a20601ae52a284b2"
+    ],
+    "curated-candidate-hsk4-011": [
+      "cc20-011a48428b4ff5ee68aa5cdc"
+    ],
+    "curated-candidate-hsk2-077": [
+      "cc20-0150982713e8d838874c1052"
+    ],
+    "curated-candidate-hsk4-228": [
+      "cc20-015ab8bc83c4b08dc07f8c7a"
+    ],
+    "curated-candidate-hsk5-046": [
+      "cc20-01a917487eeced4a00b8de12"
+    ],
+    "curated-candidate-hsk4-096": [
+      "cc20-023f0c43a8943ee45ecc313a"
+    ],
+    "curated-candidate-hsk4-030": [
+      "cc20-02acfd202ed5f5ab2809d46c"
+    ],
+    "curated-candidate-hsk3-114": [
+      "cc20-02c0c3c613b3181d546cb5f7"
+    ],
+    "curated-candidate-hsk5-047": [
+      "cc20-02e32146d3d0fd7788ecd3bd"
+    ],
+    "curated-candidate-hsk5-026": [
+      "cc20-0321e944548e777e5c418c97"
+    ],
+    "curated-candidate-hsk5-212": [
+      "cc20-033552c9c9f3e73dcd934582"
+    ],
+    "curated-candidate-hsk5-218": [
+      "cc20-0350bc723dd1033ba3cdd7f9"
+    ],
+    "curated-candidate-hsk1-095": [
+      "cc20-036b2661dd229c039bad95ac"
+    ],
+    "curated-candidate-hsk2-118": [
+      "cc20-040351dbd821f8ec2a63f008"
+    ],
+    "curated-candidate-hsk5-228": [
+      "cc20-04172f8c5f065d833239fc9d"
+    ],
+    "curated-candidate-hsk5-013": [
+      "cc20-04b02b4ea06e8efa5af27562"
+    ],
+    "curated-candidate-hsk1-039": [
+      "cc20-04ba0e608244f13313e408fc"
+    ],
+    "curated-candidate-hsk5-144": [
+      "cc20-04d8c7fc44acc8d363d9702c"
+    ],
+    "curated-candidate-hsk4-238": [
+      "cc20-04e38aa6a13e0433e738f888"
+    ],
+    "curated-candidate-hsk2-006": [
+      "cc20-052819557f40762017cd3821",
+      "cc20-fd5171ff1cb975c354c44546"
+    ],
+    "curated-candidate-hsk2-128": [
+      "cc20-0544bdc00112e3553b292dc1"
+    ],
+    "curated-candidate-hsk3-006": [
+      "cc20-0561dd0b85898e724bd898c0"
+    ],
+    "curated-candidate-hsk3-146": [
+      "cc20-0588e86b4c1f4666dea69cf0"
+    ],
+    "curated-candidate-hsk1-066": [
+      "cc20-05ed5459bc59f5db454e7f7d",
+      "cc20-887763ae11ce9e61b27a756e",
+      "cc20-9e8293598ccd6c34a6c61427"
+    ],
+    "curated-candidate-hsk5-088": [
+      "cc20-0616f5de58ea995541ab4c9c"
+    ],
+    "curated-candidate-hsk5-032": [
+      "cc20-070ff4b2a0376d9fa21213cc"
+    ],
+    "curated-candidate-hsk4-074": [
+      "cc20-07473c50291c432e5676e3c0"
+    ],
+    "curated-candidate-hsk2-027": [
+      "cc20-0756f7458a27a9e3c06a773f"
+    ],
+    "curated-candidate-hsk1-035": [
+      "cc20-0805955c616649a9e6b9867c"
+    ],
+    "curated-candidate-clf-028": [
+      "cc20-086ea22fc1cf14f48727fcb1",
+      "cc20-2765cd028fd64f5b9c86ab6f",
+      "cc20-2c7e176519962253b4cab6ec",
+      "cc20-3ba13dbda05b6cd50c3c1921",
+      "cc20-4feb1addea7046189e5a16ff",
+      "cc20-ec627bf14fa3c736b5959237"
+    ],
+    "curated-candidate-hsk4-057": [
+      "cc20-08853bea52e5798c4be7ef2f"
+    ],
+    "curated-candidate-hsk3-166": [
+      "cc20-088cb2893351d92b563732e0"
+    ],
+    "curated-candidate-hsk5-073": [
+      "cc20-08a30012f4630f5db9d62e24"
+    ],
+    "curated-candidate-hsk4-123": [
+      "cc20-08a4be34a11d27a8179a98fe"
+    ],
+    "curated-candidate-hsk5-117": [
+      "cc20-093b590b19645c85ff655bde"
+    ],
+    "curated-candidate-hsk4-199": [
+      "cc20-0953207426d4b2d528cc3cba"
+    ],
+    "curated-candidate-hsk4-240": [
+      "cc20-095b4d173bdc0b2936f4a538"
+    ],
+    "curated-candidate-hsk1-110": [
+      "cc20-097f5a0aa10d7e33b092e36e"
+    ],
+    "curated-candidate-hsk4-209": [
+      "cc20-09de787ffc3f9b3d197626de"
+    ],
+    "curated-candidate-hsk4-188": [
+      "cc20-09f41a3df56e6fdd2c4fa20e"
+    ],
+    "curated-candidate-hsk4-136": [
+      "cc20-0a11032b8132bf92b4ae4be8"
+    ],
+    "curated-candidate-hsk1-022": [
+      "cc20-0a7f3584c265a7a0ae3c6a4c",
+      "cc20-49d4a223ff16e57b30224f6a"
+    ],
+    "curated-candidate-hsk1-056": [
+      "cc20-0aa4d842969547e04ae42350"
+    ],
+    "curated-candidate-hsk5-098": [
+      "cc20-0ab3ee970a8ac838bd5285cb"
+    ],
+    "curated-candidate-hsk4-178": [
+      "cc20-0aeba0057841c13ee5e54e39"
+    ],
+    "curated-candidate-hsk5-109": [
+      "cc20-0b14a91715500338a5ed26d8"
+    ],
+    "curated-candidate-hsk1-145": [
+      "cc20-0b5d57034476a2e278cc50ab",
+      "cc20-6496d9fcf3695343c7b0499a"
+    ],
+    "curated-candidate-hsk4-126": [
+      "cc20-0ba16f1a59dbb711ab864c6c"
+    ],
+    "curated-candidate-hsk5-232": [
+      "cc20-0bb7a0e3d02705b4c73d4bd6"
+    ],
+    "curated-candidate-hsk2-107": [
+      "cc20-0bc00df4cb3b5db0ceaf68b1"
+    ],
+    "curated-candidate-hsk4-231": [
+      "cc20-0bc0c381a31824004bb51f1b"
+    ],
+    "curated-candidate-hsk1-135": [
+      "cc20-0beb261e76b00ed148fa0006",
+      "cc20-37d816ffdbefd14fa6014263"
+    ],
+    "curated-candidate-hsk5-107": [
+      "cc20-0c51b5e9e02ecde7c78e993c"
+    ],
+    "curated-candidate-hsk3-186": [
+      "cc20-0c7374b893f912c352200f40"
+    ],
+    "curated-candidate-hsk4-016": [
+      "cc20-0cf097233b42c7660b7dc848"
+    ],
+    "curated-candidate-hsk1-122": [
+      "cc20-0d910f8dcaf2f055badfb62b"
+    ],
+    "curated-candidate-hsk3-077": [
+      "cc20-0dadd2ad705ca5dc57d13ffc",
+      "cc20-fdcfd7bbcee6c33e7a9b1e9f"
+    ],
+    "curated-candidate-hsk2-026": [
+      "cc20-0dcf17c23f175e0a8f30cc5d"
+    ],
+    "curated-candidate-hsk5-168": [
+      "cc20-0df8a07ce7bcca8de14ab818"
+    ],
+    "curated-candidate-hsk1-121": [
+      "cc20-0e3a8eee454dc790dd47c542"
+    ],
+    "curated-candidate-hsk4-143": [
+      "cc20-0e40cf2ebedb9819395c18ba"
+    ],
+    "curated-candidate-hsk2-013": [
+      "cc20-0e59a645a9c571a81e5d52f9"
+    ],
+    "curated-candidate-hsk5-127": [
+      "cc20-0e9cb283ad20ac6f99ee0a6f"
+    ],
+    "curated-candidate-hsk1-116": [
+      "cc20-0ef2418890c6e0f904c81e2e",
+      "cc20-71ec42eb7c8f80c9e9eaf649"
+    ],
+    "curated-candidate-hsk5-076": [
+      "cc20-0f0a53986b1c14b253936c62"
+    ],
+    "curated-candidate-hsk3-031": [
+      "cc20-0f0a69dd48c4d0d2e7b67568"
+    ],
+    "curated-candidate-hsk5-242": [
+      "cc20-0fb3fb6ba7b53478dd98c1d2"
+    ],
+    "curated-candidate-hsk3-115": [
+      "cc20-10258b15d3aa8989db18cba2"
+    ],
+    "curated-candidate-hsk2-136": [
+      "cc20-1072a63603c7f710e4959776"
+    ],
+    "curated-candidate-hsk2-011": [
+      "cc20-10811078923070dec806a96d",
+      "cc20-86d4d8354b2a6a2a9403e53f"
+    ],
+    "curated-candidate-hsk2-153": [
+      "cc20-1118368fe3b73fe27fc1f80f"
+    ],
+    "curated-candidate-hsk1-134": [
+      "cc20-1129b9c5f2a7d86b666e1398"
+    ],
+    "curated-candidate-hsk4-040": [
+      "cc20-116c61da6191123586520629"
+    ],
+    "curated-candidate-hsk1-018": [
+      "cc20-11a0be748e0650125bc6bb12",
+      "cc20-6644cb6a25cd4a04bc311fed"
+    ],
+    "curated-candidate-hsk3-128": [
+      "cc20-11c04175c5174135f7ceb03d"
+    ],
+    "curated-candidate-hsk4-241": [
+      "cc20-11cef8e3c2e63f5bba0fc914",
+      "cc20-d52f8e334802f6027cd54258"
+    ],
+    "curated-candidate-hsk5-082": [
+      "cc20-11e5b7852e522a83cdc8e473"
+    ],
+    "curated-candidate-hsk2-110": [
+      "cc20-12069ec1d5c5a63cf2ae4e8b"
+    ],
+    "curated-candidate-hsk1-140": [
+      "cc20-1350b8011079534ebcda0043"
+    ],
+    "curated-candidate-hsk2-083": [
+      "cc20-1355c8354c1a4e9f62dca725"
+    ],
+    "curated-candidate-hsk3-040": [
+      "cc20-135f2649843985dacb209364",
+      "cc20-29e52d1f372df9a8bb9836b6",
+      "cc20-c8cbbace28d3927e7c352f18"
+    ],
+    "curated-candidate-hsk4-051": [
+      "cc20-13914031059f38089b08ed7f"
+    ],
+    "curated-candidate-hsk1-033": [
+      "cc20-13b0b36084014f742613661d"
+    ],
+    "curated-candidate-hsk2-002": [
+      "cc20-13b448fa7c192aedc471a1cb",
+      "cc20-64746cb5d54efc662f1d57a0"
+    ],
+    "curated-candidate-hsk3-100": [
+      "cc20-13b48bbdbc57c3c02ee94837",
+      "cc20-f6c9d1ac6f2a0c24c9a5eee9"
+    ],
+    "curated-candidate-hsk4-139": [
+      "cc20-13bd9171183d6baabef53401"
+    ],
+    "curated-candidate-hsk2-040": [
+      "cc20-13e2df3a938701d424396791",
+      "cc20-3460a73a04bf04689321e63d"
+    ],
+    "curated-candidate-hsk4-208": [
+      "cc20-13fd64779a387497b2537390"
+    ],
+    "curated-candidate-hsk2-120": [
+      "cc20-141dc7381920caa0c2223337",
+      "cc20-7bc3fc1eb64c7d270893815e"
+    ],
+    "curated-candidate-hsk5-151": [
+      "cc20-144256d7134c576c81bd093d"
+    ],
+    "curated-candidate-hsk3-080": [
+      "cc20-144ca76ead769a6126f98b74"
+    ],
+    "curated-candidate-hsk5-200": [
+      "cc20-1473175fe995d7ede61663a0"
+    ],
+    "curated-candidate-hsk3-192": [
+      "cc20-148b06025a4c4f73b0765512"
+    ],
+    "curated-candidate-hsk4-232": [
+      "cc20-14c0b556899336fe1c530233"
+    ],
+    "curated-candidate-hsk3-096": [
+      "cc20-14c4a71886c7aaaa1532276b",
+      "cc20-1e33f32e7506d5d51719292e",
+      "cc20-5fb77679f22cb69a8110e6e5",
+      "cc20-af9754fe76b98c005c96e816"
+    ],
+    "curated-candidate-hsk2-104": [
+      "cc20-14eb029d2a3fb67c5f7af019"
+    ],
+    "curated-candidate-hsk1-064": [
+      "cc20-152da76095fea7408c6877f4"
+    ],
+    "curated-candidate-hsk4-196": [
+      "cc20-155c12c749c783b6a26c143e"
+    ],
+    "curated-candidate-hsk3-062": [
+      "cc20-1565373b2420674a6b031b57"
+    ],
+    "curated-candidate-hsk3-125": [
+      "cc20-157305685652f1e5e10eb74a"
+    ],
+    "curated-candidate-hsk3-090": [
+      "cc20-15b2f950788782012f4c6650"
+    ],
+    "curated-candidate-hsk3-089": [
+      "cc20-15f61050e5bef9eafbe51627"
+    ],
+    "curated-candidate-hsk3-143": [
+      "cc20-166d034d1fcc050cdc9d6ef8",
+      "cc20-a1174801877fb8bf2cc5547d"
+    ],
+    "curated-candidate-hsk2-127": [
+      "cc20-1676db68be59d90ea872c979",
+      "cc20-65d80d46681d140fd2d0fb7f",
+      "cc20-d4c04bbeb3de3ba3c9f40683"
+    ],
+    "curated-candidate-hsk1-019": [
+      "cc20-169a1b37896ee39c04387612"
+    ],
+    "curated-candidate-hsk1-086": [
+      "cc20-16d840c05bd29a8305db55cb",
+      "cc20-8b3d6d0c0ea44cac063d41c0"
+    ],
+    "curated-candidate-hsk5-064": [
+      "cc20-16df62896301bd44250dd26f"
+    ],
+    "curated-candidate-hsk2-135": [
+      "cc20-16edb3467bedca944735df95"
+    ],
+    "curated-candidate-hsk4-084": [
+      "cc20-17196149761d48893c614eb8"
+    ],
+    "curated-candidate-hsk5-101": [
+      "cc20-172da1666e201aeb7350c1e8"
+    ],
+    "curated-candidate-hsk1-036": [
+      "cc20-1743543219df74e0335a301c"
+    ],
+    "curated-candidate-hsk2-007": [
+      "cc20-176f0890efbf5ef92b8656cc",
+      "cc20-cda6fa1d4c04f5361159fd2c"
+    ],
+    "curated-candidate-hsk1-008": [
+      "cc20-17defa7ba82c61db8aeb8e3b"
+    ],
+    "curated-candidate-hsk4-088": [
+      "cc20-17f77517e6cb2e472429e29f"
+    ],
+    "curated-candidate-hsk1-113": [
+      "cc20-180cc31baf71764d193e7ae0"
+    ],
+    "curated-candidate-hsk2-134": [
+      "cc20-185999d53b58de0b6727976e"
+    ],
+    "curated-candidate-hsk3-060": [
+      "cc20-193287df986c424682f0a2e4",
+      "cc20-a9ba698dd9abb451c4090074"
+    ],
+    "curated-candidate-hsk1-051": [
+      "cc20-1963cdb82341a6917bcef84d"
+    ],
+    "curated-candidate-hsk5-204": [
+      "cc20-19e126299cd5267d04166964"
+    ],
+    "curated-candidate-hsk2-116": [
+      "cc20-19ec34a3c866fb8a9216b43f",
+      "cc20-5020bfe44d4a474b3eba6099"
+    ],
+    "curated-candidate-hsk1-128": [
+      "cc20-19ee5883bc7b8ab1c757906a",
+      "cc20-4aa14347c6e3bcf9f35425bf"
+    ],
+    "curated-candidate-hsk4-151": [
+      "cc20-1a15a4bd5af6fc6e5555d846"
+    ],
+    "curated-candidate-hsk5-243": [
+      "cc20-1a8bd1a018629308813ceada"
+    ],
+    "curated-candidate-hsk1-002": [
+      "cc20-1b1c3c842f57fed1370eb057"
+    ],
+    "curated-candidate-hsk5-110": [
+      "cc20-1b4d5986f2851398e6549764"
+    ],
+    "curated-candidate-hsk4-172": [
+      "cc20-1b55c7cf8d7f6001eca479bc"
+    ],
+    "curated-candidate-hsk5-187": [
+      "cc20-1bd246166e6814e05ed00326"
+    ],
+    "curated-candidate-hsk2-049": [
+      "cc20-1be10d69d92c995c44a8a3a0"
+    ],
+    "curated-candidate-hsk2-115": [
+      "cc20-1c0d3919861d5baf4c004304"
+    ],
+    "curated-candidate-hsk1-148": [
+      "cc20-1ce7a76706e45c11ec866c34"
+    ],
+    "curated-candidate-hsk3-053": [
+      "cc20-1d2efd041201d1983ebbb419"
+    ],
+    "curated-candidate-hsk1-153": [
+      "cc20-1d686db4690a41e35d2c8941"
+    ],
+    "curated-candidate-hsk5-106": [
+      "cc20-1e1e09bd67b7b39120bd4754"
+    ],
+    "curated-candidate-hsk5-236": [
+      "cc20-1ea751cf55a8f114d63dd1d3"
+    ],
+    "curated-candidate-hsk3-120": [
+      "cc20-1ec7ab87f3f3b7b5a28ad511"
+    ],
+    "curated-candidate-hsk5-184": [
+      "cc20-1edcd63b51541972d4ecfb96",
+      "cc20-d82fa2f64a20716ddc145e4c"
+    ],
+    "curated-candidate-hsk3-201": [
+      "cc20-1f31556d781960b8ef318914"
+    ],
+    "curated-candidate-hsk4-039": [
+      "cc20-1f7ed3db356297f85490ea37"
+    ],
+    "curated-candidate-hsk4-056": [
+      "cc20-1faee62524e659c9fb4be3df"
+    ],
+    "curated-candidate-hsk1-014": [
+      "cc20-1ffcd8303e934736af571eca"
+    ],
+    "curated-candidate-hsk4-070": [
+      "cc20-2022c88778325a01a27956ce",
+      "cc20-557c170f6488e4d5994f47cc"
+    ],
+    "curated-candidate-hsk3-116": [
+      "cc20-207d58018765472cd6091b5b"
+    ],
+    "curated-candidate-hsk4-222": [
+      "cc20-20b7ed281655d5ebfead5be3",
+      "cc20-b50e9f065ac764eb50a3e25f"
+    ],
+    "curated-candidate-hsk3-073": [
+      "cc20-218104a65cb086f051ec735e",
+      "cc20-8c1e8dd6e026b4ed294f30cb"
+    ],
+    "curated-candidate-hsk4-111": [
+      "cc20-21cc734fd180893fe069515f"
+    ],
+    "curated-candidate-hsk3-034": [
+      "cc20-22478ba585a4095200b798c2"
+    ],
+    "curated-candidate-hsk5-068": [
+      "cc20-2281152cc03415f543ea94ee"
+    ],
+    "curated-candidate-hsk5-216": [
+      "cc20-22a07b41e505b83f3b527259"
+    ],
+    "curated-candidate-hsk4-079": [
+      "cc20-22be2e2935421bb198ed5375"
+    ],
+    "curated-candidate-hsk3-194": [
+      "cc20-22cb0681faacaaa694984cd8"
+    ],
+    "curated-candidate-hsk2-065": [
+      "cc20-234ed60d4d6680fc88796796",
+      "cc20-ab00108def7c3082980be7f8"
+    ],
+    "curated-candidate-hsk2-091": [
+      "cc20-235e21830be1688aa3bd92c2"
+    ],
+    "curated-candidate-hsk5-210": [
+      "cc20-2372dd7a13033949d87f17b8"
+    ],
+    "curated-candidate-hsk3-020": [
+      "cc20-23c224e3a35a3fc2b578eb61"
+    ],
+    "curated-candidate-hsk4-179": [
+      "cc20-241f6d0ff815ba31d1558db0"
+    ],
+    "curated-candidate-hsk5-052": [
+      "cc20-243bbb751648bd19f95ba094"
+    ],
+    "curated-candidate-hsk5-036": [
+      "cc20-245e23e9b3e28c0c8015338b"
+    ],
+    "curated-candidate-hsk4-024": [
+      "cc20-245f483c78fb6c628d6f1e62"
+    ],
+    "curated-candidate-hsk3-059": [
+      "cc20-24693913773a367e4070e4f6"
+    ],
+    "curated-candidate-hsk4-097": [
+      "cc20-24c0f948a0cb587ed354a896"
+    ],
+    "curated-candidate-hsk5-103": [
+      "cc20-24fb354bf1dbdde9431e3880"
+    ],
+    "curated-candidate-hsk3-092": [
+      "cc20-252030f516643ddb5851c2a0"
+    ],
+    "curated-candidate-hsk4-150": [
+      "cc20-25996b280daff89824063622"
+    ],
+    "curated-candidate-hsk5-072": [
+      "cc20-25b0e86afa9bcfc5ed050564"
+    ],
+    "curated-candidate-hsk2-047": [
+      "cc20-262277ebb9e9dcb9ff51fd15"
+    ],
+    "curated-candidate-hsk3-176": [
+      "cc20-26625db3513cc2c4e8b00f21"
+    ],
+    "curated-candidate-hsk4-146": [
+      "cc20-2667d83143d76dcc562c6e45"
+    ],
+    "curated-candidate-hsk1-151": [
+      "cc20-269d78adb8747d8484cd70f5",
+      "cc20-b097327a31f8fc9726cd383f"
+    ],
+    "curated-candidate-hsk3-036": [
+      "cc20-26c6338a740f5bf813fffb6d"
+    ],
+    "curated-candidate-hsk1-003": [
+      "cc20-26e17e28a0ee052a4554f09d",
+      "cc20-6c7f2d9340df132b62ada627"
+    ],
+    "curated-candidate-hsk2-076": [
+      "cc20-2707d90af99a5141e1d74445"
+    ],
+    "curated-candidate-hsk2-044": [
+      "cc20-272fc2d09914333f5b207d19"
+    ],
+    "curated-candidate-hsk3-057": [
+      "cc20-2792b04f1ff99592a21329fc",
+      "cc20-4a06042226746cb343b89524",
+      "cc20-92b0624cbb4e306b764eb653"
+    ],
+    "curated-candidate-hsk3-105": [
+      "cc20-27ed6084f5bcba8a37d3e494"
+    ],
+    "curated-candidate-hsk1-016": [
+      "cc20-282b096de7276cefcb8cc922"
+    ],
+    "curated-candidate-hsk2-132": [
+      "cc20-28745999a4b82a6ee41c6bab"
+    ],
+    "curated-candidate-hsk2-003": [
+      "cc20-28b12c0324290fde3a8009dd",
+      "cc20-f238db31a78d93bcd524306a"
+    ],
+    "curated-candidate-hsk4-181": [
+      "cc20-28ca097e43d343b870ba71aa"
+    ],
+    "curated-candidate-hsk2-042": [
+      "cc20-28e10772f3e7c43e362d1625"
+    ],
+    "curated-candidate-hsk3-127": [
+      "cc20-28e75600f4acd78f425e68d0"
+    ],
+    "curated-candidate-hsk4-215": [
+      "cc20-28f8884d76e4767dd8cf629b"
+    ],
+    "curated-candidate-hsk4-217": [
+      "cc20-290423d4fea06bcf5dc5dc7a"
+    ],
+    "curated-candidate-hsk4-169": [
+      "cc20-294130c923ad889eb0e6f577"
+    ],
+    "curated-candidate-hsk4-170": [
+      "cc20-2971174f828e64fb1ca88eef"
+    ],
+    "curated-candidate-hsk5-078": [
+      "cc20-2996efe18f3e463f8545537b",
+      "cc20-5f21c6795ed4b3cfd3e3bc56"
+    ],
+    "curated-candidate-hsk3-008": [
+      "cc20-29990301f66f82458752c021"
+    ],
+    "curated-candidate-hsk4-174": [
+      "cc20-29ab06f0affc6f38c5e3eb57"
+    ],
+    "curated-candidate-hsk4-034": [
+      "cc20-29c3ae2d0be13432bb987f0b"
+    ],
+    "curated-candidate-hsk5-137": [
+      "cc20-29fd8a3f8ec713cd0d11db69"
+    ],
+    "curated-candidate-hsk5-121": [
+      "cc20-2a03311dbf68a52e1ab34e8c"
+    ],
+    "curated-candidate-hsk3-070": [
+      "cc20-2a335b0e5c24e6ddb816dc94"
+    ],
+    "curated-candidate-hsk4-086": [
+      "cc20-2a6ab20822e5df8ed9c3b826"
+    ],
+    "curated-candidate-hsk5-022": [
+      "cc20-2af84edc2720bfd84b1280bb"
+    ],
+    "curated-candidate-hsk3-167": [
+      "cc20-2b4d5446b7da09da499b8b1b",
+      "cc20-4569818455603f02f6a970ae"
+    ],
+    "curated-candidate-hsk3-065": [
+      "cc20-2ba19148613e0c88b32db6aa"
+    ],
+    "curated-candidate-hsk1-112": [
+      "cc20-2bad7035a5abb9da4175ab10"
+    ],
+    "curated-candidate-hsk4-173": [
+      "cc20-2bd7b06f3d8ece9b4e36797a",
+      "cc20-cb3463d1f0187d321c2311cb"
+    ],
+    "curated-candidate-hsk5-037": [
+      "cc20-2bf98dae29de98f732744db3"
+    ],
+    "curated-candidate-hsk4-242": [
+      "cc20-2c301d933b7f89d71598cf04",
+      "cc20-73ad8051596529efc01a36f6"
+    ],
+    "curated-candidate-hsk2-094": [
+      "cc20-2cf87b1f6c7dc9b6289f82fd"
+    ],
+    "curated-candidate-hsk4-142": [
+      "cc20-2d6037d905fe6610ed17a7f8"
+    ],
+    "curated-candidate-hsk4-131": [
+      "cc20-2da7aac684627bfbc1201c2c"
+    ],
+    "curated-candidate-hsk4-076": [
+      "cc20-2dace99327221b126aa5b35d"
+    ],
+    "curated-candidate-clf-002": [
+      "cc20-2de2c9692bef0173d174ff06"
+    ],
+    "curated-candidate-hsk3-051": [
+      "cc20-2de57d3ffd654add299091d2"
+    ],
+    "curated-candidate-hsk3-101": [
+      "cc20-2defbf3a02f51200ac3e248e"
+    ],
+    "curated-candidate-hsk3-147": [
+      "cc20-2e2bacf80152730892570a42"
+    ],
+    "curated-candidate-hsk2-038": [
+      "cc20-2e784c27c74a0a99221ad88f"
+    ],
+    "curated-candidate-hsk5-009": [
+      "cc20-2edd924994785bac58f32be8",
+      "cc20-757bbc3e889a9db3d62784ae",
+      "cc20-a01c1e7e2e0d78c77421cb95"
+    ],
+    "curated-candidate-hsk2-056": [
+      "cc20-2f18340d6d116a0ef91683a7"
+    ],
+    "curated-candidate-hsk3-187": [
+      "cc20-2f2cd1622801aca1cd148061"
+    ],
+    "curated-candidate-hsk5-225": [
+      "cc20-2f35ddebeb660ecf93e4e47c"
+    ],
+    "curated-candidate-hsk4-149": [
+      "cc20-2f42e384264ff552b2bf5624"
+    ],
+    "curated-candidate-hsk2-103": [
+      "cc20-2f54ccf97f19ddb9f76848c2",
+      "cc20-88aa7f00344aa48e7af73010"
+    ],
+    "curated-candidate-hsk2-064": [
+      "cc20-2f5597b845bca8a513648b31"
+    ],
+    "curated-candidate-hsk5-125": [
+      "cc20-303ce576abb2d38ea5340697"
+    ],
+    "curated-candidate-hsk4-064": [
+      "cc20-30b104a8b13e3b449463ba75"
+    ],
+    "curated-candidate-hsk2-088": [
+      "cc20-31572d5f130b447aca61fda4"
+    ],
+    "curated-candidate-hsk5-135": [
+      "cc20-315b2480de52d320d93b6041"
+    ],
+    "curated-candidate-hsk1-103": [
+      "cc20-318942fc366c913e92e8e58c"
+    ],
+    "curated-candidate-hsk5-250": [
+      "cc20-31cb802f5fd87fd52e4f8d96"
+    ],
+    "curated-candidate-hsk1-006": [
+      "cc20-32bc331b8c414a6da934b07b"
+    ],
+    "curated-candidate-hsk4-245": [
+      "cc20-3328390155083926124ac745"
+    ],
+    "curated-candidate-hsk5-247": [
+      "cc20-3328e4fb4a4edb13a051d543"
+    ],
+    "curated-candidate-hsk1-104": [
+      "cc20-333f8625ee963416d604adcc"
+    ],
+    "curated-candidate-hsk2-126": [
+      "cc20-336b8395f6d904a7b9616d84"
+    ],
+    "curated-candidate-hsk3-138": [
+      "cc20-33f50b8dd4483df48a6ec7ef"
+    ],
+    "curated-candidate-hsk4-166": [
+      "cc20-3405b988302f9e441517970b"
+    ],
+    "curated-candidate-hsk3-177": [
+      "cc20-34371bcc4dba689a4de3a147"
+    ],
+    "curated-candidate-clf-015": [
+      "cc20-351924d51fd19275f64b7534",
+      "cc20-ac2ffb4bd9de6e8effca184c",
+      "cc20-c24ebb3f953ac979e8f52031",
+      "cc20-f0a29492885d201d7d8e1479"
+    ],
+    "curated-candidate-hsk1-073": [
+      "cc20-355cc2142daa79cd029feeef"
+    ],
+    "curated-candidate-hsk4-145": [
+      "cc20-35a2a2ebc85e17c7432f49c1"
+    ],
+    "curated-candidate-hsk1-041": [
+      "cc20-362603dfbcda7012cdaadd36",
+      "cc20-6b48e42c934357495a7a1a0d",
+      "cc20-bc75a4fdbf912547200d4947",
+      "cc20-d9f2500d53eeff05b6c1af31"
+    ],
+    "curated-candidate-hsk1-136": [
+      "cc20-366ef4ca865962df63924741"
+    ],
+    "curated-candidate-hsk1-030": [
+      "cc20-3686c978785e32716dd06c92",
+      "cc20-3f2c4a81f99fbbc86e3f6cca"
+    ],
+    "curated-candidate-hsk3-168": [
+      "cc20-36d0d957271c83fbc50b405c"
+    ],
+    "curated-candidate-hsk1-079": [
+      "cc20-36dcf52aab872985bf2d1d7f"
+    ],
+    "curated-candidate-hsk4-210": [
+      "cc20-370ab5690097e6f55c9e9db3"
+    ],
+    "curated-candidate-hsk3-010": [
+      "cc20-3787f2de85a597f82b5d59c5"
+    ],
+    "curated-candidate-hsk1-055": [
+      "cc20-38159c8538584b458d788520"
+    ],
+    "curated-candidate-clf-029": [
+      "cc20-384c9d154366b805db8d2fb0",
+      "cc20-9990358b75a72c40e0177bbd"
+    ],
+    "curated-candidate-hsk2-030": [
+      "cc20-389e361fdfa1185d9a662907"
+    ],
+    "curated-candidate-hsk4-078": [
+      "cc20-39024fc5377f651b418e9916"
+    ],
+    "curated-candidate-hsk1-067": [
+      "cc20-39506df3257e1b2c6ae06599"
+    ],
+    "curated-candidate-hsk2-023": [
+      "cc20-39d64f95d9bdfaf1a237b1d6"
+    ],
+    "curated-candidate-hsk5-108": [
+      "cc20-3a5393433e047de790b168c2"
+    ],
+    "curated-candidate-hsk4-068": [
+      "cc20-3a5c63d4261c18c266170b80"
+    ],
+    "curated-candidate-hsk5-085": [
+      "cc20-3a66b74efc54d25fac5c8db6"
+    ],
+    "curated-candidate-hsk5-074": [
+      "cc20-3ad8c0ce21e209076c8cbbca"
+    ],
+    "curated-candidate-hsk3-126": [
+      "cc20-3ae7eb03e695d1aee4bf974d"
+    ],
+    "curated-candidate-hsk4-071": [
+      "cc20-3be25140d3d833183254a34f"
+    ],
+    "curated-candidate-hsk1-028": [
+      "cc20-3becf4530c8c8e8b97cb3f0b"
+    ],
+    "curated-candidate-hsk5-158": [
+      "cc20-3c07bb88b07eae2b0787e039"
+    ],
+    "curated-candidate-hsk4-045": [
+      "cc20-3c940a746014f74c3f57b515"
+    ],
+    "curated-candidate-hsk5-241": [
+      "cc20-3d1d01406393bcafd52115c3"
+    ],
+    "curated-candidate-hsk4-165": [
+      "cc20-3d58dfe84acaf5a019463c50"
+    ],
+    "curated-candidate-hsk5-246": [
+      "cc20-3d74904a4000116fef481a1d",
+      "cc20-e7087641241eb87eb36a0aa5"
+    ],
+    "curated-candidate-hsk5-209": [
+      "cc20-3d87c8b7da113756441f88f6"
+    ],
+    "curated-candidate-hsk4-197": [
+      "cc20-3d935d174f117a4e875a8846"
+    ],
+    "curated-candidate-hsk5-049": [
+      "cc20-3da8ba5d75412878e051c992"
+    ],
+    "curated-candidate-hsk4-055": [
+      "cc20-3dcd3a67639be656fb38f74a"
+    ],
+    "curated-candidate-hsk4-044": [
+      "cc20-3e4e4f839f88d66be25dcee4",
+      "cc20-7d11e3db71144c68914911fb"
+    ],
+    "curated-candidate-hsk1-108": [
+      "cc20-3e9a715e5dc7f550a1d4a64b"
+    ],
+    "curated-candidate-hsk4-187": [
+      "cc20-3eea71d7cd3f840e61ec14e1"
+    ],
+    "curated-candidate-hsk4-003": [
+      "cc20-3f3a76406b67dba7d9e625f8"
+    ],
+    "curated-candidate-hsk3-109": [
+      "cc20-3f7627c12e3c2dd5322da2f0"
+    ],
+    "curated-candidate-hsk3-171": [
+      "cc20-3f90e0a432861d0762ec20c7"
+    ],
+    "curated-candidate-hsk1-093": [
+      "cc20-3fa1d08db8cc49d81ef387db",
+      "cc20-f7064940073cb14a0b2bd483"
+    ],
+    "curated-candidate-hsk1-032": [
+      "cc20-3fc866876176debbfb585a41"
+    ],
+    "curated-candidate-hsk2-122": [
+      "cc20-3fe22ab1c0e9b3c7e43ea3e0",
+      "cc20-c4f42127a18c6f4f12fb6885"
+    ],
+    "curated-candidate-hsk2-079": [
+      "cc20-3feb1274d36b0ceba228b03c"
+    ],
+    "curated-candidate-hsk1-047": [
+      "cc20-4016cb2bfbdc8486a41853a4",
+      "cc20-94385203799766e1013e1214",
+      "cc20-e42c7b3bb1b571f4a4c54ecd"
+    ],
+    "curated-candidate-hsk2-113": [
+      "cc20-404d550c5f0fc56634e1270c",
+      "cc20-5d40d9977ed70783045a2c7f"
+    ],
+    "curated-candidate-hsk5-142": [
+      "cc20-4087c083a7155375729f55d6"
+    ],
+    "curated-candidate-hsk5-132": [
+      "cc20-40aa1c1d5d82cff285471f4d"
+    ],
+    "curated-candidate-hsk3-110": [
+      "cc20-411d19aa0acc1d51035425ff"
+    ],
+    "curated-candidate-hsk1-025": [
+      "cc20-411ddc63ea590dbe3b37ea49"
+    ],
+    "curated-candidate-hsk5-070": [
+      "cc20-415bc5a3ab2a3db3ef8f554e"
+    ],
+    "curated-candidate-hsk5-165": [
+      "cc20-4253bbc30567d494042c693e",
+      "cc20-60a2d36f4841197a584fbe21"
+    ],
+    "curated-candidate-hsk3-099": [
+      "cc20-428d179604d5de7090464940"
+    ],
+    "curated-candidate-hsk4-063": [
+      "cc20-433cf97ffcb0916dbcdb8e81"
+    ],
+    "curated-candidate-hsk3-164": [
+      "cc20-433d0b144370730a66275c11"
+    ],
+    "curated-candidate-hsk3-133": [
+      "cc20-438630a19c1978ac973374dd"
+    ],
+    "curated-candidate-hsk2-117": [
+      "cc20-43991c08893ecc3037f9f344"
+    ],
+    "curated-candidate-hsk1-123": [
+      "cc20-43dd0866d6be07316747918a"
+    ],
+    "curated-candidate-hsk5-004": [
+      "cc20-43e40d41664aa3c48400cd79"
+    ],
+    "curated-candidate-hsk2-147": [
+      "cc20-4444b1b98862f04ced7bfe78"
+    ],
+    "curated-candidate-hsk5-031": [
+      "cc20-44564a915f12d09e72625202"
+    ],
+    "curated-candidate-hsk5-219": [
+      "cc20-447d4cc80c1f728bfd32c309"
+    ],
+    "curated-candidate-clf-011": [
+      "cc20-44b57e697251ecad7b5c8ea1",
+      "cc20-813918b3f7a9e4052cd2817d",
+      "cc20-a1d3bfbea502c98e228c71a1"
+    ],
+    "curated-candidate-hsk1-061": [
+      "cc20-44f46a6fc5c3fa07c848b893"
+    ],
+    "curated-candidate-hsk4-008": [
+      "cc20-4565daa159d484d7f8c238b8"
+    ],
+    "curated-candidate-hsk2-058": [
+      "cc20-458fe2f5e1b31ea45f376360"
+    ],
+    "curated-candidate-hsk4-213": [
+      "cc20-461ec8cef75b8d56c2752321"
+    ],
+    "curated-candidate-hsk3-172": [
+      "cc20-4633258b939892385c120efd"
+    ],
+    "curated-candidate-hsk4-177": [
+      "cc20-466fa875cb2d94a75f247390"
+    ],
+    "curated-candidate-hsk4-107": [
+      "cc20-46ac02f3320157b3aa77053a"
+    ],
+    "curated-candidate-hsk4-250": [
+      "cc20-46b5bb8b85f0cf67584dcc64",
+      "cc20-7d8b09c007bb05a8f7bbb768"
+    ],
+    "curated-candidate-hsk4-019": [
+      "cc20-46e10de647fc7e9e44b847f5",
+      "cc20-7664d0fe63c70e47e4310846"
+    ],
+    "curated-candidate-hsk5-126": [
+      "cc20-47355502dc416830110859ed"
+    ],
+    "curated-candidate-hsk2-015": [
+      "cc20-474e32989f7e6501977cc4f3",
+      "cc20-fe19dc8e5966a79eb46243c9"
+    ],
+    "curated-candidate-hsk4-043": [
+      "cc20-476e0b7f9e13f2263b1ac425"
+    ],
+    "curated-candidate-hsk4-004": [
+      "cc20-47b324eedeb7bf0b65ef2012"
+    ],
+    "curated-candidate-hsk4-037": [
+      "cc20-485d92ac0eff60606f6f82e9"
+    ],
+    "curated-candidate-hsk5-119": [
+      "cc20-49b45ea51c8b180600b22579",
+      "cc20-8449d9ac72d223dede4d5bd7",
+      "cc20-b38921c08bb354762d823751"
+    ],
+    "curated-candidate-hsk3-183": [
+      "cc20-49dd04fac93a2a1e12f5e06e"
+    ],
+    "curated-candidate-hsk3-046": [
+      "cc20-4a4a0f7462a12034d8e23f97"
+    ],
+    "curated-candidate-hsk1-015": [
+      "cc20-4a4a5b8a34f5a4f72e8e413a"
+    ],
+    "curated-candidate-hsk4-007": [
+      "cc20-4aef87dc28aa10cdb639e74e"
+    ],
+    "curated-candidate-hsk5-133": [
+      "cc20-4afb2e55a0b42462ba5256e8"
+    ],
+    "curated-candidate-hsk1-091": [
+      "cc20-4b2a9f3cd441b049cfcbd4f3"
+    ],
+    "curated-candidate-hsk5-139": [
+      "cc20-4b3c68756832de500b6caafa"
+    ],
+    "curated-candidate-hsk5-202": [
+      "cc20-4b6274d4ae6af2d984da2e15"
+    ],
+    "curated-candidate-hsk1-124": [
+      "cc20-4b68ec973ae0f3cd2d8e5635",
+      "cc20-aba83295876a44a0074af9e9"
+    ],
+    "curated-candidate-hsk1-081": [
+      "cc20-4be4fff8e6819c30c427eae0"
+    ],
+    "curated-candidate-hsk5-054": [
+      "cc20-4c70779922ccec18a1a4074a"
+    ],
+    "curated-candidate-hsk4-091": [
+      "cc20-4c8b3e6a66fc3d8bbb863207"
+    ],
+    "curated-candidate-hsk4-104": [
+      "cc20-4d19941471b49bf37902a412"
+    ],
+    "curated-candidate-hsk3-044": [
+      "cc20-4da94131f46819ff593acedf"
+    ],
+    "curated-candidate-hsk1-001": [
+      "cc20-4db465af0fecbf28f92470da"
+    ],
+    "curated-candidate-hsk1-105": [
+      "cc20-4e995a3b6466cd843e24a9e2",
+      "cc20-9ad3151db2979acd4c595cc4"
+    ],
+    "curated-candidate-hsk3-052": [
+      "cc20-4f1639ae6f555c237922d2cb"
+    ],
+    "curated-candidate-hsk4-200": [
+      "cc20-4f31a7e37a1281b754f2d0c2"
+    ],
+    "curated-candidate-hsk3-045": [
+      "cc20-4fa0006e64d953a08b10d2ef"
+    ],
+    "curated-candidate-hsk1-155": [
+      "cc20-501843978c4b7d5ed18cff1e"
+    ],
+    "curated-candidate-clf-046": [
+      "cc20-5072e7a352266164ca6ae7c6"
+    ],
+    "curated-candidate-hsk5-104": [
+      "cc20-508b03fb5883693fc871b999"
+    ],
+    "curated-candidate-hsk4-183": [
+      "cc20-50d6a4fa3e554d7f05eee89f"
+    ],
+    "curated-candidate-hsk4-095": [
+      "cc20-51206ae885281d60b2d2121f"
+    ],
+    "curated-candidate-hsk2-099": [
+      "cc20-513e2aac4a21b2df1fcee915",
+      "cc20-ec5d111ae3a2946842a64137"
+    ],
+    "curated-candidate-hsk3-004": [
+      "cc20-51636443a4d429f1d4c41a2e"
+    ],
+    "curated-candidate-hsk4-134": [
+      "cc20-51bdf5a0deba7ba5e9989195"
+    ],
+    "curated-candidate-hsk3-098": [
+      "cc20-51ed9b339deebc6e2f9e4ebd"
+    ],
+    "curated-candidate-hsk2-108": [
+      "cc20-521a654adb3d2445cfa3cb5d"
+    ],
+    "curated-candidate-hsk3-131": [
+      "cc20-526feb524536b2cb9f7c5c41"
+    ],
+    "curated-candidate-hsk5-143": [
+      "cc20-5271c49b7a224027ab3e9c24"
+    ],
+    "curated-candidate-hsk5-170": [
+      "cc20-52aa95da1634ff8e2026435e"
+    ],
+    "curated-candidate-hsk1-048": [
+      "cc20-52bd0a21dfdf1cd48b092ddd",
+      "cc20-585b50d2c90c8cd26c5baadc"
+    ],
+    "curated-candidate-hsk2-109": [
+      "cc20-52cee336b2a727beda32bec4"
+    ],
+    "curated-candidate-hsk4-236": [
+      "cc20-52d873215a4b9b8e041eb4f8"
+    ],
+    "curated-candidate-hsk4-125": [
+      "cc20-52f68e7bec44d7687d34c99c"
+    ],
+    "curated-candidate-hsk4-119": [
+      "cc20-53435e75959991d2dfd8e307",
+      "cc20-54b4554a2405b5f2c87b5668"
+    ],
+    "curated-candidate-hsk3-139": [
+      "cc20-5349d7c148d930c49cd91b80"
+    ],
+    "curated-candidate-hsk5-102": [
+      "cc20-53a8bc0b646cbbd191ffda22"
+    ],
+    "curated-candidate-hsk5-182": [
+      "cc20-53d732cdaf8ef58b743d2872"
+    ],
+    "curated-candidate-hsk1-031": [
+      "cc20-54732e35ae759103b19ec655",
+      "cc20-d34b348f8b1fd9757dd6c1b1"
+    ],
+    "curated-candidate-hsk3-184": [
+      "cc20-54b3be135f64b5b508ebaa33"
+    ],
+    "curated-candidate-hsk3-165": [
+      "cc20-54be27e923ee2416906426fa",
+      "cc20-af40bad7593ad654acf11c3c",
+      "cc20-f95c900b972b920cbb41a105"
+    ],
+    "curated-candidate-hsk3-067": [
+      "cc20-54cc1092ad8997dc8458e221"
+    ],
+    "curated-candidate-hsk3-017": [
+      "cc20-54ce7140b737419021025148"
+    ],
+    "curated-candidate-hsk2-130": [
+      "cc20-550547dd981986bd17872c1f",
+      "cc20-743dfe18c0f816197c907b45"
+    ],
+    "curated-candidate-hsk1-094": [
+      "cc20-551814e2ff7022dec56fdde3"
+    ],
+    "curated-candidate-hsk1-052": [
+      "cc20-555ae2d87594e3cbe0e59911"
+    ],
+    "curated-candidate-hsk3-188": [
+      "cc20-55ad615afc4a3789498e32c4",
+      "cc20-5875e749e4cce42c4803db53",
+      "cc20-84a8203cdf145b0338827214",
+      "cc20-d898ae445fd9a99de7da4b9a"
+    ],
+    "curated-candidate-hsk3-002": [
+      "cc20-5622871532783f85a62d0f23"
+    ],
+    "curated-candidate-hsk5-211": [
+      "cc20-56603469ac8b1854ef7580b1"
+    ],
+    "curated-candidate-hsk4-167": [
+      "cc20-56618dd4197bc5f3841059ad"
+    ],
+    "curated-candidate-hsk2-093": [
+      "cc20-566619c6ec829340f69aa163"
+    ],
+    "curated-candidate-hsk2-061": [
+      "cc20-56851ee5ef7b870d2001df46"
+    ],
+    "curated-candidate-hsk2-100": [
+      "cc20-577af02c204c81afc29328fb"
+    ],
+    "curated-candidate-hsk1-089": [
+      "cc20-582369f7e0e4338ac6d4e44d"
+    ],
+    "curated-candidate-hsk5-146": [
+      "cc20-58a866f6a845815d9cc4e758"
+    ],
+    "curated-candidate-hsk2-137": [
+      "cc20-58c1fe2d8428169d5cd2be8e"
+    ],
+    "curated-candidate-hsk5-179": [
+      "cc20-58c2cc48caca1dc5b0750392"
+    ],
+    "curated-candidate-hsk5-105": [
+      "cc20-58c6da65dc6f57f4e2d84016"
+    ],
+    "curated-candidate-hsk2-062": [
+      "cc20-591a9e71c0a28dac893225e7",
+      "cc20-7ff92069b1904214368ff80e"
+    ],
+    "curated-candidate-hsk1-156": [
+      "cc20-591c2d690bdc8a37c322dbcf"
+    ],
+    "curated-candidate-hsk5-065": [
+      "cc20-599094acd803746f5af84b68"
+    ],
+    "curated-candidate-hsk3-007": [
+      "cc20-59b7211ba66c495e854b95ca",
+      "cc20-898b2c009de17e061a241828"
+    ],
+    "curated-candidate-hsk2-071": [
+      "cc20-5a40ac03e9d7ccd75b6a2e50",
+      "cc20-c849f64591764b5bf34cd451"
+    ],
+    "curated-candidate-hsk2-114": [
+      "cc20-5a63018410761758632c9970"
+    ],
+    "curated-candidate-hsk4-191": [
+      "cc20-5a96cad79513aa72137af43b",
+      "cc20-7d33461455647779dd94a59b"
+    ],
+    "curated-candidate-hsk5-083": [
+      "cc20-5aa081ff9d12f03e6a589b55"
+    ],
+    "curated-candidate-hsk4-092": [
+      "cc20-5aa3ee73737302fc7d343e8e"
+    ],
+    "curated-candidate-hsk4-046": [
+      "cc20-5af8442f241488cbf1b74266"
+    ],
+    "curated-candidate-hsk1-127": [
+      "cc20-5afae5d9ba5856e589e2be4b"
+    ],
+    "curated-candidate-hsk5-214": [
+      "cc20-5b990ab1de83e1f9107842bf"
+    ],
+    "curated-candidate-hsk5-014": [
+      "cc20-5c353eaae3b58caa211821d0"
+    ],
+    "curated-candidate-hsk5-190": [
+      "cc20-5c55225f149c679afa911bc5"
+    ],
+    "curated-candidate-hsk3-088": [
+      "cc20-5c85c42ad17cc28afab62e76"
+    ],
+    "curated-candidate-hsk3-019": [
+      "cc20-5c937349cd041cc3dfa0f79d"
+    ],
+    "curated-candidate-hsk4-094": [
+      "cc20-5c9ea5ed759722cd2b3618e0"
+    ],
+    "curated-candidate-hsk3-075": [
+      "cc20-5cc847e80c8c951b9d2477c5"
+    ],
+    "curated-candidate-hsk1-132": [
+      "cc20-5cdab93c4855225c9713a3c6"
+    ],
+    "curated-candidate-hsk5-008": [
+      "cc20-5d19fff6bf8883220979e058",
+      "cc20-c7bd1930ae9347f504897cc2"
+    ],
+    "curated-candidate-hsk3-162": [
+      "cc20-5d31fa89cf327034a77d1aa9",
+      "cc20-8945fbcb9d123e90a90e3261"
+    ],
+    "curated-candidate-hsk2-075": [
+      "cc20-5d5eb44274c74328ce6cd9ab"
+    ],
+    "curated-candidate-hsk5-048": [
+      "cc20-5d93dece7dbb1876483e51b6"
+    ],
+    "curated-candidate-hsk5-164": [
+      "cc20-5dc120ee9a1e7f36e0c8a5d9"
+    ],
+    "curated-candidate-hsk4-158": [
+      "cc20-5dfa045fd8beb1cb941624b4"
+    ],
+    "curated-candidate-hsk3-078": [
+      "cc20-5e11a21b1d26025bac10b850"
+    ],
+    "curated-candidate-hsk1-038": [
+      "cc20-5e7c4eb29bfe09cd16777fc5"
+    ],
+    "curated-candidate-hsk5-041": [
+      "cc20-5eb1b042854894eebc0b6e6c"
+    ],
+    "curated-candidate-hsk2-039": [
+      "cc20-5f0fdd1dfcecdd9f28d0395b",
+      "cc20-5fbdd747aaa3217c527f77f7"
+    ],
+    "curated-candidate-clf-032": [
+      "cc20-5fb724e7e361006fafa7bf09",
+      "cc20-82e1e93db1fefe35aa6c120a"
+    ],
+    "curated-candidate-hsk3-069": [
+      "cc20-5fc308243a0abf7b32533134"
+    ],
+    "curated-candidate-hsk3-157": [
+      "cc20-602f6784983ff7a5721b2d73"
+    ],
+    "curated-candidate-hsk1-139": [
+      "cc20-60eeeb23816796ddb506151b"
+    ],
+    "curated-candidate-hsk2-017": [
+      "cc20-6161143dc9ce4e9e2978b424"
+    ],
+    "curated-candidate-hsk4-249": [
+      "cc20-61c08e3c2253a597255878ae",
+      "cc20-687c019ecd7b280e727b6086"
+    ],
+    "curated-candidate-hsk5-081": [
+      "cc20-61e3e114685c3700f3f69f93"
+    ],
+    "curated-candidate-hsk4-194": [
+      "cc20-61eaa73c2ae65440189e5b61"
+    ],
+    "curated-candidate-hsk4-041": [
+      "cc20-625a12e1b7b7fc7b278abd05",
+      "cc20-67b39cc4fcc7d491776fd187",
+      "cc20-e7ad91c73921dc87c875cc9d"
+    ],
+    "curated-candidate-hsk4-225": [
+      "cc20-62b738f42ff5f46ea4c272a4"
+    ],
+    "curated-candidate-hsk4-028": [
+      "cc20-638229707e2022dc07e7fba4"
+    ],
+    "curated-candidate-hsk5-177": [
+      "cc20-649a5ffc4650f23d9ed49019"
+    ],
+    "curated-candidate-hsk3-029": [
+      "cc20-65292137b33d605109f57e4c",
+      "cc20-74bc255e6327538e8939a90c"
+    ],
+    "curated-candidate-hsk2-060": [
+      "cc20-656982ed697a2f15423376b8"
+    ],
+    "curated-candidate-hsk5-035": [
+      "cc20-65736a149df66766d5b49ff2"
+    ],
+    "curated-candidate-hsk2-010": [
+      "cc20-6594f541c904e69cdfd362ba"
+    ],
+    "curated-candidate-hsk4-162": [
+      "cc20-6605f5e7cbdad46b8b999316"
+    ],
+    "curated-candidate-hsk4-050": [
+      "cc20-663da0a789c8264e937f2108"
+    ],
+    "curated-candidate-hsk4-204": [
+      "cc20-66509ac5a60cc3bafce42590"
+    ],
+    "curated-candidate-hsk1-125": [
+      "cc20-6652e3d88e410547ba6134cc"
+    ],
+    "curated-candidate-hsk4-077": [
+      "cc20-6678a10e61be2c07776c479d"
+    ],
+    "curated-candidate-hsk3-144": [
+      "cc20-66844b2563564c8cbe801e31"
+    ],
+    "curated-candidate-hsk5-229": [
+      "cc20-66a46dbfea41f525ea9db97a"
+    ],
+    "curated-candidate-hsk1-043": [
+      "cc20-66a6a624a02e9a86f0e87003"
+    ],
+    "curated-candidate-hsk3-170": [
+      "cc20-66d4517b4fa0e92db3485011"
+    ],
+    "curated-candidate-hsk3-196": [
+      "cc20-66fa65da0af311cf4afdd2d1",
+      "cc20-9e02f22aef40a9cef9d3c995"
+    ],
+    "curated-candidate-hsk3-071": [
+      "cc20-672c6c18242a8f60e07f57cc"
+    ],
+    "curated-candidate-hsk4-157": [
+      "cc20-68005320a6d1bcfd0035749d"
+    ],
+    "curated-candidate-hsk3-013": [
+      "cc20-681c15b2fb60fc9ae0b60dda",
+      "cc20-de1483b1b1f8d7046a8b3644"
+    ],
+    "curated-candidate-hsk5-205": [
+      "cc20-68740c5712ae48127071bd79"
+    ],
+    "curated-candidate-hsk2-111": [
+      "cc20-6894b1d3d2a1102018d50d6a"
+    ],
+    "curated-candidate-hsk4-234": [
+      "cc20-68cc7d9523fa8d267381f281"
+    ],
+    "curated-candidate-hsk5-094": [
+      "cc20-69453a2087b274c86d710a7d"
+    ],
+    "curated-candidate-hsk5-235": [
+      "cc20-6964c5c8c90c727f339f931c"
+    ],
+    "curated-candidate-hsk1-133": [
+      "cc20-6979c59cf7c64e9a6007053f"
+    ],
+    "curated-candidate-hsk4-010": [
+      "cc20-69ee92e0e908e553b2b8ab78"
+    ],
+    "curated-candidate-hsk4-124": [
+      "cc20-6abd7d12267940802b8b29ec"
+    ],
+    "curated-candidate-hsk5-089": [
+      "cc20-6afb371688ecd26e536e0ad3"
+    ],
+    "curated-candidate-hsk3-193": [
+      "cc20-6b11d6411eb1ed2cbaa8593c"
+    ],
+    "curated-candidate-hsk4-075": [
+      "cc20-6b8e421831f4eb7d6a521651"
+    ],
+    "curated-candidate-hsk1-020": [
+      "cc20-6ba458a4345b7a35bea6b6ac"
+    ],
+    "curated-candidate-hsk2-020": [
+      "cc20-6bba5af731d8890976ef497a"
+    ],
+    "curated-candidate-hsk1-109": [
+      "cc20-6bcad397c09deba427f46608"
+    ],
+    "curated-candidate-hsk1-074": [
+      "cc20-6c4d5b2ada7de2ffe9960924"
+    ],
+    "curated-candidate-hsk4-163": [
+      "cc20-6c6c3343be4ea2b5b0cebb1f"
+    ],
+    "curated-candidate-hsk4-106": [
+      "cc20-6c786b6933d63572e6654952"
+    ],
+    "curated-candidate-hsk3-042": [
+      "cc20-6c870312cbb81ba43ce9fd29"
+    ],
+    "curated-candidate-hsk1-144": [
+      "cc20-6c8f5f24d0b7e187c849fda0"
+    ],
+    "curated-candidate-hsk3-191": [
+      "cc20-6cc04694c9d8685dc54c4b8a"
+    ],
+    "curated-candidate-hsk2-050": [
+      "cc20-6cdf2794383e02184476d2bf"
+    ],
+    "curated-candidate-hsk4-224": [
+      "cc20-6cefbb6564b7fc86624d95b4"
+    ],
+    "curated-candidate-hsk1-118": [
+      "cc20-6e29e600569a7cd419c40aff"
+    ],
+    "curated-candidate-hsk5-155": [
+      "cc20-6e2a657ff67ff6d14ef68dc9"
+    ],
+    "curated-candidate-hsk4-195": [
+      "cc20-6e5d182b9db82c417d11e235"
+    ],
+    "curated-candidate-hsk3-198": [
+      "cc20-6e71616cbc334d0d687af8d7"
+    ],
+    "curated-candidate-hsk2-034": [
+      "cc20-6ed36617646586e0e42de301",
+      "cc20-f953a909b440cfceaa5fb28e"
+    ],
+    "curated-candidate-clf-033": [
+      "cc20-6edd7d7e1530e515e4cc89b2"
+    ],
+    "curated-candidate-hsk4-117": [
+      "cc20-6ee6337dd4648fc431a787a7"
+    ],
+    "curated-candidate-hsk3-039": [
+      "cc20-6f1e56623275e371659da87a"
+    ],
+    "curated-candidate-hsk5-148": [
+      "cc20-6f9cf5b58866ebfd9cdb7ffd"
+    ],
+    "curated-candidate-hsk2-149": [
+      "cc20-6fc74e4f570902ea49579195"
+    ],
+    "curated-candidate-hsk2-031": [
+      "cc20-7079f227dd80457e5ea3bccf"
+    ],
+    "curated-candidate-hsk1-117": [
+      "cc20-71414fd51ea77aac68ef3bfe"
+    ],
+    "curated-candidate-hsk1-060": [
+      "cc20-71866d253af974af0ae6c3a3"
+    ],
+    "curated-candidate-hsk5-156": [
+      "cc20-71ce50021da4988f2a4ea10d"
+    ],
+    "curated-candidate-hsk5-183": [
+      "cc20-71e4199256c066f7d03e7546",
+      "cc20-f8c9372d48d392ea8ada1dc0"
+    ],
+    "curated-candidate-hsk5-215": [
+      "cc20-71f9bae9791ae76e502b5980"
+    ],
+    "curated-candidate-hsk2-024": [
+      "cc20-724a2d2fc6184acbd96e4754"
+    ],
+    "curated-candidate-hsk3-103": [
+      "cc20-72b138d175a2beacce083d07",
+      "cc20-cc851819c6218f65502e28e9"
+    ],
+    "curated-candidate-hsk2-009": [
+      "cc20-72ff84b9b8e3e6d90ad8c0c2"
+    ],
+    "curated-candidate-hsk3-068": [
+      "cc20-7325f6e39cc536c67a4933d6"
+    ],
+    "curated-candidate-hsk3-189": [
+      "cc20-73618ec540e5f562f3e7a47a"
+    ],
+    "curated-candidate-hsk1-087": [
+      "cc20-73a12127372107e91d303994"
+    ],
+    "curated-candidate-hsk5-174": [
+      "cc20-73b7e61c18934baf6f3659e7"
+    ],
+    "curated-candidate-hsk2-046": [
+      "cc20-73d861d00a25dbdeb6e94c49"
+    ],
+    "curated-candidate-hsk3-123": [
+      "cc20-752a8e992e3f41537c53c5ce"
+    ],
+    "curated-candidate-hsk5-038": [
+      "cc20-7542bdfa6767d68b8a0b6cc4"
+    ],
+    "curated-candidate-hsk2-014": [
+      "cc20-7554530403db01c312e8d222",
+      "cc20-9e5210c76970d14ec463529d",
+      "cc20-f1d6e6181a1c501c94cb7db0"
+    ],
+    "curated-candidate-hsk4-141": [
+      "cc20-75abfa13ecc9439a0cbf6ef6"
+    ],
+    "curated-candidate-hsk4-168": [
+      "cc20-75baf7189cff9013fd37ee9b"
+    ],
+    "curated-candidate-hsk3-021": [
+      "cc20-761b550c0675234c01c394ec"
+    ],
+    "curated-candidate-hsk3-108": [
+      "cc20-762424c5ca037bf28e1fb095"
+    ],
+    "curated-candidate-hsk5-207": [
+      "cc20-7696c1a6727f1307a5b95cb6"
+    ],
+    "curated-candidate-hsk3-050": [
+      "cc20-77223385d9f665c1dc2748f8"
+    ],
+    "curated-candidate-hsk5-227": [
+      "cc20-77292847d805cd7ef9937fd4"
+    ],
+    "curated-candidate-hsk3-087": [
+      "cc20-773aa937bc65faa74833a192",
+      "cc20-a9432474ed739ff33540bdac"
+    ],
+    "curated-candidate-hsk2-069": [
+      "cc20-776d68963a2ae11d899a81e9"
+    ],
+    "curated-candidate-hsk2-123": [
+      "cc20-77939e9f2a84d8d40e057825"
+    ],
+    "curated-candidate-hsk4-058": [
+      "cc20-77bc5ba88102ea3c42af65da"
+    ],
+    "curated-candidate-clf-030": [
+      "cc20-7822717ece56c8f1c33b4d5b"
+    ],
+    "curated-candidate-hsk4-203": [
+      "cc20-7843df51e423e0d3f0a07ce6",
+      "cc20-fd0a1334dcbcad77d8329d02"
+    ],
+    "curated-candidate-hsk3-058": [
+      "cc20-785aff01df02ca37a0c7f307"
+    ],
+    "curated-candidate-hsk5-197": [
+      "cc20-787924c1fea9c70cd187b358"
+    ],
+    "curated-candidate-hsk4-239": [
+      "cc20-7887bf2f38f2dfba7e3b2d1c"
+    ],
+    "curated-candidate-hsk4-133": [
+      "cc20-7890fc120423f9cca2f89428"
+    ],
+    "curated-candidate-hsk2-081": [
+      "cc20-78afe4555a05bb77b1324a58"
+    ],
+    "curated-candidate-hsk3-135": [
+      "cc20-792fc5bf56ff0cb5e2fe95a6"
+    ],
+    "curated-candidate-hsk3-086": [
+      "cc20-799e4a4457b7482ef2c4f565",
+      "cc20-bdb70213e9c7dbd5203dedde"
+    ],
+    "curated-candidate-hsk5-230": [
+      "cc20-79abbc7696a93cadd16d9955"
+    ],
+    "curated-candidate-hsk1-057": [
+      "cc20-79abf61fc9d5d65e9e25a8cc"
+    ],
+    "curated-candidate-hsk4-073": [
+      "cc20-79e598b62453dc06582d12da"
+    ],
+    "curated-candidate-hsk4-184": [
+      "cc20-79ecedc5bce023eaac7f1765"
+    ],
+    "curated-candidate-hsk5-128": [
+      "cc20-7a01872ab8a68ef28093714f"
+    ],
+    "curated-candidate-hsk4-180": [
+      "cc20-7a2c466fb7aa22e23a3a1e04"
+    ],
+    "curated-candidate-hsk3-134": [
+      "cc20-7a62685490b03261bfd8b314"
+    ],
+    "curated-candidate-hsk3-174": [
+      "cc20-7a691af280f180896817e56a"
+    ],
+    "curated-candidate-hsk5-238": [
+      "cc20-7aa1b0f1e2eecf29d0d2a9d8"
+    ],
+    "curated-candidate-hsk3-018": [
+      "cc20-7b1cdce9d79c4525c96bfb87"
+    ],
+    "curated-candidate-hsk4-101": [
+      "cc20-7b267a44febd3f2704b89c4a"
+    ],
+    "curated-candidate-hsk4-221": [
+      "cc20-7b68d6e286a6d60d60fb4d46"
+    ],
+    "curated-candidate-hsk1-129": [
+      "cc20-7be61a46bba20d6ad8feee4e"
+    ],
+    "curated-candidate-hsk1-126": [
+      "cc20-7c8366d7059e931811a50c73",
+      "cc20-aaf4c66eacc56cf358ca4bd4",
+      "cc20-b9c108013e8ddfff884d70fb"
+    ],
+    "curated-candidate-hsk5-045": [
+      "cc20-7c93b040c3ca9d442de23710"
+    ],
+    "curated-candidate-hsk4-147": [
+      "cc20-7c99b8b07cd5a6319c27f9d1"
+    ],
+    "curated-candidate-hsk3-016": [
+      "cc20-7cd3575418e68d3ce8ee1950"
+    ],
+    "curated-candidate-hsk4-110": [
+      "cc20-7d0efecc57d3f76e9abfb5d3"
+    ],
+    "curated-candidate-hsk3-066": [
+      "cc20-7e694dc0ce62d8f567736a25"
+    ],
+    "curated-candidate-hsk5-029": [
+      "cc20-7e6f4a7525129bcff9cf9e53"
+    ],
+    "curated-candidate-hsk4-212": [
+      "cc20-7ed9aae6d847424613a8f7f3"
+    ],
+    "curated-candidate-hsk3-097": [
+      "cc20-7f0b0e4ca6198ccb914e38e0"
+    ],
+    "curated-candidate-hsk5-006": [
+      "cc20-7f57bb6403e678d341b97c40"
+    ],
+    "curated-candidate-hsk1-092": [
+      "cc20-7f59c3f6eab262749e5023d9"
+    ],
+    "curated-candidate-hsk2-086": [
+      "cc20-7ff7966407d8a7cd7a22b358",
+      "cc20-a9aec61327a074ce7cde6c99"
+    ],
+    "curated-candidate-hsk5-063": [
+      "cc20-81432259039bd475e039d947"
+    ],
+    "curated-candidate-hsk2-029": [
+      "cc20-81439cfbe740877165f60d6e"
+    ],
+    "curated-candidate-hsk2-154": [
+      "cc20-81fe4d8362f34d5c7ab4b760"
+    ],
+    "curated-candidate-hsk3-113": [
+      "cc20-8260a1f77027a431982c01cf"
+    ],
+    "curated-candidate-hsk1-071": [
+      "cc20-8261494fabd46270d558bce0"
+    ],
+    "curated-candidate-hsk1-100": [
+      "cc20-82cf532ea6d6effd5cb8cd8e"
+    ],
+    "curated-candidate-hsk2-095": [
+      "cc20-8322a69953e307ead5515493"
+    ],
+    "curated-candidate-hsk5-114": [
+      "cc20-832b345e85a62bc517d5bb0d"
+    ],
+    "curated-candidate-hsk3-182": [
+      "cc20-833f099f3249630545c2eb52"
+    ],
+    "curated-candidate-hsk4-223": [
+      "cc20-84af7773aa51875c695a9d62"
+    ],
+    "curated-candidate-hsk2-139": [
+      "cc20-84ce0413095d6c826527a8a4"
+    ],
+    "curated-candidate-hsk3-180": [
+      "cc20-84f8599b346084362da2344b"
+    ],
+    "curated-candidate-hsk2-151": [
+      "cc20-85310e306b72355a41cf8010",
+      "cc20-f92f5e28936f01ac1e7aae20"
+    ],
+    "curated-candidate-hsk5-042": [
+      "cc20-8533f0ccb79297456daeac9e"
+    ],
+    "curated-candidate-hsk5-066": [
+      "cc20-85e4f1ea68e3d0045b74a906",
+      "cc20-becee678eb71dfa0acaca3cb"
+    ],
+    "curated-candidate-hsk1-090": [
+      "cc20-85fa67d161e6a3f076f71570",
+      "cc20-d68a351deced9929b3d0cd89"
+    ],
+    "curated-candidate-hsk4-072": [
+      "cc20-86d36420bddc79847c9aeaab",
+      "cc20-8c5a0d90bf479143081adc57"
+    ],
+    "curated-candidate-hsk3-038": [
+      "cc20-875bfa77eb5e102367dcd779"
+    ],
+    "curated-candidate-hsk5-134": [
+      "cc20-879d398dae48fd2ed1078ac6"
+    ],
+    "curated-candidate-hsk5-043": [
+      "cc20-87c73f9e410bcad11c00a1c2"
+    ],
+    "curated-candidate-hsk4-140": [
+      "cc20-87cd3474b8266158623f3d13"
+    ],
+    "curated-candidate-hsk3-095": [
+      "cc20-887b7b1f6182ca1691d06b8b"
+    ],
+    "curated-candidate-hsk5-019": [
+      "cc20-88ae8d75883a63fb17304b42"
+    ],
+    "curated-candidate-hsk3-083": [
+      "cc20-89240be0458887a7b281e5c7"
+    ],
+    "curated-candidate-hsk3-150": [
+      "cc20-892c4ffe9bc8fd2288925ef6"
+    ],
+    "curated-candidate-hsk4-121": [
+      "cc20-895ace76eaef28de0c0cb181"
+    ],
+    "curated-candidate-hsk4-012": [
+      "cc20-896615a252844f12a5bb9baf"
+    ],
+    "curated-candidate-hsk5-028": [
+      "cc20-8a1496a38346db0b53441e95"
+    ],
+    "curated-candidate-hsk4-220": [
+      "cc20-8ab548a536bd0004f18f9e4e"
+    ],
+    "curated-candidate-hsk4-230": [
+      "cc20-8ae51b6a87a4d68854cdeb03"
+    ],
+    "curated-candidate-hsk3-159": [
+      "cc20-8b8915c21e8103aac7489a58"
+    ],
+    "curated-candidate-hsk4-038": [
+      "cc20-8c43e4258206ad39acefdf36"
+    ],
+    "curated-candidate-hsk3-117": [
+      "cc20-8c9664493f07e590b8ab4bac"
+    ],
+    "curated-candidate-hsk1-138": [
+      "cc20-8cc53bfb4ee243b26a0f06bf"
+    ],
+    "curated-candidate-hsk2-089": [
+      "cc20-8d4b42d07776567cf6a08d20"
+    ],
+    "curated-candidate-hsk2-082": [
+      "cc20-8d7d3e8dd3717bb3992dd3c3",
+      "cc20-dc89a933d7a3789c9048d759"
+    ],
+    "curated-candidate-hsk4-082": [
+      "cc20-8f43551c46de86f2288c08f7"
+    ],
+    "curated-candidate-hsk5-172": [
+      "cc20-8fb04c2662a016d60c2c738d"
+    ],
+    "curated-candidate-hsk5-112": [
+      "cc20-8fe5ecb5391e4bbe31de9392",
+      "cc20-9445806c9dcbd6a7da30faa6"
+    ],
+    "curated-candidate-hsk5-115": [
+      "cc20-905a9de7f117938012319a33",
+      "cc20-a43e440ea4ac8db57a6c34e3"
+    ],
+    "curated-candidate-hsk5-027": [
+      "cc20-908870dced1774c822b13332"
+    ],
+    "curated-candidate-hsk3-199": [
+      "cc20-9129d5e679cec8ee8e497dc2"
+    ],
+    "curated-candidate-hsk3-136": [
+      "cc20-9152353c9c23d860d3ddd595"
+    ],
+    "curated-candidate-hsk2-142": [
+      "cc20-916a53af15e86e075fd747b7"
+    ],
+    "curated-candidate-hsk3-102": [
+      "cc20-91810e8803b79f56116b6692"
+    ],
+    "curated-candidate-hsk2-025": [
+      "cc20-9191dcc8d54773c15b94bfc1"
+    ],
+    "curated-candidate-hsk4-100": [
+      "cc20-924bd6055dc73b2f097f6cac"
+    ],
+    "curated-candidate-hsk1-037": [
+      "cc20-926e620ce1d6da6bc83a6023"
+    ],
+    "curated-candidate-hsk2-092": [
+      "cc20-92d32285cba17d7de6a0a77a"
+    ],
+    "curated-candidate-hsk1-146": [
+      "cc20-9303e570a1ed22d4fb4f6e07"
+    ],
+    "curated-candidate-hsk3-132": [
+      "cc20-938afad1c662419537b8ff84"
+    ],
+    "curated-candidate-hsk2-080": [
+      "cc20-945f702fde1c0616341842a6"
+    ],
+    "curated-candidate-hsk4-138": [
+      "cc20-951f1f6aab02b109b37bb621"
+    ],
+    "curated-candidate-hsk3-141": [
+      "cc20-9535ff21126d08b0fbe69da6"
+    ],
+    "curated-candidate-hsk3-081": [
+      "cc20-954cba34ee918a0a01d66304"
+    ],
+    "curated-candidate-hsk5-171": [
+      "cc20-957163f8f695889d936ad7ba"
+    ],
+    "curated-candidate-hsk5-012": [
+      "cc20-95a73d313e7f1c55977c0780"
+    ],
+    "curated-candidate-hsk3-063": [
+      "cc20-95c5f512fd00941265d8f7c4"
+    ],
+    "curated-candidate-hsk2-054": [
+      "cc20-95da9d5832629110118bd807"
+    ],
+    "curated-candidate-hsk3-082": [
+      "cc20-95db5471fab9093b87a46d25"
+    ],
+    "curated-candidate-hsk5-167": [
+      "cc20-964c4a71b708db4ca0689f1c"
+    ],
+    "curated-candidate-hsk3-185": [
+      "cc20-96a27300053097abff452435"
+    ],
+    "curated-candidate-hsk5-053": [
+      "cc20-96c9515de119ad3b024e7b12"
+    ],
+    "curated-candidate-hsk5-175": [
+      "cc20-97685ea070f79a3d6aafc965"
+    ],
+    "curated-candidate-hsk3-033": [
+      "cc20-97b181340992520f9c41e905"
+    ],
+    "curated-candidate-clf-006": [
+      "cc20-97c3fad9a63b427fea4f3669",
+      "cc20-9eba3726aec77dad84b8c6b3"
+    ],
+    "curated-candidate-hsk2-053": [
+      "cc20-9873dab82d00fb342d91e74e"
+    ],
+    "curated-candidate-hsk3-112": [
+      "cc20-98a8a45ceaa1b3c97d42d5d1"
+    ],
+    "curated-candidate-hsk3-011": [
+      "cc20-98c86f12a0cc690dcab2c3ba"
+    ],
+    "curated-candidate-hsk3-129": [
+      "cc20-992e97dab5b4d6aa5811aadb",
+      "cc20-cc9918d23902f6b01cd247e1"
+    ],
+    "curated-candidate-hsk4-020": [
+      "cc20-99b0ad79d71a89c58021cd67"
+    ],
+    "curated-candidate-hsk3-035": [
+      "cc20-99d0218ea4e790715639592a"
+    ],
+    "curated-candidate-clf-045": [
+      "cc20-9aa2d71c570d15b3f7a862bb",
+      "cc20-fe75a577174413a5c01079b8"
+    ],
+    "curated-candidate-hsk3-025": [
+      "cc20-9ac22b7a3cd5bed854dccb3e"
+    ],
+    "curated-candidate-hsk5-161": [
+      "cc20-9b1c4334275a86c8fdd03f77"
+    ],
+    "curated-candidate-hsk3-043": [
+      "cc20-9b2e75b343fc83ca9bba63c5"
+    ],
+    "curated-candidate-hsk5-224": [
+      "cc20-9b753e6890377efc9cff3255"
+    ],
+    "curated-candidate-hsk5-220": [
+      "cc20-9b81b4c1524d88aab73fa5e6"
+    ],
+    "curated-candidate-hsk1-068": [
+      "cc20-9b8983d64643790b86c3ff7e"
+    ],
+    "curated-candidate-hsk2-063": [
+      "cc20-9b8fc651ad050ed0494b076d"
+    ],
+    "curated-candidate-hsk5-087": [
+      "cc20-9ba2523dee743595424922c0",
+      "cc20-e6a5bb28bfb2f18b648f8415"
+    ],
+    "curated-candidate-hsk5-120": [
+      "cc20-9c585c79d0522dd5cd276089"
+    ],
+    "curated-candidate-hsk4-108": [
+      "cc20-9c8d5e8f6930dad8dbf6107d"
+    ],
+    "curated-candidate-hsk5-055": [
+      "cc20-9d4b94be68eb2ed79445eaff"
+    ],
+    "curated-candidate-hsk3-061": [
+      "cc20-9d532ca1fc5e16d65bc31480"
+    ],
+    "curated-candidate-hsk5-034": [
+      "cc20-9db3f45476198c9f67b39223"
+    ],
+    "curated-candidate-hsk4-067": [
+      "cc20-9dee9f8b4b38a57fa48189b6"
+    ],
+    "curated-candidate-hsk3-145": [
+      "cc20-9eb718ae1d2b58cb2ba8de97",
+      "cc20-bc0dc7edafc4141337cfc219"
+    ],
+    "curated-candidate-hsk4-127": [
+      "cc20-9f76a9bd9f9fe06c23c83828"
+    ],
+    "curated-candidate-hsk3-054": [
+      "cc20-9fccb115e104369349fd82f5"
+    ],
+    "curated-candidate-hsk4-089": [
+      "cc20-9fce1d201f8e2f3454051d8c"
+    ],
+    "curated-candidate-hsk5-189": [
+      "cc20-a0087bfac3da1d238306f420"
+    ],
+    "curated-candidate-clf-008": [
+      "cc20-a08bf62efc7c7dfcbd250f0a",
+      "cc20-b386cae9f4414d649148ba97",
+      "cc20-efea7b5df784cb88ff8f6f43"
+    ],
+    "curated-candidate-hsk3-079": [
+      "cc20-a0dfe66e6f823370c2bd3e0b"
+    ],
+    "curated-candidate-hsk1-049": [
+      "cc20-a103eabe21da7e6ee31d9009"
+    ],
+    "curated-candidate-hsk4-090": [
+      "cc20-a163e2d6e1d6d21c7866f6d5"
+    ],
+    "curated-candidate-hsk3-173": [
+      "cc20-a1aef7b8b9bcfdad29811cc1"
+    ],
+    "curated-candidate-hsk4-052": [
+      "cc20-a200a064f8f7da5a3bcb724e"
+    ],
+    "curated-candidate-hsk4-049": [
+      "cc20-a2282a8152326d13376f5f0b",
+      "cc20-b6352c8ade0fa91cc5e97d4c"
+    ],
+    "curated-candidate-hsk3-003": [
+      "cc20-a236d91784c9cc7c63efe1f8"
+    ],
+    "curated-candidate-hsk4-081": [
+      "cc20-a2778177b4091643f587b2b7"
+    ],
+    "curated-candidate-hsk2-036": [
+      "cc20-a2a21dffed442bc447b38920"
+    ],
+    "curated-candidate-hsk4-235": [
+      "cc20-a2b335592664b1d108b6e843"
+    ],
+    "curated-candidate-hsk3-137": [
+      "cc20-a2e864e879773f0f03e2d0d6"
+    ],
+    "curated-candidate-hsk1-119": [
+      "cc20-a32d4318378cb5d86cda7c69"
+    ],
+    "curated-candidate-hsk3-001": [
+      "cc20-a36fac83427fb4473925da99"
+    ],
+    "curated-candidate-hsk5-111": [
+      "cc20-a37c89a8c71f39dd7c95ad18"
+    ],
+    "curated-candidate-hsk5-069": [
+      "cc20-a3fd1bfbdc233990503b47a3"
+    ],
+    "curated-candidate-hsk1-137": [
+      "cc20-a456b76aebf272a848af6f91"
+    ],
+    "curated-candidate-hsk5-024": [
+      "cc20-a47d1a5b3739ea738c68a566"
+    ],
+    "curated-candidate-hsk5-206": [
+      "cc20-a4e1fe119504c906f58561c4"
+    ],
+    "curated-candidate-hsk1-034": [
+      "cc20-a524329445ff772a8e71fdee"
+    ],
+    "curated-candidate-hsk4-098": [
+      "cc20-a5272fa3b6315c28de09aeef"
+    ],
+    "curated-candidate-hsk3-027": [
+      "cc20-a53bea9fece9db8587de87c1"
+    ],
+    "curated-candidate-hsk4-233": [
+      "cc20-a589311da34238305e989bd5"
+    ],
+    "curated-candidate-hsk4-087": [
+      "cc20-a5b4885c8812b9e04533fc67"
+    ],
+    "curated-candidate-clf-038": [
+      "cc20-a64cfaaf31ffda5562c10bcc",
+      "cc20-e1cebabbae74169a4aad8d75"
+    ],
+    "curated-candidate-hsk1-099": [
+      "cc20-a6559af72576e684d0d0c010"
+    ],
+    "curated-candidate-hsk5-097": [
+      "cc20-a6572d3ae14350a668109126"
+    ],
+    "curated-candidate-hsk3-064": [
+      "cc20-a69840148b584107f2f0d7dc"
+    ],
+    "curated-candidate-hsk2-001": [
+      "cc20-a6a791bb537cd2c5db736515"
+    ],
+    "curated-candidate-hsk1-154": [
+      "cc20-a76e62197aebd508f60c4929"
+    ],
+    "curated-candidate-hsk5-147": [
+      "cc20-a78cb6b89313c1cb7dce48d7"
+    ],
+    "curated-candidate-hsk4-132": [
+      "cc20-a79c16882e5adfaaed95d4fa"
+    ],
+    "curated-candidate-hsk2-105": [
+      "cc20-a7bb83f08acec11603de9422"
+    ],
+    "curated-candidate-hsk4-161": [
+      "cc20-a7c8df017a32674cb069f194"
+    ],
+    "curated-candidate-hsk3-122": [
+      "cc20-a8e4c10cf308a029f864b8f5"
+    ],
+    "curated-candidate-hsk2-121": [
+      "cc20-a8f9b38fe5a07745d9eff7a8"
+    ],
+    "curated-candidate-hsk2-125": [
+      "cc20-a900f4a50511f784d822efb3"
+    ],
+    "curated-candidate-hsk4-189": [
+      "cc20-a928580eae74263c6d60fb25"
+    ],
+    "curated-candidate-hsk5-201": [
+      "cc20-a9ac631fd136940add24733d"
+    ],
+    "curated-candidate-hsk1-152": [
+      "cc20-a9ad02958cc3fea6affa016e"
+    ],
+    "curated-candidate-hsk1-010": [
+      "cc20-a9d079f8709fa77cd7292d22"
+    ],
+    "curated-candidate-clf-020": [
+      "cc20-aa1be2728dcfc0a7e5eaa327"
+    ],
+    "curated-candidate-hsk3-093": [
+      "cc20-aa2e835f137d8880208c3e9c"
+    ],
+    "curated-candidate-hsk4-214": [
+      "cc20-aadeaf9b3ed798d99fb5a698"
+    ],
+    "curated-candidate-hsk2-022": [
+      "cc20-ab7b40bb36600a5748635f8a"
+    ],
+    "curated-candidate-hsk5-145": [
+      "cc20-abe5ad04d73e969b5597552a"
+    ],
+    "curated-candidate-hsk1-012": [
+      "cc20-abf3b3ea7420d4280b8a99b3"
+    ],
+    "curated-candidate-hsk5-123": [
+      "cc20-abfafd193ea2174b5e71db9c"
+    ],
+    "curated-candidate-hsk5-188": [
+      "cc20-ac8d36b8f5bcd6c82c6adfcc"
+    ],
+    "curated-candidate-hsk1-046": [
+      "cc20-aceb01a12c596b5fc4069f5a"
+    ],
+    "curated-candidate-hsk5-033": [
+      "cc20-ada06fc9499463dd59ac35c1"
+    ],
+    "curated-candidate-hsk3-158": [
+      "cc20-adc58f31d86ea730ff942b1c",
+      "cc20-b23436914d2450a0b4dce2ca"
+    ],
+    "curated-candidate-hsk3-072": [
+      "cc20-adea2c43ad93abc74946a26d"
+    ],
+    "curated-candidate-hsk2-112": [
+      "cc20-b007bb8ac486908b6958ba42",
+      "cc20-ccf0817fcfc0ac2adb6aaf6a"
+    ],
+    "curated-candidate-hsk3-032": [
+      "cc20-b03acf2286e06d4462b7a9cc"
+    ],
+    "curated-candidate-hsk4-216": [
+      "cc20-b08956164f9152dfbe1bfaef"
+    ],
+    "curated-candidate-hsk5-234": [
+      "cc20-b0cbed42f0d5cbe01fd721ed"
+    ],
+    "curated-candidate-hsk1-131": [
+      "cc20-b121464ed025ee482203428d"
+    ],
+    "curated-candidate-hsk4-206": [
+      "cc20-b142c084416840b4623e6bb8"
+    ],
+    "curated-candidate-hsk2-152": [
+      "cc20-b179c7240853fc288994cc20"
+    ],
+    "curated-candidate-hsk4-069": [
+      "cc20-b19b2462f965be323eac59cf",
+      "cc20-b2f2859f12a5e21e00df7a45"
+    ],
+    "curated-candidate-hsk3-015": [
+      "cc20-b1a3d433d4f77718ac771fba"
+    ],
+    "curated-candidate-hsk4-048": [
+      "cc20-b1dc93e3fbdfe01fcedd97aa"
+    ],
+    "curated-candidate-hsk4-246": [
+      "cc20-b1dfc5356332658c0d2a5525"
+    ],
+    "curated-candidate-hsk2-055": [
+      "cc20-b1f0022b4d6ce34f4ba9dd73"
+    ],
+    "curated-candidate-hsk5-245": [
+      "cc20-b257cfe28fab37ab1de7d6ba"
+    ],
+    "curated-candidate-hsk1-076": [
+      "cc20-b2c874b8dd346313c119dafd"
+    ],
+    "curated-candidate-hsk5-095": [
+      "cc20-b2c89917242af9905f907019"
+    ],
+    "curated-candidate-hsk5-169": [
+      "cc20-b2d51c0ace25fa3c2f68100e"
+    ],
+    "curated-candidate-hsk5-222": [
+      "cc20-b3232862104e03676614f4a3"
+    ],
+    "curated-candidate-hsk2-059": [
+      "cc20-b327da08750ef4c9ec3fed25"
+    ],
+    "curated-candidate-hsk4-112": [
+      "cc20-b39c5b6dbd7b54c0cce317c0"
+    ],
+    "curated-candidate-hsk4-198": [
+      "cc20-b3a0cd7bf1c3cd946211fa1e"
+    ],
+    "curated-candidate-hsk5-226": [
+      "cc20-b40e36fd9cd6e67ad495d700"
+    ],
+    "curated-candidate-hsk4-207": [
+      "cc20-b4140154306305ff8c09c5be"
+    ],
+    "curated-candidate-hsk3-030": [
+      "cc20-b43b0930c0dd1088f3bade79"
+    ],
+    "curated-candidate-hsk2-101": [
+      "cc20-b43e1559fac32e153046e031"
+    ],
+    "curated-candidate-hsk2-008": [
+      "cc20-b47be63def0ba20c3415ceae"
+    ],
+    "curated-candidate-clf-012": [
+      "cc20-b4edcd6f405bdaf9590ef8a1"
+    ],
+    "curated-candidate-hsk2-102": [
+      "cc20-b51ed9eb3d5cd1c7abcf33d0"
+    ],
+    "curated-candidate-hsk1-114": [
+      "cc20-b58e6bc8fdde460d5b5cccd9"
+    ],
+    "curated-candidate-hsk2-087": [
+      "cc20-b64240bf73283b265d341bbb"
+    ],
+    "curated-candidate-hsk3-111": [
+      "cc20-b655002078d63a90b03bea69"
+    ],
+    "curated-candidate-hsk5-185": [
+      "cc20-b692bd8d0b521a11ea52d18e"
+    ],
+    "curated-candidate-hsk5-163": [
+      "cc20-b6a1777319a27bf29a93dfaa"
+    ],
+    "curated-candidate-hsk4-248": [
+      "cc20-b6c19e9068971dfec203ce97"
+    ],
+    "curated-candidate-hsk2-043": [
+      "cc20-b721201d5349b0bd9074a432"
+    ],
+    "curated-candidate-hsk4-120": [
+      "cc20-b72824bdbf65993f3ce23fdc"
+    ],
+    "curated-candidate-hsk5-061": [
+      "cc20-b7f205b71c01112c2e8ff951",
+      "cc20-d339c6ddbfc7cb5c1b40e0a7"
+    ],
+    "curated-candidate-hsk1-027": [
+      "cc20-b805f8c9bfba4334d19459ad"
+    ],
+    "curated-candidate-hsk1-044": [
+      "cc20-b81e5073601bb77a40e75236"
+    ],
+    "curated-candidate-hsk2-146": [
+      "cc20-b82a584dc02ea5a97318efcb"
+    ],
+    "curated-candidate-hsk1-101": [
+      "cc20-b8b0fd95a5b925b97c12c42c"
+    ],
+    "curated-candidate-hsk3-156": [
+      "cc20-b9030775f71be510f81df527",
+      "cc20-ba07515e13649c976069b730"
+    ],
+    "curated-candidate-hsk4-065": [
+      "cc20-b925c39bdd848e61b5a2bbe1"
+    ],
+    "curated-candidate-hsk5-166": [
+      "cc20-b978b1a9ad3c8228b1cf9830"
+    ],
+    "curated-candidate-hsk4-227": [
+      "cc20-b9d70e95fe5c31ce95e8a17f"
+    ],
+    "curated-candidate-hsk1-130": [
+      "cc20-ba39d3d4dc19609a678a1128"
+    ],
+    "curated-candidate-hsk1-045": [
+      "cc20-ba8500018a8510d07adc453c"
+    ],
+    "curated-candidate-hsk3-178": [
+      "cc20-badc02e54c055e2d5894643a"
+    ],
+    "curated-candidate-hsk1-077": [
+      "cc20-baf1fadf164dae76de1b7062"
+    ],
+    "curated-candidate-hsk4-116": [
+      "cc20-bb07c2747917edccfc6984ec"
+    ],
+    "curated-candidate-clf-040": [
+      "cc20-bb0aacfd302d9c197f8fcbb9"
+    ],
+    "curated-candidate-hsk1-149": [
+      "cc20-bb19d21428e260cb96d5d3c2"
+    ],
+    "curated-candidate-clf-036": [
+      "cc20-bca30f15d1d8e5513917bdc1"
+    ],
+    "curated-candidate-hsk1-102": [
+      "cc20-bd25a5a10f50c1e923dd14c3"
+    ],
+    "curated-candidate-hsk4-148": [
+      "cc20-bd52711c85acc1a2f7cf041b"
+    ],
+    "curated-candidate-hsk5-040": [
+      "cc20-bd7d5923172ac4eff5f8ed4e"
+    ],
+    "curated-candidate-hsk3-014": [
+      "cc20-bdf16733bc7fad845990cf5c"
+    ],
+    "curated-candidate-hsk4-201": [
+      "cc20-be069ee6caaf56b2fd815122"
+    ],
+    "curated-candidate-hsk2-012": [
+      "cc20-be58a0b5440ea6c47bf884c9"
+    ],
+    "curated-candidate-hsk5-140": [
+      "cc20-be6fb4ce6fdba7ed19d0b5bf"
+    ],
+    "curated-candidate-hsk2-041": [
+      "cc20-bf12152cc4d7ede5b86925d2"
+    ],
+    "curated-candidate-hsk2-018": [
+      "cc20-bf85dab1094447558298493b"
+    ],
+    "curated-candidate-hsk2-028": [
+      "cc20-bf912d25af300c64de2a45d1",
+      "cc20-f7ef0dd760642bd717b59586"
+    ],
+    "curated-candidate-hsk5-160": [
+      "cc20-bf96a3c4b75d1a3641131e25"
+    ],
+    "curated-candidate-hsk2-019": [
+      "cc20-bfac5ba36758ba22dfd6a61b"
+    ],
+    "curated-candidate-hsk2-037": [
+      "cc20-bfb49278484776868c5e683a"
+    ],
+    "curated-candidate-hsk3-119": [
+      "cc20-bfb4a09e41547abc55320651"
+    ],
+    "curated-candidate-hsk1-026": [
+      "cc20-bffdba09db5e9c96917dfa21"
+    ],
+    "curated-candidate-hsk4-015": [
+      "cc20-c0215c13970fffc15fe588b8"
+    ],
+    "curated-candidate-hsk4-060": [
+      "cc20-c0573cb39ec1dbc61f67f5a0"
+    ],
+    "curated-candidate-hsk3-160": [
+      "cc20-c07b6aad3ecf10a9bffe78f5"
+    ],
+    "curated-candidate-hsk4-205": [
+      "cc20-c10569baadea0a167abd721e"
+    ],
+    "curated-candidate-hsk4-013": [
+      "cc20-c11cd53cb16e521c130f74bf"
+    ],
+    "curated-candidate-hsk4-032": [
+      "cc20-c12a0fd71cd4fef05afd6100"
+    ],
+    "curated-candidate-hsk3-048": [
+      "cc20-c13a6a860004ec0bb8dcf76a"
+    ],
+    "curated-candidate-hsk2-148": [
+      "cc20-c1d5ea96e5bc951ac7855a50"
+    ],
+    "curated-candidate-hsk5-007": [
+      "cc20-c21c20984ec09c26e93b93f7"
+    ],
+    "curated-candidate-hsk3-142": [
+      "cc20-c2899cfb34bb43e48406b4f6"
+    ],
+    "curated-candidate-clf-042": [
+      "cc20-c2e81a0e2c78bd55e596c4ec"
+    ],
+    "curated-candidate-hsk4-115": [
+      "cc20-c31c8d152c8adb98e3c2d67c"
+    ],
+    "curated-candidate-hsk5-248": [
+      "cc20-c32116ce22aca979523a6068"
+    ],
+    "curated-candidate-hsk2-131": [
+      "cc20-c327bd8fe840a13294c778bf"
+    ],
+    "curated-candidate-hsk5-005": [
+      "cc20-c39d9ee48880d8aec2b224fa"
+    ],
+    "curated-candidate-hsk5-071": [
+      "cc20-c440a64980aafba2ad4e886a"
+    ],
+    "curated-candidate-hsk4-061": [
+      "cc20-c440b4236457d02a4f306f03"
+    ],
+    "curated-candidate-hsk3-074": [
+      "cc20-c4494952dccec26ccc22a7ca"
+    ],
+    "curated-candidate-hsk5-244": [
+      "cc20-c4a204f7672d65c51c7cacd1"
+    ],
+    "curated-candidate-hsk3-200": [
+      "cc20-c4dc390b3bc685f2a3997eb2"
+    ],
+    "curated-candidate-hsk5-116": [
+      "cc20-c52a7e7d024d306e03ef61fd"
+    ],
+    "curated-candidate-hsk5-198": [
+      "cc20-c5802c36c7ca5d162df55636"
+    ],
+    "curated-candidate-hsk3-056": [
+      "cc20-c5bf6383aa49d024df375394",
+      "cc20-ca1b8551bcede6c1d814d692"
+    ],
+    "curated-candidate-hsk4-176": [
+      "cc20-c5d1e776a855acb8b4b973ab"
+    ],
+    "curated-candidate-hsk3-181": [
+      "cc20-c5f7b08596662b374d1e5205"
+    ],
+    "curated-candidate-hsk4-005": [
+      "cc20-c61daeee055a795ffd926fc9"
+    ],
+    "curated-candidate-hsk1-072": [
+      "cc20-c637b5721f6dbe7cfecea0f5"
+    ],
+    "curated-candidate-hsk5-093": [
+      "cc20-c67b512f2025a15d72927800"
+    ],
+    "curated-candidate-hsk4-118": [
+      "cc20-c6917718333b012db07d83f2"
+    ],
+    "curated-candidate-hsk2-133": [
+      "cc20-c6993d7ecc4be865deff960a"
+    ],
+    "curated-candidate-hsk4-186": [
+      "cc20-c6c5561a8d69bba9c84ae2ce"
+    ],
+    "curated-candidate-hsk4-066": [
+      "cc20-c6c92b2777a06f58d027a5e8"
+    ],
+    "curated-candidate-hsk5-003": [
+      "cc20-c6c99de45a75ad80c6c1f808"
+    ],
+    "curated-candidate-hsk1-017": [
+      "cc20-c6f1a6b71d90332024dcbeed"
+    ],
+    "curated-candidate-hsk5-136": [
+      "cc20-c719a4f0a9d9cf4dfdb05da5"
+    ],
+    "curated-candidate-hsk4-001": [
+      "cc20-c7316b6a9197deb759e415de"
+    ],
+    "curated-candidate-hsk4-114": [
+      "cc20-c7844a98733280b7f9d09421"
+    ],
+    "curated-candidate-hsk2-021": [
+      "cc20-c7a9b837594c2b1d8cdc3a98"
+    ],
+    "curated-candidate-hsk5-059": [
+      "cc20-c8104aae6b8414252cb33b93"
+    ],
+    "curated-candidate-hsk1-062": [
+      "cc20-c8f068ea9f64b1fa08bd45b1"
+    ],
+    "curated-candidate-hsk2-005": [
+      "cc20-c92abb43931c9864bc3c5fa8"
+    ],
+    "curated-candidate-hsk2-067": [
+      "cc20-c95e7e73633b0412b95359fe"
+    ],
+    "curated-candidate-hsk4-085": [
+      "cc20-c9662df05d788be5ad7cabf8"
+    ],
+    "curated-candidate-hsk3-091": [
+      "cc20-c96a0fbbc781d87f085b6a73"
+    ],
+    "curated-candidate-hsk4-164": [
+      "cc20-c9a4511db92368daaf9539b7"
+    ],
+    "curated-candidate-hsk2-068": [
+      "cc20-ca2258da2c64cc2109decfd4"
+    ],
+    "curated-candidate-hsk3-118": [
+      "cc20-ca313c3419b4e8297b7d32a7"
+    ],
+    "curated-candidate-hsk4-135": [
+      "cc20-ca3ceabf3fa5a7a7bb919fee"
+    ],
+    "curated-candidate-hsk4-137": [
+      "cc20-ca9119d03ad91c7bcf4fb33d"
+    ],
+    "curated-candidate-hsk5-249": [
+      "cc20-caa951dded2befa625e380a4",
+      "cc20-df2bb9df6d4355bf240ce999"
+    ],
+    "curated-candidate-hsk4-018": [
+      "cc20-caf68997e7d02e23a11150ca"
+    ],
+    "curated-candidate-hsk5-021": [
+      "cc20-cb4db9ac47b0ee94f04901bb"
+    ],
+    "curated-candidate-hsk1-021": [
+      "cc20-cb787561c622be60218196b3"
+    ],
+    "curated-candidate-hsk5-030": [
+      "cc20-cc899e9df510612dc83fc811"
+    ],
+    "curated-candidate-hsk3-169": [
+      "cc20-cc91fc47733d8c104e8749aa"
+    ],
+    "curated-candidate-hsk5-223": [
+      "cc20-ccefb5bd16c7a6e1f5641e3a"
+    ],
+    "curated-candidate-hsk2-070": [
+      "cc20-cd53955e6189d82fb01c7738"
+    ],
+    "curated-candidate-hsk1-023": [
+      "cc20-cd9be2aebac94af74420d209"
+    ],
+    "curated-candidate-hsk3-148": [
+      "cc20-cdeade9557c9f05d9ca86f6f"
+    ],
+    "curated-candidate-hsk4-144": [
+      "cc20-ce4dc6fcca4cdcb3e13af038"
+    ],
+    "curated-candidate-hsk2-096": [
+      "cc20-ce86a428ea3e1cc4b1bf6234"
+    ],
+    "curated-candidate-hsk4-219": [
+      "cc20-ce9471c182f54e8fbd72b7f8"
+    ],
+    "curated-candidate-hsk4-099": [
+      "cc20-cf15c9b5ee0eec311dd4e10d"
+    ],
+    "curated-candidate-hsk5-113": [
+      "cc20-cf2184a6fb70bf8b441686cd"
+    ],
+    "curated-candidate-hsk1-096": [
+      "cc20-cf979e7c7fae23e768effda2"
+    ],
+    "curated-candidate-hsk5-017": [
+      "cc20-d0c63656d72d3115448f7775"
+    ],
+    "curated-candidate-hsk5-221": [
+      "cc20-d0e36619e18fa0c2862b4893"
+    ],
+    "curated-candidate-hsk3-151": [
+      "cc20-d0fb954e3507ba0c7ab91d2a"
+    ],
+    "curated-candidate-hsk4-202": [
+      "cc20-d10b09c49c92623bef166851"
+    ],
+    "curated-candidate-hsk4-159": [
+      "cc20-d161d2428184ab57b6db8c38"
+    ],
+    "curated-candidate-hsk4-128": [
+      "cc20-d16c2c8ffc1679465f2d7ff8"
+    ],
+    "curated-candidate-hsk5-077": [
+      "cc20-d1e7ce45a1e7778796c06d47"
+    ],
+    "curated-candidate-hsk4-247": [
+      "cc20-d1ef5b31048e44cb3e963798"
+    ],
+    "curated-candidate-hsk4-211": [
+      "cc20-d1f8bc257dcf69eab1ac8519"
+    ],
+    "curated-candidate-hsk5-062": [
+      "cc20-d233fdaa70fd9f84f81998e4"
+    ],
+    "curated-candidate-hsk3-041": [
+      "cc20-d24360ff001b87e13c74df9a"
+    ],
+    "curated-candidate-hsk4-243": [
+      "cc20-d29b674f6dd18f9aa7c61f4d"
+    ],
+    "curated-candidate-hsk4-160": [
+      "cc20-d313447d3519396eaff7d3bb"
+    ],
+    "curated-candidate-hsk4-014": [
+      "cc20-d31fb781f92601b93d842b25"
+    ],
+    "curated-candidate-hsk4-113": [
+      "cc20-d4813146559e7714551b812e"
+    ],
+    "curated-candidate-hsk5-153": [
+      "cc20-d4a52c5cfd6f0bc32c1088b4"
+    ],
+    "curated-candidate-hsk3-037": [
+      "cc20-d4d0f6fd52d744b48d21be8b"
+    ],
+    "curated-candidate-hsk1-088": [
+      "cc20-d4f3909430701ad6c7a7b532"
+    ],
+    "curated-candidate-hsk4-156": [
+      "cc20-d54dddd0344896149ee94027"
+    ],
+    "curated-candidate-hsk4-105": [
+      "cc20-d5a37074821f48cf3a62dd48"
+    ],
+    "curated-candidate-hsk4-193": [
+      "cc20-d5a79fd0a0e1c212899056e8"
+    ],
+    "curated-candidate-hsk5-075": [
+      "cc20-d6accccce646a6edb0bb68f7"
+    ],
+    "curated-candidate-hsk4-002": [
+      "cc20-d7664c0f71f58c088b09a081"
+    ],
+    "curated-candidate-hsk5-186": [
+      "cc20-d78505a7f2a859cb8171539b"
+    ],
+    "curated-candidate-hsk5-060": [
+      "cc20-d7b01d58d21226c73b744e63"
+    ],
+    "curated-candidate-hsk4-033": [
+      "cc20-d81e227c8e35e5527f58a868"
+    ],
+    "curated-candidate-hsk5-079": [
+      "cc20-d83581185011767875f5352e"
+    ],
+    "curated-candidate-hsk1-147": [
+      "cc20-d9357ccd61697013e5137737"
+    ],
+    "curated-candidate-hsk1-107": [
+      "cc20-d96c8aacd1fcf58c44a4dd37"
+    ],
+    "curated-candidate-hsk4-021": [
+      "cc20-d994ec6603af0d2ff82322de"
+    ],
+    "curated-candidate-hsk5-090": [
+      "cc20-d9a737b220e30901a4b7db7e"
+    ],
+    "curated-candidate-hsk3-163": [
+      "cc20-d9a9a1e4b7b870c3773fc81b"
+    ],
+    "curated-candidate-hsk2-097": [
+      "cc20-d9ef7932c1deab7dd0ef455c",
+      "cc20-fa43b433bb3d5d52051c4793"
+    ],
+    "curated-candidate-hsk1-069": [
+      "cc20-da25a6b755c1a99d937c0c64"
+    ],
+    "curated-candidate-hsk5-023": [
+      "cc20-da31c3ff8b1fcdce85fb9317"
+    ],
+    "curated-candidate-hsk2-084": [
+      "cc20-da79b3c64617747d64a3e7b4"
+    ],
+    "curated-candidate-hsk1-070": [
+      "cc20-dab069fd85b9dddbc887133f"
+    ],
+    "curated-candidate-hsk5-122": [
+      "cc20-dbacfbee4989bf1a6a778534"
+    ],
+    "curated-candidate-hsk2-085": [
+      "cc20-dc7727714dab5e6d84133f86"
+    ],
+    "curated-candidate-hsk3-130": [
+      "cc20-dcc148a5303f209dcb8ae7df"
+    ],
+    "curated-candidate-hsk5-086": [
+      "cc20-dce3305c2d008cbed293384d"
+    ],
+    "curated-candidate-hsk1-106": [
+      "cc20-dd0f00e8bdb6da6bbd6b5588"
+    ],
+    "curated-candidate-hsk1-024": [
+      "cc20-ddcef8d4f9b2fe87e8f095b2"
+    ],
+    "curated-candidate-hsk2-032": [
+      "cc20-de54ce582344ae818cd408c4"
+    ],
+    "curated-candidate-hsk5-196": [
+      "cc20-deee79f2d68a715e44e8b716"
+    ],
+    "curated-candidate-hsk1-053": [
+      "cc20-df29396c0fd29702335aa2f8"
+    ],
+    "curated-candidate-hsk5-080": [
+      "cc20-df982621920990c62c6dba07"
+    ],
+    "curated-candidate-hsk3-022": [
+      "cc20-dfb93e6183ef398d2b0c3a1f"
+    ],
+    "curated-candidate-hsk1-143": [
+      "cc20-e01c5de406b0fa3175f769ea"
+    ],
+    "curated-candidate-hsk4-175": [
+      "cc20-e04104a1028d7894f1c2f00f"
+    ],
+    "curated-candidate-hsk5-039": [
+      "cc20-e0be7a66977c847d2b304218"
+    ],
+    "curated-candidate-hsk4-017": [
+      "cc20-e14eb7aba7a8176b223d1f11"
+    ],
+    "curated-candidate-hsk4-237": [
+      "cc20-e1a51e12e47e13f9354ee2bf"
+    ],
+    "curated-candidate-hsk4-229": [
+      "cc20-e1ac06b61abe300107f96c11"
+    ],
+    "curated-candidate-hsk4-036": [
+      "cc20-e1e12f222cd2e6b92dba303c"
+    ],
+    "curated-candidate-hsk5-096": [
+      "cc20-e1ee9eb52b3a942fd634b55b"
+    ],
+    "curated-candidate-hsk2-004": [
+      "cc20-e1fe9a07ee3812772d0dad1e"
+    ],
+    "curated-candidate-hsk3-005": [
+      "cc20-e2a1c732e767705c2dbcf69a"
+    ],
+    "curated-candidate-hsk5-150": [
+      "cc20-e32967b6c41a9bab363bb5a4"
+    ],
+    "curated-candidate-hsk4-047": [
+      "cc20-e3a386c86a4932970b811300"
+    ],
+    "curated-candidate-hsk5-203": [
+      "cc20-e4737e988d465b3e7685948e"
+    ],
+    "curated-candidate-hsk4-062": [
+      "cc20-e5108636bc025dfb672fb82a"
+    ],
+    "curated-candidate-hsk4-102": [
+      "cc20-e56a0b5939024c4f4a24da10"
+    ],
+    "curated-candidate-hsk5-118": [
+      "cc20-e5f3f639a263717bdcb5d255"
+    ],
+    "curated-candidate-hsk4-103": [
+      "cc20-e676427d178f1f3b8b2a464e"
+    ],
+    "curated-candidate-hsk1-097": [
+      "cc20-e6a25643fba5a13904d2f98f"
+    ],
+    "curated-candidate-hsk4-009": [
+      "cc20-e6c572263a345f51a4f9b0de"
+    ],
+    "curated-candidate-hsk1-115": [
+      "cc20-e6ceaba68de4ff8666e78a1c"
+    ],
+    "curated-candidate-hsk3-023": [
+      "cc20-e6df24c723986f0d60b73956"
+    ],
+    "curated-candidate-hsk3-106": [
+      "cc20-e741ae295f5664e9f8a35b92"
+    ],
+    "curated-candidate-hsk2-045": [
+      "cc20-e7cc106c3989d1c50b26dc7b"
+    ],
+    "curated-candidate-hsk4-035": [
+      "cc20-e7e463f3e60f543dbb2fd8e7"
+    ],
+    "curated-candidate-hsk3-161": [
+      "cc20-e7f9fda6c9876e6973015d23"
+    ],
+    "curated-candidate-hsk4-190": [
+      "cc20-e7fc8922f10518a8ecbc57ea"
+    ],
+    "curated-candidate-hsk1-141": [
+      "cc20-e92de1aee29c281f1eb1bf77"
+    ],
+    "curated-candidate-hsk3-009": [
+      "cc20-e95fb17f8282b01fcd68cbbb"
+    ],
+    "curated-candidate-hsk3-197": [
+      "cc20-ea0655a8ab18bd2c0a40e37e"
+    ],
+    "curated-candidate-hsk4-093": [
+      "cc20-ea1d2c38d73f6977344a41ff"
+    ],
+    "curated-candidate-hsk5-138": [
+      "cc20-ea25c9543f75ba05f91fe233"
+    ],
+    "curated-candidate-hsk5-240": [
+      "cc20-ea7005757634e648661abab6"
+    ],
+    "curated-candidate-hsk1-054": [
+      "cc20-eb039088615f32243668b602"
+    ],
+    "curated-candidate-hsk3-047": [
+      "cc20-eb28a284d5fb8a48482c0cfc"
+    ],
+    "curated-candidate-hsk4-192": [
+      "cc20-eb49799a19cfc9b980b8f6cc"
+    ],
+    "curated-candidate-hsk3-012": [
+      "cc20-ec241390876fb831dabf9a74"
+    ],
+    "curated-candidate-hsk3-084": [
+      "cc20-ecb3768facc6f02add67c7f8"
+    ],
+    "curated-candidate-hsk5-157": [
+      "cc20-ecec23ac6ec14fd6ca892f5e"
+    ],
+    "curated-candidate-hsk4-029": [
+      "cc20-ecf1ac26c3f8c8088ac3136f"
+    ],
+    "curated-candidate-hsk5-015": [
+      "cc20-ed0544e2d51a20d1f321b2e7"
+    ],
+    "curated-candidate-hsk3-149": [
+      "cc20-ed3cadd9f8dad7c24908dbaa"
+    ],
+    "curated-candidate-hsk2-048": [
+      "cc20-ee08ff5914e866570b45090f"
+    ],
+    "curated-candidate-hsk4-244": [
+      "cc20-ef4d55d2247c5d0093987f19"
+    ],
+    "curated-candidate-hsk1-082": [
+      "cc20-ef908a41bc8a5a29ce962b87"
+    ],
+    "curated-candidate-hsk5-173": [
+      "cc20-efbad03793a1cb51f1505f18"
+    ],
+    "curated-candidate-hsk4-171": [
+      "cc20-f02d182f806caad477d73a4c"
+    ],
+    "curated-candidate-hsk4-059": [
+      "cc20-f054ccea8bdb5755813a6a0b"
+    ],
+    "curated-candidate-hsk1-075": [
+      "cc20-f05e1f8a4c41a0199c7f03e8"
+    ],
+    "curated-candidate-hsk4-185": [
+      "cc20-f1bc874f70dc2fab0fa988ab"
+    ],
+    "curated-candidate-hsk5-044": [
+      "cc20-f1e6f86ff16bb2e8b009c06d"
+    ],
+    "curated-candidate-hsk1-065": [
+      "cc20-f28fdfd7016e7cac3d8c7b48"
+    ],
+    "curated-candidate-hsk1-005": [
+      "cc20-f29c3e08cbcf261bdf115608"
+    ],
+    "curated-candidate-hsk3-154": [
+      "cc20-f2d3a748a0350773650e23ec"
+    ],
+    "curated-candidate-hsk2-138": [
+      "cc20-f34ce105ba24193217dc7174"
+    ],
+    "curated-candidate-hsk5-239": [
+      "cc20-f3cf98c0926f06f116ffe728"
+    ],
+    "curated-candidate-hsk3-140": [
+      "cc20-f4b0712e1fa11e7f70d16238"
+    ],
+    "curated-candidate-hsk2-106": [
+      "cc20-f4ec107fd01ef728a2857cdd"
+    ],
+    "curated-candidate-hsk1-085": [
+      "cc20-f53aeb3355f775ae077109be"
+    ],
+    "curated-candidate-hsk1-029": [
+      "cc20-f56565c89b34d1aabc715195"
+    ],
+    "curated-candidate-hsk1-042": [
+      "cc20-f5a6490aac4eb8f15ffd71ef"
+    ],
+    "curated-candidate-hsk3-049": [
+      "cc20-f5f0364d8b848e00d8f88ac4"
+    ],
+    "curated-candidate-hsk4-042": [
+      "cc20-f7ca3a24fe7fdab38db2c97c"
+    ],
+    "curated-candidate-hsk1-083": [
+      "cc20-f7ca5d746b476ab3fae36421"
+    ],
+    "curated-candidate-hsk4-218": [
+      "cc20-f7dd07d0b2d98f164a35d3ea"
+    ],
+    "curated-candidate-hsk1-098": [
+      "cc20-f7dd7e36bde726f125ac0d79"
+    ],
+    "curated-candidate-hsk5-067": [
+      "cc20-f866a8b1e39a8376d081e10a"
+    ],
+    "curated-candidate-hsk2-035": [
+      "cc20-f8daf05191822261f1d1f547"
+    ],
+    "curated-candidate-hsk2-090": [
+      "cc20-f948632ad8c58349bc9108f4"
+    ],
+    "curated-candidate-hsk3-094": [
+      "cc20-f95c37c55ce3802efd9854c5"
+    ],
+    "curated-candidate-hsk1-150": [
+      "cc20-f9c2134ac4ae942870b1f200"
+    ],
+    "curated-candidate-hsk2-141": [
+      "cc20-f9d33530d91ea3cd441e8f27"
+    ],
+    "curated-candidate-hsk2-057": [
+      "cc20-fa25f6a4fc2dcb0698e57054"
+    ],
+    "curated-candidate-hsk5-217": [
+      "cc20-fa9ac87e9c7e94f9a93d5877"
+    ],
+    "curated-candidate-hsk3-179": [
+      "cc20-fb0e145c80c0bd8c853633db"
+    ],
+    "curated-candidate-hsk1-080": [
+      "cc20-fb3f0d3bc310709c2d244e39"
+    ],
+    "curated-candidate-clf-007": [
+      "cc20-fb704bf1acb8cb901041d82c"
+    ],
+    "curated-candidate-hsk4-109": [
+      "cc20-fc14b6bbf3df0d4e5a1debcb"
+    ],
+    "curated-candidate-hsk5-002": [
+      "cc20-fc70e977794df748b751bbda"
+    ],
+    "curated-candidate-hsk3-175": [
+      "cc20-fcd733b0cd57403ab39f854e"
+    ],
+    "curated-candidate-hsk5-018": [
+      "cc20-fd199484ac266e5a32bd1c03"
+    ],
+    "curated-candidate-hsk1-078": [
+      "cc20-fd2c73eb3379d7de24b00d15"
+    ],
+    "curated-candidate-hsk5-020": [
+      "cc20-fd45abb1f359aa9b94c039da"
+    ],
+    "curated-candidate-hsk1-063": [
+      "cc20-fd4dcd309ff0bc5a8fd28d32"
+    ],
+    "curated-candidate-hsk5-199": [
+      "cc20-fd5cf609bb2b4e5d52cb3d47"
+    ],
+    "curated-candidate-hsk5-213": [
+      "cc20-fd8d51da97a68c8c2345f339"
+    ],
+    "curated-candidate-hsk2-051": [
+      "cc20-fdd847187f943ce46e0567fc"
+    ],
+    "curated-candidate-hsk1-142": [
+      "cc20-fe121c935a72415fd60da36e"
+    ],
+    "curated-candidate-hsk2-119": [
+      "cc20-fe1db1de5c7836facdd53815"
+    ],
+    "curated-candidate-hsk5-162": [
+      "cc20-fe6bb5357215c9e867fddc73"
+    ],
+    "curated-candidate-hsk3-028": [
+      "cc20-fe76736b71ec849715839aa0"
+    ],
+    "curated-candidate-hsk5-237": [
+      "cc20-feab0d9d814a816ce0c8bcdf"
+    ],
+    "curated-candidate-hsk5-084": [
+      "cc20-feadc2f8648f4974380b5727"
+    ],
+    "curated-candidate-hsk5-141": [
+      "cc20-ff2b4ba52e28cdc8126a64a3"
+    ],
+    "curated-candidate-hsk3-124": [
+      "cc20-ff3dfb85fdc14cd95c016a29"
+    ]
+  },
+  "unmatchedLegacyCandidates": 4521
+}

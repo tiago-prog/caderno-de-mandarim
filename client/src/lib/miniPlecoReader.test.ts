@@ -7,7 +7,7 @@ const router = fs.readFileSync(path.resolve(import.meta.dirname, "..", "..", "..
 const card = fs.readFileSync(path.resolve(import.meta.dirname, "..", "components", "reader", "MiniPlecoCard.tsx"), "utf8");
 
 describe("fluxo de consulta do mini Pleco no leitor", () => {
-  it("mantém a consulta HSK 2.0 separada da captura manual", () => {
+  it("mantém a consulta da Base Curada separada da captura manual", () => {
     expect(reader).toContain("trpc.dictionary.segment.useQuery");
     expect(reader).toContain("lookupSelectionInDictionary");
     expect(reader).toContain("dispatch({ type: \"clear-selection\" })");
@@ -23,11 +23,11 @@ describe("fluxo de consulta do mini Pleco no leitor", () => {
     expect(router).toContain("dictionarySenseId: input.senseId");
   });
 
-  it("expõe português, referência inglesa, HSK 2.0 condicional e a indicação de tradução em revisão", () => {
+  it("expõe português, referência inglesa, Base Curada condicional e a indicação de tradução em revisão", () => {
     expect(card).toContain("PORTUGUÊS");
     expect(card).toContain("Referência original em inglês");
     expect(card).toContain("Tradução editorial em revisão.");
-    expect(card).toContain("DICIONÁRIO · HSK ${entry.hsk!.version}");
+    expect(card).toContain('DICIONÁRIO · ${entry.hsk!.system.toLocaleUpperCase("pt-BR")}');
     expect(card).toContain("DICIONÁRIO · COMPLEMENTO");
   });
 });
