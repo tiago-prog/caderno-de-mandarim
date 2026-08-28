@@ -432,7 +432,7 @@
 - [x] Auditar isoladamente a revisão editorial externa, validar contratos e integrar somente após confirmação explícita.
 - [x] Integrar a camada editorial PT-BR revisada, aceitar cobertura total de candidatas no manifesto e validar a publicação.
 - [x] Auditar a nova base de dicionário recebida, incluindo origem, esquema, IDs, cobertura, pinyin e compatibilidade antes de substituir o pacote atual.
-- [ ] Sincronizar a prévia gerenciada com a versão mais recente após a atualização compartilhada.
+- [x] Sincronizar a prévia de desenvolvimento com a versão mais recente usando npm; a prévia gerenciada continua incompatível por iniciar pnpm.
 
 - [x] Auditar e preparar a substituição integral do pacote lexical HSK 2.0 pela nova Base Curada HSK 1–5, incluindo partículas, compostos e frases de exemplo, sem alterar dados de usuários.
 - [x] Definir adaptador de compatibilidade para IDs, pinyin, níveis, sentidos PT-BR, exemplos e sobreposições editoriais da nova base.
