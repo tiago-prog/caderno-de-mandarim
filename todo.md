@@ -429,3 +429,5 @@
 - [x] Carregar o pacote lexical JSON no servidor e preservar somente complementos e sobreposições dinâmicas no MariaDB.
 - [x] Migrar a central editorial para buscar a base estática no índice JSON e registrar alterações como sobreposições auditáveis.
 - [x] Cobrir equivalência do pacote, resolvedor, central editorial e regressões contextuais; validar, publicar e sincronizar com GitHub.
+- [x] Auditar isoladamente a revisão editorial externa, validar contratos e integrar somente após confirmação explícita.
+- [x] Integrar a camada editorial PT-BR revisada, aceitar cobertura total de candidatas no manifesto e validar a publicação.

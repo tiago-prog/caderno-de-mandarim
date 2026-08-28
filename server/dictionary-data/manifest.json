@@ -1,12 +1,12 @@
 {
   "format": "caderno-mandarim.lexical-manifest.v1",
-  "packageVersion": "2026-08-27",
+  "packageVersion": "2026-08-28",
   "hskVersion": "2.0",
   "resolverCompatibility": "contextual-hsk20-v1",
   "expected": {
     "hskEntries": 4991,
     "candidates": 5596,
-    "editorialTranslations": 5583
+    "editorialTranslations": 5596
   },
   "files": [
     {
@@ -23,9 +23,9 @@
     },
     {
       "filename": "editorial-pt-br.json",
-      "records": 5583,
-      "bytes": 3609221,
-      "sha256": "1fc5aa0f597083b0c96935818a44e55599b84f7d5644400dffc177a5f5edcd9f"
+      "records": 5596,
+      "bytes": 3617175,
+      "sha256": "3512d4a0b15786b475feea977abce3662569ecd4d54784ef5c84bff43fe29770"
     }
   ]
 }

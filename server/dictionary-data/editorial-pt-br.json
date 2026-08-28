@@ -603,16 +603,16 @@
       "meanings": [
         "quebrar em pedaços; despedaçar; esfarelar",
         "quebrado; fragmentado; espalhado",
-        "tagarela / falador (garrulous)"
+        "tagarela; falador"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "efd9c74dfc37b845bbf8f0fe6c78d84c4c684ab73bd6f861fa143044329cec5c",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Removido resíduo em inglês; o último sentido permanece dependente de contexto.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea5b92a19011f194635a091511256c",
@@ -725,21 +725,20 @@
       "candidateId": "cc20-0200d54bbf15e6fdca7573b9",
       "meanings": [
         "pano de embrulho",
-        "um embrulho em pano",
-        "carga",
-        "peso",
+        "embrulho em pano",
+        "carga; peso",
         "fardo; ônus",
         "parte engraçada",
-        "ponto alto de uma piada (punchline)"
+        "desfecho de uma piada"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "a1a773c3e4335b151230e3bf2c36ea76ccdd9c7f45a7a45b468306536184a5f0",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Removido anglicismo residual e reescritas glossas redundantes de forma concisa.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea62cba19011f194635a091511256c",
@@ -1233,28 +1232,26 @@
       "id": "11ea5c32a19011f194635a091511256c",
       "candidateId": "cc20-033552c9c9f3e73dcd934582",
       "meanings": [
-        "ápice",
+        "ápice; topo",
         "coroa da cabeça",
-        "topo",
         "telhado",
         "o máximo",
         "carregar sobre a cabeça",
-        "empurrar para o topo",
-        "ir contra",
+        "empurrar até o topo",
+        "ir contra; resistir",
         "substituir",
-        "substituir",
-        "ser submetido a (um bombardeio aéreo, granizo etc.)",
-        "(gíria) 'bump' em fórum para subir o tópico",
-        "classificador para chapéus, toucas, véus etc."
+        "sofrer (bombardeio aéreo, granizo etc.)",
+        "reativar um tópico para aumentar sua visibilidade (gíria de fórum)",
+        "classificador para chapéus, toucas e véus"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "45f5f3ca799e31cc58e61a69d2a973aa128a21d3df6342e1e3f9151c70da99fd",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Eliminada duplicação e substituído o anglicismo de fórum por uma explicação em português.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea5e10a19011f194635a091511256c",
@@ -1948,16 +1945,16 @@
       "id": "2918cbffa19011f194635a091511256c",
       "candidateId": "cc20-058aa44922b866f86866c5ab",
       "meanings": [
-        "ver 主"
+        "variante de 作主"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "7431c0dc361eff1c4234840f9ba5cb8563a4a69492bade1e49b1d3cfc95fdc14",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Corrigida a remissão editorial; a fonte descreve esta forma apenas como variante.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "c2bef04b-1101-4f52-a5a5-1b8aaa349ff3",
@@ -2025,17 +2022,17 @@
       "candidateId": "cc20-05dbe375993b40a4ea37ed61",
       "meanings": [
         "desajeitado",
-        "desajeado",
-        "estúpido"
+        "desastrado",
+        "tolo"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "d2d8df093e757f1dba51f49d53d80025bf5147cc8c1567f40686b19f942112df",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Corrigido erro de grafia e ajustadas as três glossas aos sentidos ingleses.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "2917c0b2a19011f194635a091511256c",
@@ -2183,16 +2180,19 @@
       "id": "29183797a19011f194635a091511256c",
       "candidateId": "cc20-06201f87a0f5b86e1bfccf85",
       "meanings": [
-        "variante de 冲击"
+        "atacar",
+        "golpear; investir contra",
+        "chocar-se contra (ondas)",
+        "choque; impacto"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "e2cbd8009052cd2f8bbb69e9e90232137e2faf08d5a3ad7a28382feec40987b2",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Substituída glossa incorreta de variante pelos sentidos efetivamente presentes na fonte.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "5081c029-06e3-4593-bbe6-9d9f13b21cc2",
@@ -2366,18 +2366,16 @@
       "id": "29195887a19011f194635a091511256c",
       "candidateId": "cc20-066dd19405ccb62e63af3593",
       "meanings": [
-        "aprovar",
-        "endossar",
-        "votar a favor"
+        "variante de 讚同/赞同"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "c8157750a308ae6f517e6f5a8c7f56053e47d827869694511fa9a42500e5fb6b",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "A fonte descreve esta entrada como variante gráfica; não foram inferidos sentidos adicionais.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea6114a19011f194635a091511256c",
@@ -4446,18 +4444,17 @@
       "id": "29183874a19011f194635a091511256c",
       "candidateId": "cc20-0c2f864889433aa40191702b",
       "meanings": [
-        "regra",
-        "regulamento",
-        "regras e regulamentos"
+        "regra; regulamento",
+        "regular; ordenado; fixo"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "4877db0311bc70ae2bf1fdbda9defed76b0000877b4b543631b2606c027cc9a5",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Incluídos os sentidos adjetivais da fonte e eliminada repetição.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea6253a19011f194635a091511256c",
@@ -12718,19 +12715,18 @@
       "id": "2918ccaba19011f194635a091511256c",
       "candidateId": "cc20-22c3e43b038075d658181d9c",
       "meanings": [
-        "uma saída (lit. e fig.)",
-        "oportunidade de avanço",
-        "um caminho a seguir",
-        "canal de escoamento (para produtos)"
+        "saída (literal ou figurada)",
+        "oportunidade de progredir",
+        "canal de distribuição (para produtos)"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "5ae9b9ca6f3c5a20d266ba117532852abb58c6b77149f18d8843c1fb0938f660",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Consolidados sentidos próximos e ajustado o uso comercial de outlet.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "a5fa45e5-230b-4317-810a-f718d66e6231",
@@ -16620,16 +16616,19 @@
       "id": "cbfecb94-081a-4c46-9367-53b409d1884a",
       "candidateId": "cc20-2dbeeaa28946bed86041485a",
       "meanings": [
-        "luz; brilho; promissor (fig., ex.: perspectivas); de coração aberto"
+        "luz",
+        "brilho",
+        "promissor (sobre perspectivas)",
+        "aberto e franco"
       ],
       "status": "draft",
-      "sourceName": "caderno-editorial-ptbr",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "19a99a8d1822a94e7b25c582dc6f206e70246d1fc641dd778fc05381b6756e00",
-      "model": "gpt-5-mini",
+      "model": null,
       "confidence": "high",
-      "notes": "Gerado para cobrir lacuna de PT-BR; requer revisão editorial.",
+      "notes": "Separados os sentidos anteriormente agrupados em uma única glossa.",
       "createdAt": "2026-08-26T20:37:43.000Z",
-      "updatedAt": "2026-08-26T20:37:43.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "e4b77b69-fb16-443b-865a-36947ce0b520",
@@ -17946,18 +17945,17 @@
       "candidateId": "cc20-3142ab130aa273f5862f8288",
       "meanings": [
         "manancial",
-        "fonte",
         "fonte de água",
-        "origem (fig.)"
+        "origem; fonte (em sentido figurado)"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "86906547c583f499c93a95a6afc63aea697394efc40b4bf899b93d02d768472f",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Reduzida redundância entre sinônimos, mantendo a distinção literal e figurada.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea5f8fa19011f194635a091511256c",
@@ -30920,19 +30918,19 @@
       "id": "22e11890-1943-4ae7-ad70-ebef2a0ed8b3",
       "candidateId": "cc20-5772772c16d3bdd3df2bd34d",
       "meanings": [
-        "no momento certo; justamente (just in time)",
-        "exatamente; ideal (just right)",
-        "o suficiente (just enough)",
-        "por acaso; acontecer por acaso (to happen to / by chance)"
+        "na hora certa; justamente",
+        "exatamente; ideal",
+        "na medida certa",
+        "por acaso; acontecer por acaso"
       ],
       "status": "draft",
-      "sourceName": "caderno-editorial-ptbr",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "ba7092d7976deba1cb61aa4369ba19576eff956ff61cc6c485b3ff0b1d3e0554",
-      "model": "gpt-5-mini",
+      "model": null,
       "confidence": "high",
-      "notes": "Gerado para cobrir lacuna de PT-BR; requer revisão editorial.",
+      "notes": "Removidas observações em inglês e preservados os principais usos adverbiais e adjetivais.",
       "createdAt": "2026-08-26T20:34:40.000Z",
-      "updatedAt": "2026-08-26T20:34:40.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11ea5d1aa19011f194635a091511256c",
@@ -35773,22 +35771,20 @@
       "id": "12081589a19011f194635a091511256c",
       "candidateId": "cc20-647eedf0aed423b3782fbd2b",
       "meanings": [
-        "paralisia",
-        "paralisia (palsy)",
-        "entorpecimento",
+        "paralisia; paresia",
+        "dormência; entorpecimento",
         "entorpecer",
-        "(fig.) adormecer/relaxar a vigilância",
-        "negligente",
-        "apático"
+        "fazer baixar a guarda (em sentido figurado)",
+        "negligente; apático"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "ebdd6435344d3969507333512e291d4cf140f1133cd2568034a34bb5ac2338c4",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Consolidados os sentidos médicos e figurados, sem o termo inglês residual.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "4fcfdd29-61c8-4317-a6dc-82a63d14e6dc",
@@ -68860,18 +68856,16 @@
       "candidateId": "cc20-bd725c8cfc8660ef88f99bfb",
       "meanings": [
         "força motriz",
-        "força",
-        "(fig.) motivação",
-        "ímpeto"
+        "motivação; impulso"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-same-form-pinyin",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "f3174d3168d0230fda3df9ff01f51c3948dc81e3545a807a95b698757a975f77",
       "model": null,
       "confidence": "medium",
-      "notes": "Fallback editorial por mesma forma e pinyin de entrada HSK 2.0; os sentidos adicionais da candidata requerem revisão humana.",
+      "notes": "Removida redundância e mantido o uso figurado de motivação.",
       "createdAt": "2026-08-26T20:53:16.000Z",
-      "updatedAt": "2026-08-26T20:53:16.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11fbfc40a19011f194635a091511256c",
@@ -78061,21 +78055,19 @@
       "id": "12080e4ea19011f194635a091511256c",
       "candidateId": "cc20-d6b3473b3685081f7c10a586",
       "meanings": [
-        "eliminar",
-        "(fig.) selecionar (para eliminar)",
-        "erradicar",
-        "eliminar",
+        "eliminar; excluir",
+        "selecionar para excluir",
         "desaparecer",
         "eliminar gradualmente"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "1f44fb3ef9437193b4f0699db91dafcce86cf4b9e5ffefaa2722402733332cc5",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Reduzidas repetições e preservadas as distinções entre exclusão, desaparecimento e eliminação gradual.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "a8d80d49-afa0-4dcd-a715-69e04a537165",
@@ -85088,18 +85080,18 @@
       "id": "120814b6a19011f194635a091511256c",
       "candidateId": "cc20-eb6096055771924d654dab72",
       "meanings": [
-        "idioma: perseverar, não abandonar a tarefa (lit. 'esculpir e não largar')",
-        "perseverar",
+        "literalmente: entalhar e não abandonar",
+        "perseverar; não desistir",
         "esforços incansáveis"
       ],
       "status": "draft",
-      "sourceName": "hsk20-ptbr-exact-match",
+      "sourceName": "editorial-research-en-pt",
       "sourceDefinitionHash": "8532b3803c3892c41ebbdde4827ab3aa037722a9456867d66530876e061a2bbc",
       "model": null,
       "confidence": "medium",
-      "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
+      "notes": "Normalizada a marcação idiomática e mantidos os sentidos literal e figurado.",
       "createdAt": "2026-08-26T20:52:37.000Z",
-      "updatedAt": "2026-08-26T20:52:37.000Z"
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     },
     {
       "id": "11fc0248a19011f194635a091511256c",
@@ -92323,6 +92315,234 @@
       "notes": "Reutilização determinística da camada PT-BR HSK 2.0 quando forma, pinyin e sentidos originais coincidem exatamente.",
       "createdAt": "2026-08-26T20:52:37.000Z",
       "updatedAt": "2026-08-26T20:52:37.000Z"
+    },
+    {
+      "id": "ptbr-bf1b4efed428348c9524",
+      "candidateId": "cc20-0cec554fffd7578c7fb6350e",
+      "meanings": [
+        "primeiro (de duas partes)",
+        "passado (semana, mês etc.)",
+        "anterior",
+        "o acima; o de cima"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "e0612f53483a4f4902915641cc88b8394bcb9843db2b3b1be0812acb07888c03",
+      "model": null,
+      "confidence": "medium",
+      "notes": "Candidata contextual com usos dependentes da construção; manter em revisão editorial.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-6c8313eb4094ea0001e8",
+      "candidateId": "cc20-1118368fe3b73fe27fc1f80f",
+      "meanings": [
+        "ouvir"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "63952519a3aa4ac2eff382832d0f46fb9127feee94c0d207073534597d9e9aa2",
+      "model": null,
+      "confidence": "high",
+      "notes": "Glossa direta do sentido verbal fornecido.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-4ca744cac80625adeb5a",
+      "candidateId": "cc20-1f31556d781960b8ef318914",
+      "meanings": [
+        "café",
+        "cafeteria"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "e778569af110094f06f5cb4456520d3d71c99f13e36664eb98023a9afbb9f762",
+      "model": null,
+      "confidence": "high",
+      "notes": "Equivalentes usuais em português brasileiro para o estabelecimento.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-73094fc43407b7c1c245",
+      "candidateId": "cc20-3686c978785e32716dd06c92",
+      "meanings": [
+        "classificador geral (antes de substantivos sem classificador específico)",
+        "indivíduo (forma ligada)"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "2e72a60f11b1ec518f0a5b1cefeae39c8099d296e3b13ef1b3623d5217a462cb",
+      "model": null,
+      "confidence": "medium",
+      "notes": "O uso como classificador exige contexto; a forma ligada foi preservada separadamente.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-bd7f25be62692cfc1a2a",
+      "candidateId": "cc20-38159c8538584b458d788520",
+      "meanings": [
+        "para cima; superior; acima; anterior (forma ligada)",
+        "primeiro (de várias partes)",
+        "subir; entrar; embarcar",
+        "frequentar (aulas ou universidade)",
+        "para cima (complemento direcional)",
+        "em cima; acima (sufixo nominal)"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "a7d464b26e6e92e4e0f162698df7cf0a2985c1adfa53a5f66a21143db49c4b42",
+      "model": null,
+      "confidence": "medium",
+      "notes": "Entrada polissêmica; os usos ligados, direcionais e sufixais dependem da construção.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-a5fee5cbbeac46491f94",
+      "candidateId": "cc20-3f2c4a81f99fbbc86e3f6cca",
+      "meanings": [
+        "variante de 個/个"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "a5d1db02dd61e1f103d1bb0eeb4deb498ded2bb0b4259c196bfebabad9bc3ac1",
+      "model": null,
+      "confidence": "high",
+      "notes": "Forma variante da grafia simplificada/tradicional indicada na fonte.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-4283a6f0c69f7c7bd013",
+      "candidateId": "cc20-501843978c4b7d5ed18cff1e",
+      "meanings": [
+        "chinês; língua chinesa"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "ca8ea151da89caf7a382efce898f2694f386f17c9d070a11f67e243ab9c94d28",
+      "model": null,
+      "confidence": "high",
+      "notes": "Glossa direta do nome da língua.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-30710fdcc4be6b2c2353",
+      "candidateId": "cc20-591c2d690bdc8a37c322dbcf",
+      "meanings": [
+        "isto",
+        "este; esta"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "b281ea9ed2e283fef29465d2745b53e16fce8732e1811d1c3d72a45599500069",
+      "model": null,
+      "confidence": "medium",
+      "notes": "A realização em português varia conforme o uso pronominal ou adjetival.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-b794905ab8f60768af37",
+      "candidateId": "cc20-5afae5d9ba5856e589e2be4b",
+      "meanings": [
+        "ir",
+        "ir a (um lugar)",
+        "passado (sobre tempo)",
+        "recém-passado",
+        "enviar; mandar",
+        "remover",
+        "livrar-se de; eliminar",
+        "reduzir",
+        "estar distante de (no espaço ou no tempo)",
+        "falecer (eufemismo)",
+        "interpretar um papel",
+        "ir para fazer algo",
+        "indicar movimento para longe do falante (após verbo de movimento)",
+        "indicar desprendimento ou separação (após certos verbos)"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "278b6310c2b5f2786b24899f3cbf5b5251723718c7bc607b43334ad646ecda45",
+      "model": null,
+      "confidence": "medium",
+      "notes": "A candidata reúne sentidos lexicais e usos pós-verbais que exigem desambiguação contextual.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-d10ce3fc2b3354c77c0b",
+      "candidateId": "cc20-a32d4318378cb5d86cda7c69",
+      "meanings": [
+        "escutar; ouvir",
+        "dar ouvidos a; obedecer",
+        "lata",
+        "classificador para bebidas enlatadas",
+        "deixar; permitir",
+        "administrar; lidar com (literário; pronúncia taiwanesa ting4)"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "9e6041efd47cb73a240a7e17ffa1e645a532d26d782600c9d5b00e04e04f2684",
+      "model": null,
+      "confidence": "medium",
+      "notes": "Os dois últimos sentidos pertencem a usos com pronúncia taiwanesa; o último é literário.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-753940e568ba720e5993",
+      "candidateId": "cc20-a456b76aebf272a848af6f91",
+      "meanings": [
+        "aprender",
+        "estudar"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "dfc14d570d834cb0972c6eeed38c9c771569196fefb891ae9e88e46b47f44b4e",
+      "model": null,
+      "confidence": "high",
+      "notes": "Glosas verbais diretas e pedagógicas.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-e33c58ce8aadd071cb59",
+      "candidateId": "cc20-b81e5073601bb77a40e75236",
+      "meanings": [
+        "marcador de ação concluída",
+        "partícula modal de mudança de estado ou situação atual",
+        "partícula modal que intensifica a oração anterior"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "d4dab3a9d1ce9e00901a99465098c37ab9657b9f2c4a3c2e3f5ee2ba2cfbfa7a",
+      "model": null,
+      "confidence": "medium",
+      "notes": "As três funções gramaticais dependem do contexto sintático e discursivo.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
+    },
+    {
+      "id": "ptbr-c560a5734f880789524f",
+      "candidateId": "cc20-e92de1aee29c281f1eb1bf77",
+      "meanings": [
+        "gostar de",
+        "apreciar"
+      ],
+      "status": "draft",
+      "sourceName": "editorial-research-en-pt",
+      "sourceDefinitionHash": "ae75fada9ce5461ec51121da780cd72b2b0436eff866b3691fc85f1f96169e85",
+      "model": null,
+      "confidence": "high",
+      "notes": "Glosas verbais diretas para os dois sentidos ingleses fornecidos.",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "updatedAt": "2026-08-28T01:00:00.000Z"
     }
   ]
 }

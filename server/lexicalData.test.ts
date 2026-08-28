@@ -6,12 +6,13 @@ import { matchesCandidate, toEditorialCandidate } from "./lexicalCoverage";
 describe("pacote lexical JSON do Mini Pleco", () => {
   it("preserva as contagens, a versão HSK 2.0 e identificadores de candidata estáveis", async () => {
     const lexical = await loadLexicalDataPackage();
-    expect(lexical.packageVersion).toBe("2026-08-27");
+    expect(lexical.packageVersion).toBe("2026-08-28");
     expect(lexical.hskEntries).toHaveLength(4991);
     expect(lexical.candidates).toHaveLength(5596);
-    expect(lexical.editorialTranslations).toHaveLength(5583);
+    expect(lexical.editorialTranslations).toHaveLength(5596);
     expect(new Set(lexical.candidates.map(candidate => candidate.id)).size).toBe(5596);
     expect(lexical.candidates.every(candidate => lexical.hskEntries.some(entry => entry.id === candidate.hskEntryId))).toBe(true);
+    expect(new Set(lexical.editorialTranslations.map(entry => entry.candidateId)).size).toBe(5596);
   });
 
   it("reproduz as leituras contextuais obrigatórias diretamente do pacote JSON", async () => {

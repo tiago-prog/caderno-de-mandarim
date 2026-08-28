@@ -65,7 +65,7 @@ export type LexicalDataPackage = {
   fingerprint: string;
 };
 
-const expected = { hskEntries: 4991, candidates: 5596, editorialTranslations: 5583 };
+const expected = { hskEntries: 4991, candidates: 5596 };
 const dataDirectory = process.env.LEXICAL_DATA_DIR || path.resolve(process.cwd(), "server", "dictionary-data");
 let lexicalData: LexicalDataPackage | null = null;
 let loadingLexicalData: Promise<LexicalDataPackage> | null = null;
@@ -105,14 +105,14 @@ function validate(hskSourcePackage: HskSourcePackage, candidatesPackage: Candida
   if (manifest.format !== "caderno-mandarim.lexical-manifest.v1") fail("formato de manifesto não reconhecido");
   if (manifest.hskVersion !== "2.0") fail("a base não declara HSK 2.0");
   if (!nonEmptyString(manifest.packageVersion)) fail("versão do pacote ausente");
-  if (manifest.expected.hskEntries !== expected.hskEntries || manifest.expected.candidates !== expected.candidates || manifest.expected.editorialTranslations !== expected.editorialTranslations) fail("contagens declaradas no manifesto não correspondem ao contrato");
+  if (manifest.expected.hskEntries !== expected.hskEntries || manifest.expected.candidates !== expected.candidates || manifest.expected.editorialTranslations !== expected.candidates) fail("a cobertura editorial declarada não corresponde a todas as candidatas HSK 2.0");
   if (hskSourcePackage.format !== "caderno-mandarim.hsk-2.0-source.v1" || hskSourcePackage.hskVersion !== "2.0") fail("fonte HSK 2.0 incompatível");
   if (candidatesPackage.format !== "caderno-mandarim.lexical-candidates.v1" || candidatesPackage.hskVersion !== "2.0") fail("pacote de candidatas incompatível");
   if (editorialPackage.format !== "caderno-mandarim.editorial-pt-br.v1" || editorialPackage.language !== "pt-BR") fail("camada editorial PT-BR incompatível");
-  if (hskSourcePackage.entries.length !== expected.hskEntries || candidatesPackage.entries.length !== expected.candidates || editorialPackage.entries.length !== expected.editorialTranslations) fail("contagens reais não correspondem ao contrato");
+  if (hskSourcePackage.entries.length !== expected.hskEntries || candidatesPackage.entries.length !== expected.candidates || editorialPackage.entries.length !== candidatesPackage.entries.length) fail("as contagens reais não correspondem à cobertura editorial completa");
 
   const files = new Map(manifest.files.map(file => [file.filename, file]));
-  for (const [filename, records] of [["hsk-2.0-source.json", expected.hskEntries], ["lexical-candidates.json", expected.candidates], ["editorial-pt-br.json", expected.editorialTranslations]] as const) {
+  for (const [filename, records] of [["hsk-2.0-source.json", expected.hskEntries], ["lexical-candidates.json", expected.candidates], ["editorial-pt-br.json", expected.candidates]] as const) {
     const file = files.get(filename); const content = contents[filename] ? canonicalContent(contents[filename]) : "";
     if (!file || !content || file.records !== records || file.bytes !== Buffer.byteLength(content) || file.sha256 !== sha256(content)) fail(`integridade inválida em ${filename}`);
   }
@@ -121,7 +121,9 @@ function validate(hskSourcePackage: HskSourcePackage, candidatesPackage: Candida
   const candidateIds = new Set(candidatesPackage.entries.map(candidate => candidate.id));
   if (entryIds.size !== expected.hskEntries || candidateIds.size !== expected.candidates) fail("identificadores estáticos duplicados");
   if (candidatesPackage.entries.some(candidate => !entryIds.has(candidate.hskEntryId))) fail("candidata sem entrada HSK de referência");
-  if (editorialPackage.entries.some(entry => !candidateIds.has(entry.candidateId))) fail("tradução editorial sem candidata de referência");
+  const editorialCandidateIds = new Set(editorialPackage.entries.map(entry => entry.candidateId));
+  if (editorialCandidateIds.size !== editorialPackage.entries.length) fail("há traduções editoriais duplicadas por candidata");
+  if (editorialPackage.entries.some(entry => !candidateIds.has(entry.candidateId)) || editorialCandidateIds.size !== candidateIds.size) fail("a cobertura editorial não corresponde exatamente às candidatas HSK 2.0");
 }
 
 /** Carrega arquivos privados do servidor somente quando o Mini Pleco ou a central editorial os requerem. */
