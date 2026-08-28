@@ -1,7 +1,7 @@
 {
   "name": "caderno-de-mandarim",
   "version": "1.0.0",
-  "description": "Aplicação full-stack para estudo de mandarim com leitor contextual, SRS e Mini Pleco HSK 2.0.",
+  "description": "Aplicação full-stack para estudo de mandarim com leitor contextual, SRS e Mini Pleco baseado na Base Curada.",
   "type": "module",
   "license": "MIT",
   "author": "Tiago D Neves",
