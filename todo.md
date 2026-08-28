@@ -415,10 +415,10 @@
 - [x] Cobrir os novos fluxos administrativos e de compostos com testes, verificação de rota e publicação.
 - [x] Promover a conta tiagocorreaneves3@gmail.com para administrador e validar a permissão.
 - [x] Confirmar que a versão atual está comprometida e sincronizada com o repositório GitHub privado.
-- [ ] Documentar a configuração segura do novo domínio da VPS para o Google OAuth, sem alteração de código.
+- [x] Documentar a configuração segura do novo domínio da VPS para o Google OAuth, sem alteração de código.
 - [x] Diagnosticar o aviso de OAUTH_SERVER_URL na VPS e confirmar o impacto no login Google.
 - [x] Corrigir a configuração OAuth da VPS e identificar a causa exata do erro Google OAuth callback failed.
-- [ ] Rotacionar a senha exposta e preparar o schema MariaDB da VPS para a aplicação.
+- [x] Rotacionar a senha exposta e preparar o schema MariaDB da VPS para a aplicação.
 - [x] Corrigir o formato de DATABASE_URL na VPS e validar a conexão MariaDB antes de repetir o login Google.
 - [x] Autorizar caderno_app@localhost no MariaDB da VPS e validar o acesso da aplicação.
 - [x] Aplicar o schema no banco MariaDB vazio após a conexão local ser confirmada.
