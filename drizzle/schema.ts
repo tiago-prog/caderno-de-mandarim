@@ -166,6 +166,20 @@ export const lexicalSupplementEntries = mysqlTable("lexicalSupplementEntries", {
   index("lexical_supplement_category_idx").on(table.category),
 ]);
 
+/** Histórico imutável das alterações em complementos locais, separado da Base Curada. */
+export const lexicalSupplementRevisionLogs = mysqlTable("lexicalSupplementRevisionLogs", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  supplementId: varchar("supplementId", { length: 64 }).notNull().references(() => lexicalSupplementEntries.id, { onDelete: "cascade" }),
+  action: mysqlEnum("action", ["created", "updated"]).notNull(),
+  previousSnapshot: mediumtext("previousSnapshot").notNull(),
+  nextSnapshot: mediumtext("nextSnapshot").notNull(),
+  changedByUserId: int("changedByUserId").notNull().references(() => users.id, { onDelete: "restrict" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => [
+  index("lexical_supplement_revision_supplement_idx").on(table.supplementId, table.createdAt),
+  index("lexical_supplement_revision_user_idx").on(table.changedByUserId, table.createdAt),
+]);
+
 /** Fila agregada e sem frase armazenada para lacunas observadas nas leituras. */
 export const lexicalCoverageQueue = mysqlTable("lexicalCoverageQueue", {
   id: varchar("id", { length: 64 }).primaryKey(),

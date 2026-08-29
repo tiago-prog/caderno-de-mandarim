@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectCompoundCoverageCandidates, coverageSuggestion, isCoverageCandidate } from "./lexicalCoverage";
+import { collectCompoundCoverageCandidates, coverageSuggestion, isCoverageCandidate, supplementSnapshot } from "./lexicalCoverage";
 
 describe("fila de cobertura lexical", () => {
   it("classifica o sufixo 们 e sugere uma glossa segura sem atribuir HSK", () => {
@@ -41,5 +41,35 @@ describe("fila de cobertura lexical", () => {
       { surface: "好", entry: { id: "hsk20-好" } },
       { surface: "吗", entry: null },
     ])).toEqual([]);
+  });
+
+  it("registra um retrato completo e estável antes e depois da edição de complemento", () => {
+    const snapshot = supplementSnapshot({
+      simplified: "二点",
+      traditional: "二點",
+      pinyin: "èr diǎn",
+      pinyinNumbered: "er4 dian3",
+      meaningsPtBr: '["duas horas","horário"]',
+      meaningsEn: '["two o’clock"]',
+      partOfSpeechPtBr: '["expressão de tempo"]',
+      labels: '["supplementary","time"]',
+      category: "compound",
+      sourceName: "Revisão manual",
+      sourceReference: "Nota editorial",
+    });
+
+    expect(JSON.parse(snapshot)).toEqual({
+      simplified: "二点",
+      traditional: "二點",
+      pinyin: "èr diǎn",
+      pinyinNumbered: "er4 dian3",
+      meaningsPtBr: '["duas horas","horário"]',
+      meaningsEn: '["two o’clock"]',
+      partOfSpeechPtBr: '["expressão de tempo"]',
+      labels: '["supplementary","time"]',
+      category: "compound",
+      sourceName: "Revisão manual",
+      sourceReference: "Nota editorial",
+    });
   });
 });

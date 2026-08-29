@@ -442,3 +442,5 @@
 - [x] Cobrir por regressões a abertura, o fechamento, a acessibilidade e as ações da consulta lexical responsiva.
 - [x] Substituir o bottom sheet de ações da seleção no modo Capturar em desktop por tooltip contextual ancorado, preservando o bottom sheet no mobile.
 - [x] Cobrir o tooltip de ações de seleção em desktop e a preservação de gestos e fluxo mobile em regressões automatizadas.
+- [x] Permitir que administradores editem pinyin, significado, tags e notas de complementos locais sem alterar a Base Curada.
+- [x] Registrar e validar o histórico de edições de complementos, permissões e apresentação na central editorial.

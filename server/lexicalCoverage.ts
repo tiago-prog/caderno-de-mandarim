@@ -8,6 +8,7 @@ import {
   lexicalEditorialRevisionLogs,
   lexicalEditorialOverrides,
   lexicalSupplementEntries,
+  lexicalSupplementRevisionLogs,
 } from "../drizzle/schema";
 import { getDb } from "./db";
 import { invalidateHsk2ResolutionCaches } from "./hskDictionary";
@@ -149,6 +150,26 @@ const baseSupplementSchema = z.object({
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 const editorialHash = (meaningsEn: string) => createHash("sha256").update(meaningsEn).digest("hex");
 
+type SupplementSnapshotSource = Pick<typeof lexicalSupplementEntries.$inferSelect,
+  "simplified" | "traditional" | "pinyin" | "pinyinNumbered" | "meaningsEn" | "meaningsPtBr" | "partOfSpeechPtBr" | "labels" | "category" | "sourceName" | "sourceReference">;
+
+/** Forma canônica para auditoria de complementos; preserva valores JSON sem reinterpretá-los. */
+export function supplementSnapshot(supplement: SupplementSnapshotSource) {
+  return JSON.stringify({
+    simplified: supplement.simplified,
+    traditional: supplement.traditional,
+    pinyin: supplement.pinyin,
+    pinyinNumbered: supplement.pinyinNumbered,
+    meaningsPtBr: supplement.meaningsPtBr,
+    meaningsEn: supplement.meaningsEn,
+    partOfSpeechPtBr: supplement.partOfSpeechPtBr,
+    labels: supplement.labels,
+    category: supplement.category,
+    sourceName: supplement.sourceName,
+    sourceReference: supplement.sourceReference,
+  });
+}
+
 export function toEditorialCandidate(candidate: StaticLexicalCandidate) {
   return {
     id: candidate.id,
@@ -234,6 +255,14 @@ export const lexicalCoverageRouter = router({
     ]);
     return { candidate, editorial: editorialRows[0] ?? lexical.editorialByCandidateId.get(input.candidateId) ?? null, revisions };
   }),
+  supplementDetail: adminProcedure.input(z.object({ supplementId: z.string().trim().min(1).max(64) })).query(async ({ input }) => {
+    const db = await getDb();
+    if (!db) throw new Error("Banco indisponível");
+    const [supplement] = await db.select().from(lexicalSupplementEntries).where(eq(lexicalSupplementEntries.id, input.supplementId)).limit(1);
+    if (!supplement) throw new Error("Complemento indisponível.");
+    const revisions = await db.select().from(lexicalSupplementRevisionLogs).where(eq(lexicalSupplementRevisionLogs.supplementId, supplement.id)).orderBy(desc(lexicalSupplementRevisionLogs.createdAt)).limit(20);
+    return { supplement, revisions };
+  }),
   saveEditorial: adminProcedure.input(z.object({ candidateId: z.string().trim().min(1).max(128), meaningsPtBr: meaningsSchema, status: translationStatusSchema.default("draft"), confidence: confidenceSchema.default("medium"), sourceName: z.string().trim().min(2).max(64), notes: z.string().trim().max(4000).default("") })).mutation(async ({ ctx, input }) => {
     const db = await getDb();
     if (!db) throw new Error("Banco indisponível");
@@ -270,6 +299,7 @@ export const lexicalCoverageRouter = router({
       await tx.insert(lexicalSupplementEntries).values(supplement);
       await tx.update(lexicalCoverageQueue).set({ status: "approved", category: input.category, approvedSupplementId: supplement.id, lastSeenAt: new Date() }).where(eq(lexicalCoverageQueue.id, queue.id));
       await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: `supplement-${supplement.id}`, language: "pt-BR", action: "created", previousMeanings: "", nextMeanings: supplement.meaningsPtBr, previousStatus: "", nextStatus: "reviewed", previousConfidence: "", nextConfidence: "high", previousSourceName: "", nextSourceName: input.sourceName, previousNotes: "", nextNotes: input.sourceReference, changedByUserId: ctx.user.id });
+      await tx.insert(lexicalSupplementRevisionLogs).values({ id: nanoid(), supplementId: supplement.id, action: "created", previousSnapshot: "", nextSnapshot: supplementSnapshot(supplement), changedByUserId: ctx.user.id });
     });
     await invalidateHsk2ResolutionCaches();
     return { status: "approved" as const, supplement };
@@ -283,9 +313,48 @@ export const lexicalCoverageRouter = router({
     await db.transaction(async tx => {
       await tx.insert(lexicalSupplementEntries).values(supplement);
       await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: `supplement-${supplement.id}`, language: "pt-BR", action: "created", previousMeanings: "", nextMeanings: supplement.meaningsPtBr, previousStatus: "", nextStatus: "reviewed", previousConfidence: "", nextConfidence: "high", previousSourceName: "", nextSourceName: input.sourceName, previousNotes: "", nextNotes: input.sourceReference, changedByUserId: ctx.user.id });
+      await tx.insert(lexicalSupplementRevisionLogs).values({ id: nanoid(), supplementId: supplement.id, action: "created", previousSnapshot: "", nextSnapshot: supplementSnapshot(supplement), changedByUserId: ctx.user.id });
     });
     await invalidateHsk2ResolutionCaches();
     return { supplement };
+  }),
+  updateSupplement: adminProcedure.input(z.object({
+    supplementId: z.string().trim().min(1).max(64),
+    traditional: z.string().trim().min(1).max(64),
+    pinyin: z.string().trim().min(1).max(256),
+    pinyinNumbered: z.string().trim().min(1).max(256),
+    meaningsPtBr: meaningsSchema,
+    meaningsEn: meaningsSchema,
+    partOfSpeechPtBr: meaningsSchema,
+    labels: z.array(z.string().trim().min(1).max(48)).max(12).default(["supplementary"]),
+    category: categorySchema,
+    sourceName: z.string().trim().min(2).max(96),
+    sourceReference: z.string().trim().max(2000).default(""),
+  })).mutation(async ({ ctx, input }) => {
+    const db = await getDb();
+    if (!db) throw new Error("Banco indisponível");
+    const [existing] = await db.select().from(lexicalSupplementEntries).where(eq(lexicalSupplementEntries.id, input.supplementId)).limit(1);
+    if (!existing) throw new Error("Complemento indisponível.");
+    const next = {
+      traditional: input.traditional,
+      pinyin: input.pinyin,
+      pinyinNumbered: input.pinyinNumbered,
+      meaningsPtBr: JSON.stringify(input.meaningsPtBr),
+      meaningsEn: JSON.stringify(input.meaningsEn),
+      partOfSpeechPtBr: JSON.stringify(input.partOfSpeechPtBr),
+      labels: JSON.stringify(Array.from(new Set(["supplementary", ...input.labels]))),
+      category: input.category,
+      sourceName: input.sourceName,
+      sourceReference: input.sourceReference,
+    };
+    const updated = { ...existing, ...next };
+    await db.transaction(async tx => {
+      await tx.update(lexicalSupplementEntries).set(next).where(eq(lexicalSupplementEntries.id, existing.id));
+      await tx.insert(lexicalSupplementRevisionLogs).values({ id: nanoid(), supplementId: existing.id, action: "updated", previousSnapshot: supplementSnapshot(existing), nextSnapshot: supplementSnapshot(updated), changedByUserId: ctx.user.id });
+      await tx.insert(lexicalEditorialRevisionLogs).values({ id: nanoid(), candidateId: `supplement-${existing.id}`, language: "pt-BR", action: "updated", previousMeanings: existing.meaningsPtBr, nextMeanings: next.meaningsPtBr, previousStatus: "reviewed", nextStatus: "reviewed", previousConfidence: "high", nextConfidence: "high", previousSourceName: existing.sourceName, nextSourceName: next.sourceName, previousNotes: existing.sourceReference, nextNotes: next.sourceReference, changedByUserId: ctx.user.id });
+    });
+    await invalidateHsk2ResolutionCaches();
+    return { status: "updated" as const, supplement: updated };
   }),
   dismiss: adminProcedure.input(z.object({ queueId: z.string().min(1).max(64) })).mutation(async ({ input }) => {
     const db = await getDb();
